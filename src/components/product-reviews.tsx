@@ -12,10 +12,10 @@ export function ProductReviews({ reviews }: ProductReviewsProps) {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="font-headline">Customer Reviews</CardTitle>
+          <CardTitle className="font-headline">Reseñas de Clientes</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-muted-foreground">No reviews yet. Be the first to share your thoughts!</p>
+          <p className="text-muted-foreground">Aún no hay reseñas. ¡Sé el primero en compartir tu opinión!</p>
         </CardContent>
       </Card>
     );
@@ -24,7 +24,7 @@ export function ProductReviews({ reviews }: ProductReviewsProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="font-headline">Customer Reviews</CardTitle>
+        <CardTitle className="font-headline">Reseñas de Clientes</CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         {reviews.map((review) => (

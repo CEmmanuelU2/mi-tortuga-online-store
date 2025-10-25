@@ -7,35 +7,35 @@ import {
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "FAQ - Mi Tortuga Online",
-    description: "Find answers to common questions.",
+    title: "Preguntas Frecuentes - Mi Tortuga Online",
+    description: "Encuentra respuestas a las preguntas más comunes.",
 };
 
 const faqs = [
   {
-    question: "What is your return policy?",
+    question: "¿Cuál es su política de devoluciones?",
     answer:
-      "We accept returns within 30 days of purchase for most items. Live animals have a special 7-day health guarantee. Please see our full return policy for details.",
+      "Aceptamos devoluciones de la mayoría de los artículos dentro de los 30 días posteriores a la compra. Los animales vivos tienen una garantía especial de salud de 7 días. Por favor, consulta nuestra política de devoluciones completa para más detalles.",
   },
   {
-    question: "How do you ship live animals?",
+    question: "¿Cómo envían los animales vivos?",
     answer:
-      "We use specialized, temperature-controlled packaging and work with trusted carriers to ensure your new pet arrives safely and quickly. We only ship on certain days to avoid weekend delays.",
+      "Utilizamos embalajes especializados con control de temperatura y trabajamos con transportistas de confianza para garantizar que tu nueva mascota llegue de forma segura y rápida. Solo realizamos envíos en días específicos para evitar retrasos de fin de semana.",
   },
   {
-    question: "Do you offer a health guarantee?",
+    question: "¿Ofrecen garantía de salud?",
     answer:
-      "Yes, all our live animals come with a 7-day health guarantee. We ask that you follow our care guide and contact us immediately if you notice any issues.",
+      "Sí, todos nuestros animales vivos vienen con una garantía de salud de 7 días. Te pedimos que sigas nuestra guía de cuidados y nos contactes de inmediato si notas algún problema.",
   },
   {
-    question: "Can I track my order?",
+    question: "¿Puedo rastrear mi pedido?",
     answer:
-      "Absolutely! Once your order ships, you will receive an email with a tracking number. You can also find tracking information in your account's order history.",
+      "¡Por supuesto! Una vez que tu pedido sea enviado, recibirás un correo electrónico con un número de seguimiento. También puedes encontrar la información de seguimiento en el historial de pedidos de tu cuenta.",
   },
    {
-    question: "What payment methods do you accept?",
+    question: "¿Qué métodos de pago aceptan?",
     answer:
-      "We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and direct bank transfers. All payments are processed securely.",
+      "Aceptamos todas las principales tarjetas de crédito (Visa, MasterCard, American Express), PayPal y transferencias bancarias directas. Todos los pagos se procesan de forma segura.",
   },
 ];
 
@@ -45,10 +45,10 @@ export default function FaqPage() {
       <div className="max-w-3xl mx-auto">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-headline font-bold">
-            Frequently Asked Questions
+            Preguntas Frecuentes
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Have a question? We&apos;ve got answers.
+            ¿Tienes una pregunta? Nosotros tenemos las respuestas.
           </p>
         </div>
         <Accordion type="single" collapsible className="w-full">

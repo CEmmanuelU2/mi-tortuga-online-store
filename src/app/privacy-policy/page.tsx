@@ -1,63 +1,63 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Privacy Policy - Mi Tortuga Online",
-    description: "Learn how we handle your data.",
+    title: "Política de Privacidad - Mi Tortuga Online",
+    description: "Aprende cómo manejamos tus datos.",
 };
 
 export default function PrivacyPolicyPage() {
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="prose prose-lg max-w-4xl mx-auto">
-        <h1 className="font-headline">Privacy Policy</h1>
+        <h1 className="font-headline">Política de Privacidad</h1>
         <p>
-          Your privacy is important to us. It is Mi Tortuga Online's policy to
-          respect your privacy regarding any information we may collect from you
-          across our website.
+          Tu privacidad es importante para nosotros. Es política de Mi Tortuga Online
+          respetar tu privacidad con respecto a cualquier información que podamos recopilar
+          de ti a través de nuestro sitio web.
         </p>
 
-        <h2>1. Information We Collect</h2>
+        <h2>1. Información que Recopilamos</h2>
         <p>
-          We only ask for personal information when we truly need it to provide a
-          service to you. We collect it by fair and lawful means, with your
-          knowledge and consent. We also let you know why we’re collecting it and
-          how it will be used.
+          Solo pedimos información personal cuando realmente la necesitamos para
+          proporcionarte un servicio. La recopilamos por medios justos y legales,
+          con tu conocimiento y consentimiento. También te informamos por qué la
+          recopilamos y cómo se utilizará.
         </p>
         
-        <h3>Log Data</h3>
+        <h3>Datos de Registro</h3>
         <p>
-            When you visit our website, our servers may automatically log the standard data provided by your web browser. It may include your computer’s Internet Protocol (IP) address, your browser type and version, the pages you visit, the time and date of your visit, the time spent on each page, and other details.
+            Cuando visitas nuestro sitio web, nuestros servidores pueden registrar automáticamente los datos estándar proporcionados por tu navegador web. Puede incluir la dirección de Protocolo de Internet (IP) de tu computadora, el tipo y la versión de tu navegador, las páginas que visitas, la hora y la fecha de tu visita, el tiempo que pasas en cada página y otros detalles.
         </p>
 
-        <h3>Personal Information</h3>
+        <h3>Información Personal</h3>
         <p>
-            We may ask for personal information, such as your: Name, Email, Shipping Address, Payment Information.
+            Podemos solicitar información personal, como tu: Nombre, Correo electrónico, Dirección de envío, Información de pago.
         </p>
         
-        <h2>2. How We Use Your Information</h2>
+        <h2>2. Cómo Usamos Tu Información</h2>
         <p>
-            We use the information we collect in various ways, including to:
+            Usamos la información que recopilamos de varias maneras, incluyendo para:
         </p>
         <ul>
-            <li>Provide, operate, and maintain our website</li>
-            <li>Improve, personalize, and expand our website</li>
-            <li>Understand and analyze how you use our website</li>
-            <li>Develop new products, services, features, and functionality</li>
-            <li>Process your transactions and send you related information, including purchase confirmations and invoices</li>
-            <li>Send you marketing and promotional communications</li>
-            <li>Find and prevent fraud</li>
+            <li>Proporcionar, operar y mantener nuestro sitio web</li>
+            <li>Mejorar, personalizar y expandir nuestro sitio web</li>
+            <li>Entender y analizar cómo utilizas nuestro sitio web</li>
+            <li>Desarrollar nuevos productos, servicios, características y funcionalidades</li>
+            <li>Procesar tus transacciones y enviarte información relacionada, incluidas confirmaciones de compra y facturas</li>
+            <li>Enviarte comunicaciones de marketing y promocionales</li>
+            <li>Detectar y prevenir el fraude</li>
         </ul>
 
-        <h2>3. Security</h2>
+        <h2>3. Seguridad</h2>
         <p>
-          We take security seriously and take reasonable precautions to protect
-          your information. We use SSL technology to encrypt sensitive information
-          during your online transactions.
+          Nos tomamos la seguridad en serio y tomamos precauciones razonables para proteger
+          tu información. Usamos tecnología SSL para encriptar la información sensible
+          durante tus transacciones en línea.
         </p>
         
-        <h2>4. Changes to This Policy</h2>
+        <h2>4. Cambios a Esta Política</h2>
         <p>
-            We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. You are advised to review this Privacy Policy periodically for any changes.
+            Podemos actualizar nuestra Política de Privacidad de vez en cuando. Te notificaremos cualquier cambio publicando la nueva Política de Privacidad en esta página. Se te recomienda revisar esta Política de Privacidad periódicamente para cualquier cambio.
         </p>
       </div>
     </div>

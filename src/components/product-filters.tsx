@@ -37,7 +37,7 @@ export function ProductFilters({ allProducts }: ProductFiltersProps) {
         <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-                placeholder="Search products..."
+                placeholder="Buscar productos..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10"
@@ -45,12 +45,12 @@ export function ProductFilters({ allProducts }: ProductFiltersProps) {
         </div>
         <Select value={category} onValueChange={setCategory}>
           <SelectTrigger className="w-full md:w-[200px]">
-            <SelectValue placeholder="Filter by category" />
+            <SelectValue placeholder="Filtrar por categoría" />
           </SelectTrigger>
           <SelectContent>
             {categories.map((cat) => (
               <SelectItem key={cat} value={cat} className="capitalize">
-                {cat}
+                {cat === 'all' ? 'Todas las categorías' : cat}
               </SelectItem>
             ))}
           </SelectContent>
@@ -64,8 +64,8 @@ export function ProductFilters({ allProducts }: ProductFiltersProps) {
         </div>
       ) : (
         <div className="text-center py-16">
-            <h3 className="text-xl font-semibold">No Products Found</h3>
-            <p className="text-muted-foreground mt-2">Try adjusting your search or filters.</p>
+            <h3 className="text-xl font-semibold">No se encontraron productos</h3>
+            <p className="text-muted-foreground mt-2">Intenta ajustar tu búsqueda o filtros.</p>
         </div>
       )}
     </div>
