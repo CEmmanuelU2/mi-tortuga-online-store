@@ -16,9 +16,9 @@ import Link from "next/link";
 import { Separator } from "@/components/ui/separator";
 import { GoogleIcon } from "@/components/icons/google";
 import { FacebookIcon } from "@/components/icons/facebook";
-import { OuthookIcon } from "@/components/icons/outhook";
+import { MicrosoftIcon } from "@/components/icons/microsoft";
 import { useAuth } from "@/firebase";
-import { createUserWithEmailAndPassword, updateProfile, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { createUserWithEmailAndPassword, updateProfile, GoogleAuthProvider, FacebookAuthProvider, OAuthProvider, signInWithPopup } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 
@@ -57,27 +57,33 @@ export default function RegisterPage() {
     }
   };
 
-  const handleGoogleSignIn = async () => {
+  const handleSocialSignIn = async (provider: GoogleAuthProvider | FacebookAuthProvider | OAuthProvider) => {
     setIsLoading(true);
     setError(null);
     if (!auth) return;
-    const provider = new GoogleAuthProvider();
     try {
       await signInWithPopup(auth, provider);
       router.push('/');
     } catch (error: any) {
       console.error(error);
-      setError("No se pudo iniciar sesión con Google.");
+      let errorMessage = "No se pudo iniciar sesión. Por favor, inténtalo de nuevo.";
+      if (error.code === 'auth/account-exists-with-different-credential') {
+        errorMessage = "Ya existe una cuenta con el mismo correo electrónico pero con un método de inicio de sesión diferente.";
+      }
+      setError(errorMessage);
       toast({
         variant: "destructive",
-        title: "Error de Google",
-        description: "No se pudo iniciar sesión con Google.",
+        title: "Error de autenticación",
+        description: errorMessage,
       });
     } finally {
       setIsLoading(false);
     }
-  }
+  };
 
+  const handleGoogleSignIn = () => handleSocialSignIn(new GoogleAuthProvider());
+  const handleFacebookSignIn = () => handleSocialSignIn(new FacebookAuthProvider());
+  const handleMicrosoftSignIn = () => handleSocialSignIn(new OAuthProvider('microsoft.com'));
 
   return (
     <div className="container mx-auto flex min-h-[80vh] items-center justify-center px-4 py-12">
@@ -115,11 +121,11 @@ export default function RegisterPage() {
                 <Button variant="outline" className="p-2" onClick={handleGoogleSignIn} disabled={isLoading}>
                     <GoogleIcon className="h-6 w-6" />
                 </Button>
-                <Button variant="outline" className="p-2" disabled>
+                <Button variant="outline" className="p-2" onClick={handleFacebookSignIn} disabled={isLoading}>
                     <FacebookIcon className="h-6 w-6" />
                 </Button>
-                <Button variant="outline" className="p-2" disabled>
-                    <OuthookIcon className="h-6 w-6" />
+                <Button variant="outline" className="p-2" onClick={handleMicrosoftSignIn} disabled={isLoading}>
+                    <MicrosoftIcon className="h-6 w-6" />
                 </Button>
             </div>
         </CardContent>
