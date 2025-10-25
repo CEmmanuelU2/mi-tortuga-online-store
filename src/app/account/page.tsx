@@ -1,3 +1,5 @@
+'use client';
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -8,7 +10,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import {
   Table,
   TableBody,
@@ -18,13 +19,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-import { Metadata } from "next";
 import Link from "next/link";
-
-export const metadata: Metadata = {
-    title: "Mi Cuenta - Mi Tortuga Online",
-    description: "Ve tu perfil e historial de pedidos.",
-};
+import { useUser, useAuth } from "@/firebase";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 const mockOrders = [
   {
@@ -50,6 +48,30 @@ const mockOrders = [
 const userAvatar = PlaceHolderImages.find(p => p.id === 'avatar1');
 
 export default function AccountPage() {
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isUserLoading && !user) {
+      router.push('/login');
+    }
+  }, [user, isUserLoading, router]);
+
+  const handleSignOut = async () => {
+    await auth.signOut();
+    router.push('/');
+  };
+  
+  if (isUserLoading || !user) {
+    return (
+      <div className="container mx-auto px-4 py-8 md:py-12 text-center">
+        <p>Cargando perfil...</p>
+      </div>
+    );
+  }
+
+
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="grid md:grid-cols-3 gap-8">
@@ -57,15 +79,15 @@ export default function AccountPage() {
           <Card>
             <CardHeader className="flex flex-col items-center text-center">
               <Avatar className="w-24 h-24 mb-4">
-                {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" data-ai-hint={userAvatar.imageHint} />}
-                <AvatarFallback>U</AvatarFallback>
+                {user.photoURL && <AvatarImage src={user.photoURL} alt="User Avatar" />}
+                <AvatarFallback>{user.displayName?.charAt(0) || user.email?.charAt(0)}</AvatarFallback>
               </Avatar>
-              <CardTitle className="font-headline">Nombre de Usuario</CardTitle>
-              <CardDescription>usuario@example.com</CardDescription>
+              <CardTitle className="font-headline">{user.displayName || "Usuario"}</CardTitle>
+              <CardDescription>{user.email}</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-2">
                 <Button variant="outline">Editar Perfil</Button>
-                <Button variant="destructive">Cerrar Sesión</Button>
+                <Button variant="destructive" onClick={handleSignOut}>Cerrar Sesión</Button>
             </CardContent>
           </Card>
         </div>
@@ -126,5 +148,3 @@ export default function AccountPage() {
     </div>
   );
 }
-
-    

@@ -1,3 +1,5 @@
+'use client';
+
 import { CartView } from "@/components/cart-view";
 import {
   Card,
@@ -6,17 +8,31 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
 import { CheckoutForm } from "@/components/checkout-form";
-import { Metadata } from "next";
-
-export const metadata: Metadata = {
-    title: "Finalizar Compra - Mi Tortuga Online",
-    description: "Completa tu compra de forma segura.",
-};
-
+import { useUser } from "@/firebase";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function CheckoutPage() {
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
+
+  useEffect(() => {
+    // If loading is finished and there's no user, redirect to login
+    if (!isUserLoading && !user) {
+      router.push('/login?redirect=/checkout');
+    }
+  }, [user, isUserLoading, router]);
+
+  // Show a loading state while checking for user
+  if (isUserLoading || !user) {
+    return (
+      <div className="container mx-auto px-4 py-8 md:py-12 text-center">
+        <p>Cargando...</p>
+      </div>
+    );
+  }
+
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="grid lg:grid-cols-2 gap-12">
@@ -39,5 +55,3 @@ export default function CheckoutPage() {
     </div>
   );
 }
-
-    

@@ -27,15 +27,17 @@ import { VisaIcon } from "./icons/visa";
 import { MastercardIcon } from "./icons/mastercard";
 import { AmexIcon } from "./icons/amex";
 import { PaypalIcon } from "./icons/paypal";
+import { useUser } from "@/firebase";
+import { useEffect } from "react";
 
 const formSchema = z.object({
-  email: z.string().email(),
-  name: z.string().min(2),
-  address: z.string().min(5),
-  city: z.string().min(2),
-  postalCode: z.string().min(4),
-  country: z.string().min(2),
-  cardName: z.string().min(2),
+  email: z.string().email({ message: "Correo electrónico inválido." }),
+  name: z.string().min(2, { message: "El nombre debe tener al menos 2 caracteres." }),
+  address: z.string().min(5, { message: "La dirección debe tener al menos 5 caracteres." }),
+  city: z.string().min(2, { message: "La ciudad debe tener al menos 2 caracteres." }),
+  postalCode: z.string().min(4, { message: "El código postal debe tener al menos 4 caracteres." }),
+  country: z.string().min(2, { message: "El país debe tener al menos 2 caracteres." }),
+  cardName: z.string().min(2, { message: "El nombre en la tarjeta debe tener al menos 2 caracteres." }),
   cardNumber: z.string().regex(/^\d{16}$/, "Debe tener 16 dígitos"),
   cardExpiry: z.string().regex(/^(0[1-9]|1[0-2])\/\d{2}$/, "Formato MM/AA"),
   cardCvc: z.string().regex(/^\d{3,4}$/, "Debe tener 3 o 4 dígitos"),
@@ -45,6 +47,7 @@ export function CheckoutForm() {
   const { toast } = useToast();
   const router = useRouter();
   const { clearCart } = useCart();
+  const { user } = useUser();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -61,6 +64,14 @@ export function CheckoutForm() {
       cardCvc: "",
     },
   });
+
+  useEffect(() => {
+    if (user) {
+      form.setValue('email', user.email || '');
+      form.setValue('name', user.displayName || '');
+      // Potentially pre-fill other fields if they are stored in a user profile document
+    }
+  }, [user, form]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log("Simulando pago con valores:", values);

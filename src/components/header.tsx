@@ -6,6 +6,8 @@ import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 import { Menu, User } from "lucide-react";
 import { Logo } from "./logo";
 import { CartSheet } from "./cart-sheet";
+import { useAuth, useUser } from "@/firebase";
+import { useRouter } from "next/navigation";
 
 const navLinks = [
   { href: "/", label: "Inicio" },
@@ -14,6 +16,15 @@ const navLinks = [
 ];
 
 export default function Header() {
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    await auth.signOut();
+    router.push("/");
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto flex h-16 items-center px-4">
@@ -48,6 +59,14 @@ export default function Header() {
                     {link.label}
                   </Link>
                 ))}
+                {user && (
+                   <Link
+                    href="/account"
+                    className="text-lg font-medium text-muted-foreground hover:text-foreground"
+                  >
+                    Mi Cuenta
+                  </Link>
+                )}
               </nav>
             </div>
           </SheetContent>
@@ -67,23 +86,42 @@ export default function Header() {
         </nav>
         
         <div className="flex flex-1 items-center justify-end gap-2">
-            <Link href="/login" className="md:hidden">
-                <Button variant="ghost" size="icon">
-                    <User className="h-5 w-5" />
-                    <span className="sr-only">Cuenta</span>
-                </Button>
-            </Link>
-            <Link href="/login" className="hidden md:inline-flex">
-                <Button variant="ghost">Iniciar Sesión</Button>
-            </Link>
-            <Link href="/register" className="hidden md:inline-flex">
-                <Button>Registrarse</Button>
-            </Link>
+          {!isUserLoading && (
+            <>
+              {user ? (
+                <>
+                  <Link href="/account" className="hidden md:inline-flex">
+                    <Button variant="ghost">Mi Cuenta</Button>
+                  </Link>
+                  <Button variant="outline" onClick={handleSignOut} className="hidden md:inline-flex">Cerrar Sesión</Button>
+                  <Link href="/account" className="md:hidden">
+                    <Button variant="ghost" size="icon">
+                        <User className="h-5 w-5" />
+                        <span className="sr-only">Cuenta</span>
+                    </Button>
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <Link href="/login" className="md:hidden">
+                      <Button variant="ghost" size="icon">
+                          <User className="h-5 w-5" />
+                          <span className="sr-only">Cuenta</span>
+                      </Button>
+                  </Link>
+                  <Link href="/login" className="hidden md:inline-flex">
+                      <Button variant="ghost">Iniciar Sesión</Button>
+                  </Link>
+                  <Link href="/register" className="hidden md:inline-flex">
+                      <Button>Registrarse</Button>
+                  </Link>
+                </>
+              )}
+            </>
+          )}
            <CartSheet />
         </div>
       </div>
     </header>
   );
 }
-
-    

@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/toaster";
 import { ClientLayout } from "@/components/client-layout";
 import { Providers } from "@/components/providers";
+import { FirebaseClientProvider } from "@/firebase/client-provider";
 
 export const metadata: Metadata = {
   title: "Mi Tortuga Online",
@@ -32,9 +33,11 @@ export default function RootLayout({
       <body
         className={cn("min-h-screen bg-background font-body antialiased")}
       >
-        <Providers>
-          <ClientLayout>{children}</ClientLayout>
-        </Providers>
+        <FirebaseClientProvider>
+          <Providers>
+            <ClientLayout>{children}</ClientLayout>
+          </Providers>
+        </FirebaseClientProvider>
         <Toaster />
       </body>
     </html>

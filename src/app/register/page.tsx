@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -10,19 +13,70 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
-import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
 import { GoogleIcon } from "@/components/icons/google";
 import { FacebookIcon } from "@/components/icons/facebook";
 import { OuthookIcon } from "@/components/icons/outhook";
-
-
-export const metadata: Metadata = {
-    title: "Crear Cuenta - Mi Tortuga Online",
-    description: "Únete a nuestra comunidad de amantes de las tortugas.",
-};
+import { useAuth } from "@/firebase";
+import { createUserWithEmailAndPassword, updateProfile, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { useRouter } from "next/navigation";
+import { useToast } from "@/hooks/use-toast";
 
 export default function RegisterPage() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  
+  const auth = useAuth();
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const handleRegister = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setError(null);
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(userCredential.user, {
+        displayName: name,
+      });
+      router.push('/');
+    } catch (error: any) {
+      console.error(error);
+      setError("No se pudo crear la cuenta. El correo puede que ya esté en uso.");
+       toast({
+        variant: "destructive",
+        title: "Error al registrarse",
+        description: "No se pudo crear la cuenta. El correo puede que ya esté en uso.",
+      });
+    } finally {
+        setIsLoading(false);
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    setIsLoading(true);
+    setError(null);
+    const provider = new GoogleAuthProvider();
+    try {
+      await signInWithPopup(auth, provider);
+      router.push('/');
+    } catch (error: any) {
+      console.error(error);
+      setError("No se pudo iniciar sesión con Google.");
+      toast({
+        variant: "destructive",
+        title: "Error de Google",
+        description: "No se pudo iniciar sesión con Google.",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  }
+
+
   return (
     <div className="container mx-auto flex min-h-[80vh] items-center justify-center px-4 py-12">
       <Card className="w-full max-w-md">
@@ -30,34 +84,39 @@ export default function RegisterPage() {
           <CardTitle className="text-2xl font-headline">Crear una Cuenta</CardTitle>
           <CardDescription>Únete a nuestra comunidad de amantes de las tortugas.</CardDescription>
         </CardHeader>
-        <CardContent className="grid gap-4">
-          <div className="grid gap-2">
-            <Label htmlFor="name">Nombre</Label>
-            <Input id="name" placeholder="Leonardo" required />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="email">Correo Electrónico</Label>
-            <Input id="email" type="email" placeholder="m@example.com" required />
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="password">Contraseña</Label>
-            <Input id="password" type="password" required />
-          </div>
-            <Button className="w-full mt-4">Crear Cuenta</Button>
-        </CardContent>
+        <form onSubmit={handleRegister}>
+          <CardContent className="grid gap-4">
+            <div className="grid gap-2">
+              <Label htmlFor="name">Nombre</Label>
+              <Input id="name" placeholder="Leonardo" required value={name} onChange={(e) => setName(e.target.value)} />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="email">Correo Electrónico</Label>
+              <Input id="email" type="email" placeholder="m@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="password">Contraseña</Label>
+              <Input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+            </div>
+            {error && <p className="text-sm text-destructive">{error}</p>}
+            <Button className="w-full mt-4" disabled={isLoading}>
+              {isLoading ? "Creando..." : "Crear Cuenta"}
+            </Button>
+          </CardContent>
+        </form>
 
         <Separator className="my-0 mb-6" />
 
         <CardContent>
             <p className="text-center text-sm text-muted-foreground mb-4">O regístrate con</p>
              <div className="grid grid-cols-3 gap-2">
-                <Button variant="outline" className="p-2">
+                <Button variant="outline" className="p-2" onClick={handleGoogleSignIn} disabled={isLoading}>
                     <GoogleIcon className="h-6 w-6" />
                 </Button>
-                <Button variant="outline" className="p-2">
+                <Button variant="outline" className="p-2" disabled>
                     <FacebookIcon className="h-6 w-6" />
                 </Button>
-                <Button variant="outline" className="p-2">
+                <Button variant="outline" className="p-2" disabled>
                     <OuthookIcon className="h-6 w-6" />
                 </Button>
             </div>
