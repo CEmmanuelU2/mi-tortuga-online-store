@@ -8,10 +8,12 @@ import { Separator } from './ui/separator';
 import { ScrollArea } from './ui/scroll-area';
 import { CartItemControls } from './cart-item-controls';
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 export function CartView() {
   const { cart } = useCart();
   const [isClient, setIsClient] = useState(false);
+  const pathname = usePathname();
   
   useEffect(() => {
     setIsClient(true);
@@ -21,6 +23,8 @@ export function CartView() {
     (acc, item) => acc + item.product.price * item.quantity,
     0
   );
+
+  const isCheckoutPage = pathname === '/checkout';
   
   if (!isClient) {
     return (
@@ -62,15 +66,20 @@ export function CartView() {
                 data-ai-hint={item.product.imageHint}
               />
             </div>
-            <div className="flex-1 flex flex-col justify-between">
+            <div className="flex-1 flex flex-col">
               <div>
-                <Link href={`/products/${item.product.id}`} className="font-medium hover:underline">
+                <Link href={`/products/${item.product.id}`} className="font-medium hover:underline leading-tight">
                     {item.product.name}
                 </Link>
                 <p className="text-sm text-muted-foreground">Q{item.product.price.toFixed(2)}</p>
               </div>
-              <CartItemControls item={item} />
+              <div className="mt-auto">
+                 <CartItemControls item={item} />
+              </div>
             </div>
+             <div className="text-right">
+                <p className="font-semibold">Q{(item.product.price * item.quantity).toFixed(2)}</p>
+             </div>
           </div>
         ))}
         </div>
@@ -83,12 +92,12 @@ export function CartView() {
         <p className="text-xs text-muted-foreground mt-1">
           Impuestos y envío calculados al finalizar la compra.
         </p>
-        <Button asChild className="w-full mt-4 bg-accent text-accent-foreground hover:bg-accent/90">
-          <Link href="/checkout">Proceder al Pago</Link>
-        </Button>
+        {!isCheckoutPage && (
+            <Button asChild className="w-full mt-4 bg-accent text-accent-foreground hover:bg-accent/90">
+                <Link href="/checkout">Proceder al Pago</Link>
+            </Button>
+        )}
       </div>
     </div>
   );
 }
-
-    

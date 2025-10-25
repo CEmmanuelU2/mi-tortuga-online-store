@@ -28,7 +28,15 @@ import { MastercardIcon } from "./icons/mastercard";
 import { AmexIcon } from "./icons/amex";
 import { PaypalIcon } from "./icons/paypal";
 import { useUser } from "@/firebase";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
+import { Calendar } from "./ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { CalendarIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { format } from "date-fns";
+import { es } from "date-fns/locale";
+import { Separator } from "./ui/separator";
 
 const formSchema = z.object({
   email: z.string().email({ message: "Correo electrónico inválido." }),
@@ -37,6 +45,12 @@ const formSchema = z.object({
   city: z.string().min(2, { message: "La ciudad debe tener al menos 2 caracteres." }),
   postalCode: z.string().min(4, { message: "El código postal debe tener al menos 4 caracteres." }),
   country: z.string().min(2, { message: "El país debe tener al menos 2 caracteres." }),
+  shippingMethod: z.enum(["capital", "departamentos"], {
+    required_error: "Debes seleccionar un método de envío.",
+  }),
+  deliveryDate: z.date({
+    required_error: "Se requiere una fecha de entrega.",
+  }),
   cardName: z.string().min(2, { message: "El nombre en la tarjeta debe tener al menos 2 caracteres." }),
   cardNumber: z.string().regex(/^\d{16}$/, "Debe tener 16 dígitos"),
   cardExpiry: z.string().regex(/^(0[1-9]|1[0-2])\/\d{2}$/, "Formato MM/AA"),
@@ -46,8 +60,17 @@ const formSchema = z.object({
 export function CheckoutForm() {
   const { toast } = useToast();
   const router = useRouter();
-  const { clearCart } = useCart();
+  const { cart, clearCart } = useCart();
   const { user } = useUser();
+
+  const [shippingCost, setShippingCost] = useState(0);
+
+  const subtotal = cart.items.reduce(
+    (acc, item) => acc + item.product.price * item.quantity,
+    0
+  );
+  const total = subtotal + shippingCost;
+
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -65,16 +88,31 @@ export function CheckoutForm() {
     },
   });
 
+  const selectedShippingMethod = form.watch("shippingMethod");
+
+  useEffect(() => {
+    const freeShippingThreshold = 300;
+    let cost = 0;
+    if (subtotal < freeShippingThreshold) {
+        if (selectedShippingMethod === "capital") {
+            cost = 35;
+        } else if (selectedShippingMethod === "departamentos") {
+            cost = 55;
+        }
+    }
+    setShippingCost(cost);
+  }, [selectedShippingMethod, subtotal]);
+
   useEffect(() => {
     if (user) {
       form.setValue('email', user.email || '');
       form.setValue('name', user.displayName || '');
-      // Potentially pre-fill other fields if they are stored in a user profile document
     }
   }, [user, form]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log("Simulando pago con valores:", values);
+    const finalOrder = { ...values, subtotal, shippingCost, total };
+    console.log("Simulando pago con valores:", finalOrder);
     toast({
       title: "Procesando Pago...",
       description: "Por favor espera mientras procesamos tu pago.",
@@ -97,12 +135,12 @@ export function CheckoutForm() {
           <CardContent className="space-y-4">
             <FormField
               control={form.control}
-              name="email"
+              name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Correo Electrónico</FormLabel>
+                  <FormLabel>Nombre Completo</FormLabel>
                   <FormControl>
-                    <Input placeholder="tu@correo.com" {...field} />
+                    <Input placeholder="Tu Nombre" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -110,12 +148,12 @@ export function CheckoutForm() {
             />
             <FormField
               control={form.control}
-              name="name"
+              name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Nombre Completo</FormLabel>
+                  <FormLabel>Correo Electrónico</FormLabel>
                   <FormControl>
-                    <Input placeholder="Tu Nombre" {...field} />
+                    <Input placeholder="tu@correo.com" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -176,6 +214,103 @@ export function CheckoutForm() {
                 />
             </div>
           </CardContent>
+        </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline">Método de Envío</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6">
+                <FormField
+                control={form.control}
+                name="shippingMethod"
+                render={({ field }) => (
+                    <FormItem className="space-y-3">
+                    <FormControl>
+                        <RadioGroup
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                        className="flex flex-col space-y-1"
+                        >
+                        <FormItem className="flex items-center space-x-3 space-y-0 rounded-md border p-4">
+                            <FormControl>
+                            <RadioGroupItem value="capital" />
+                            </FormControl>
+                            <div className="flex-1">
+                                <FormLabel className="font-normal">
+                                    Ciudad Capital - Q35.00
+                                </FormLabel>
+                                <p className="text-xs text-muted-foreground">
+                                    Entrega estimada: 1-2 días hábiles (Guatex, Cargo Expreso)
+                                </p>
+                            </div>
+                        </FormItem>
+                        <FormItem className="flex items-center space-x-3 space-y-0 rounded-md border p-4">
+                            <FormControl>
+                            <RadioGroupItem value="departamentos" />
+                            </FormControl>
+                             <div className="flex-1">
+                                <FormLabel className="font-normal">
+                                Departamentos - Q55.00
+                                </FormLabel>
+                                <p className="text-xs text-muted-foreground">
+                                    Entrega estimada: 2-3 días hábiles (Forza, Fedex)
+                                </p>
+                            </div>
+                        </FormItem>
+                        </RadioGroup>
+                    </FormControl>
+                    <FormMessage />
+                    </FormItem>
+                )}
+                />
+
+                <FormField
+                control={form.control}
+                name="deliveryDate"
+                render={({ field }) => (
+                    <FormItem className="flex flex-col">
+                    <FormLabel>Fecha de Entrega Programada</FormLabel>
+                    <Popover>
+                        <PopoverTrigger asChild>
+                        <FormControl>
+                            <Button
+                            variant={"outline"}
+                            className={cn(
+                                "w-full pl-3 text-left font-normal",
+                                !field.value && "text-muted-foreground"
+                            )}
+                            >
+                            {field.value ? (
+                                format(field.value, "PPP", { locale: es })
+                            ) : (
+                                <span>Elige una fecha</span>
+                            )}
+                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                            </Button>
+                        </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                            mode="single"
+                            selected={field.value}
+                            onSelect={field.onChange}
+                            disabled={(date) => {
+                                const today = new Date();
+                                const thirtyDaysFromNow = new Date();
+                                today.setHours(0,0,0,0);
+                                thirtyDaysFromNow.setDate(today.getDate() + 30);
+                                return date <= today || date > thirtyDaysFromNow;
+                            }}
+                            initialFocus
+                        />
+                        </PopoverContent>
+                    </Popover>
+                    <FormMessage />
+                    </FormItem>
+                )}
+                />
+            </CardContent>
         </Card>
 
         <Card>
@@ -254,8 +389,36 @@ export function CheckoutForm() {
             </div>
           </CardContent>
         </Card>
+
+        <Card>
+            <CardHeader>
+                <CardTitle className="font-headline">Resumen Final</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+                <div className="flex justify-between">
+                    <span className="text-muted-foreground">Subtotal</span>
+                    <span>Q{subtotal.toFixed(2)}</span>
+                </div>
+                 <div className="flex justify-between">
+                    <span className="text-muted-foreground">Envío</span>
+                    <span>Q{shippingCost.toFixed(2)}</span>
+                </div>
+                {subtotal >= 300 && (
+                    <div className="flex justify-between text-green-600">
+                        <span >Descuento por envío gratis</span>
+                        <span>-Q{shippingCost.toFixed(2)}</span>
+                    </div>
+                )}
+                <Separator className="my-2" />
+                <div className="flex justify-between font-bold text-lg">
+                    <span>Total</span>
+                    <span>Q{total.toFixed(2)}</span>
+                </div>
+            </CardContent>
+        </Card>
+
         <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={form.formState.isSubmitting}>
-            {form.formState.isSubmitting ? 'Procesando...' : 'Realizar Pedido'}
+            {form.formState.isSubmitting ? 'Procesando...' : `Pagar Q${total.toFixed(2)}`}
         </Button>
       </form>
     </Form>
