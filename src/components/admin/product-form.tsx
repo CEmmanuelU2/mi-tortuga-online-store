@@ -1,3 +1,4 @@
+
 'use client';
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -32,6 +33,7 @@ import Image from "next/image";
 import { useState, useRef } from "react";
 import { useAuth } from "@/firebase";
 import { uploadProfilePicture } from "@/lib/storage";
+import { Label } from "@/components/ui/label";
 
 const imageSchema = z.object({
   id: z.string(),
