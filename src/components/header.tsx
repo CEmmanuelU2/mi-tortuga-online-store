@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -74,7 +75,8 @@ export default function Header() {
                   </Link>
                 )}
                  {isAdmin && (
-                  <Link href="/admin" className="text-lg font-medium text-primary hover:text-primary/90">
+                  <Link href="/admin" className="flex items-center gap-2 text-lg font-medium text-primary hover:text-primary/90">
+                    <Shield size={18}/>
                     Admin
                   </Link>
                 )}
