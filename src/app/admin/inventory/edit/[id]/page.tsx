@@ -4,25 +4,26 @@
 import { ProductForm } from "@/components/admin/product-form";
 import { useUser } from "@/firebase";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useParams, notFound } from "next/navigation";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { products } from "@/lib/data";
-import { notFound } from "next/navigation";
 
 const adminEmail = "mitortugaadmin@gmail.com";
 
-export default function EditProductPage({ params }: { params: { id: string }}) {
+export default function EditProductPage() {
     const { user, isUserLoading } = useUser();
     const router = useRouter();
+    const params = useParams();
+    const id = params.id as string;
 
-    const product = products.find(p => p.id === params.id);
+    const product = products.find(p => p.id === id);
 
     useEffect(() => {
         if (!isUserLoading && (!user || user.email !== adminEmail)) {
-            router.push(`/login?redirect=/admin/inventory/edit/${params.id}`);
+            router.push(`/login?redirect=/admin/inventory/edit/${id}`);
         }
-    }, [user, isUserLoading, router, params.id]);
+    }, [user, isUserLoading, router, id]);
 
     if (isUserLoading || !user) {
         return (
