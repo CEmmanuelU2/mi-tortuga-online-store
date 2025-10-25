@@ -214,7 +214,7 @@
     },
     {
       "id": "decor5",
-      "imageUrl": "https://images.unsplash.com/photo-1577736149712-3a05984411a8?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%D%3D",
+      "imageUrl": "https://images.unsplash.com/photo-1577736149712-3a05984411a8?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "madera de mopani"
     },
     {
@@ -254,7 +254,7 @@
     },
     {
       "id": "health4",
-      "imageUrl": "https://images.unsplash.com/photo-1581898635609-52f71bfef492?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%G%3D%3D",
+      "imageUrl": "https://images.unsplash.com/photo-1581898635609-52f71bfef492?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "bombilla infrarroja"
     },
     {
@@ -320,6 +320,241 @@
       "description": "Avatar para el usuario Sofía",
       "imageUrl": "https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=1972&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "mujer sonriendo"
+    },
+    {
+      "id": "turtle9",
+      "imageUrl": "https://images.unsplash.com/photo-1593991343354-1a686942a3a9?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "map turtle"
+    },
+    {
+      "id": "food7",
+      "imageUrl": "https://images.unsplash.com/photo-1425082661705-1834bfd09dca?q=80&w=2076&auto=format&fit=crop",
+      "imageHint": "live crickets"
+    },
+    {
+      "id": "equipment10",
+      "imageUrl": "https://images.unsplash.com/photo-1611095966432-c280f145b5b2?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "terrarium lighting"
+    },
+    {
+      "id": "decor8",
+      "imageUrl": "https://images.unsplash.com/photo-1587300003382-0800ea675116?q=80&w=1974&auto=format&fit=crop",
+      "imageHint": "fir bark"
+    },
+    {
+      "id": "equipment11",
+      "imageUrl": "https://images.unsplash.com/photo-1610492873836-54f3cce9b5e5?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "internal filter"
+    },
+    {
+      "id": "health8",
+      "imageUrl": "https://images.unsplash.com/photo-1556742502-ec7c0e9f34b1?q=80&w=1974&auto=format&fit=crop",
+      "imageHint": "reptile cleaner"
+    },
+    {
+      "id": "equipment12",
+      "imageUrl": "https://images.unsplash.com/photo-1606231034237-3277dd62f924?q=80&w=1932&auto=format&fit=crop",
+      "imageHint": "heat mat"
+    },
+    {
+      "id": "turtle10",
+      "imageUrl": "https://images.unsplash.com/photo-1544552864-74314151a4a4?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "sulcata tortoise"
+    },
+    {
+      "id": "decor9",
+      "imageUrl": "https://images.unsplash.com/photo-1509420316987-d17951f0f49a?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "sphagnum moss"
+    },
+    {
+      "id": "accessory4",
+      "imageUrl": "https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "corner bowl"
+    },
+    {
+      "id": "health9",
+      "imageUrl": "https://images.unsplash.com/photo-1580299232335-94a3a1608378?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "halogen bulb"
+    },
+    {
+      "id": "food8",
+      "imageUrl": "https://images.unsplash.com/photo-1628155930542-e43a3348059e?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "reptile gel food"
+    },
+    {
+      "id": "turtle11",
+      "imageUrl": "https://images.unsplash.com/photo-1587934958865-2a91a98e0559?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "cumberland slider"
+    },
+    {
+      "id": "service5",
+      "imageUrl": "https://images.unsplash.com/photo-1561037404-61cd68aa615b?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "pet boarding"
+    },
+    {
+      "id": "equipment13",
+      "imageUrl": "https://images.unsplash.com/photo-1530389361604-f5fb2936a855?q=80&w=2072&auto=format&fit=crop",
+      "imageHint": "humidity controller"
+    },
+    {
+      "id": "decor10",
+      "imageUrl": "https://images.unsplash.com/photo-1528826393433-159670a59929?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "cattapa leaves"
+    },
+    {
+      "id": "accessory5",
+      "imageUrl": "https://images.unsplash.com/photo-1543002588-b9b656e99c49?q=80&w=1974&auto=format&fit=crop",
+      "imageHint": "book about turtles"
+    },
+    {
+      "id": "turtle12",
+      "imageUrl": "https://images.unsplash.com/photo-1528999951493-455214532688?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "softshell turtle"
+    },
+    {
+      "id": "food9",
+      "imageUrl": "https://images.unsplash.com/photo-1608408891486-f5cade977d19?q=80&w=1932&auto=format&fit=crop",
+      "imageHint": "hatchling food"
+    },
+    {
+      "id": "health10",
+      "imageUrl": "https://images.unsplash.com/photo-1620423855978-e5d74a7bef30?q=80&w=1974&auto=format&fit=crop",
+      "imageHint": "uvb meter"
+    },
+    {
+      "id": "habitat7",
+      "imageUrl": "https://images.unsplash.com/photo-1618218825842-938d15479a9f?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "pvc reptile enclosure"
+    },
+    {
+      "id": "accessory6",
+      "imageUrl": "https://images.unsplash.com/photo-1587266112345-f384c1a43382?q=80&w=1974&auto=format&fit=crop",
+      "imageHint": "forceps"
+    },
+    {
+      "id": "equipment14",
+      "imageUrl": "https://images.unsplash.com/photo-1628707350151-867b4530f403?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "ceramic heat emitter"
+    },
+    {
+      "id": "accessory7",
+      "imageUrl": "https://images.unsplash.com/photo-1631092364233-3cf63c89c424?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "reptile incubator"
+    },
+    {
+      "id": "turtle13",
+      "imageUrl": "https://images.unsplash.com/photo-1587934958865-2a91a98e0559?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "yellow belly slider"
+    },
+    {
+      "id": "decor11",
+      "imageUrl": "https://images.unsplash.com/photo-1604455444857-5c245a05b385?q=80&w=1974&auto=format&fit=crop",
+      "imageHint": "3d background terrarium"
+    },
+    {
+      "id": "health11",
+      "imageUrl": "https://images.unsplash.com/photo-1614981591833-928688493a95?q=80&w=1966&auto=format&fit=crop",
+      "imageHint": "mercury vapor bulb"
+    },
+    {
+      "id": "food10",
+      "imageUrl": "https://images.unsplash.com/photo-1569485269113-763dd1bc2a65?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "superworms"
+    },
+    {
+      "id": "turtle14",
+      "imageUrl": "https://images.unsplash.com/photo-1629898565869-317d71cf4523?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "mud turtle"
+    },
+    {
+      "id": "equipment15",
+      "imageUrl": "https://images.unsplash.com/photo-1639600993675-2281b2c939f0?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "air pump aquarium"
+    },
+    {
+      "id": "accessory8",
+      "imageUrl": "https://images.unsplash.com/photo-1561037404-61cd68aa615b?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "pet carrier"
+    },
+    {
+      "id": "decor12",
+      "imageUrl": "https://images.unsplash.com/photo-1591783447924-2c53a2a6a687?q=80&w=1966&auto=format&fit=crop",
+      "imageHint": "cypress mulch"
+    },
+    {
+      "id": "service6",
+      "imageUrl": "https://images.unsplash.com/photo-1631092364233-3cf63c89c424?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "reptile breeding"
+    },
+    {
+      "id": "turtle15",
+      "imageUrl": "https://images.unsplash.com/photo-1537629096387-bf1e0ed74b78?q=80&w=1932&auto=format&fit=crop",
+      "imageHint": "aldabra tortoise"
+    },
+    {
+      "id": "health12",
+      "imageUrl": "https://images.unsplash.com/photo-1530389361604-f5fb2936a855?q=80&w=2072&auto=format&fit=crop",
+      "imageHint": "temperature gun"
+    },
+    {
+      "id": "equipment16",
+      "imageUrl": "https://images.unsplash.com/photo-1560067239-aaa8a29e2563?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "pond fogger"
+    },
+    {
+      "id": "food11",
+      "imageUrl": "https://images.unsplash.com/photo-1599499604383-84b3e8a4a242?q=80&w=1974&auto=format&fit=crop",
+      "imageHint": "cuttlebone"
+    },
+    {
+      "id": "service7",
+      "imageUrl": "https://images.unsplash.com/photo-1540555219593-c399a3806f14?q=80&w=1964&auto=format&fit=crop",
+      "imageHint": "glass fence"
+    },
+    {
+      "id": "turtle16",
+      "imageUrl": "https://images.unsplash.com/photo-1615952340504-4cec8b28514c?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "reeves turtle"
+    },
+    {
+      "id": "decor13",
+      "imageUrl": "https://images.unsplash.com/photo-1516233758813-a78d1b448665?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "aquarium gravel"
+    },
+    {
+      "id": "accessory9",
+      "imageUrl": "https://images.unsplash.com/photo-1628155930542-e43a3348059e?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "aquarium net"
+    },
+    {
+      "id": "equipment17",
+      "imageUrl": "https://images.unsplash.com/photo-1618218825842-938d15479a9f?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "bioactive terrarium"
+    },
+    {
+      "id": "service8",
+      "imageUrl": "https://images.unsplash.com/photo-1579584393956-8c55835698c4?q=80&w=2127&auto=format&fit=crop",
+      "imageHint": "lab test"
+    },
+    {
+      "id": "turtle17",
+      "imageUrl": "https://images.unsplash.com/photo-1518063319814-2d1844b12b5d?q=80&w=1974&auto=format&fit=crop",
+      "imageHint": "yucatan box turtle"
+    },
+    {
+      "id": "food12",
+      "imageUrl": "https://images.unsplash.com/photo-1608408891486-f5cade977d19?q=80&w=1932&auto=format&fit=crop",
+      "imageHint": "mazuri turtle food"
+    },
+    {
+      "id": "accessory10",
+      "imageUrl": "https://images.unsplash.com/photo-1628707350151-867b4530f403?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "heat lamp cage"
+    },
+    {
+      "id": "decor14",
+      "imageUrl": "https://images.unsplash.com/photo-1509420316987-d17951f0f49a?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "moss wall"
     }
   ]
 }
