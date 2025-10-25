@@ -18,7 +18,7 @@ import { GoogleIcon } from "@/components/icons/google";
 import { FacebookIcon } from "@/components/icons/facebook";
 import { MicrosoftIcon } from "@/components/icons/microsoft";
 import { useAuth } from "@/firebase";
-import { signInWithEmailAndPassword, GoogleAuthProvider, FacebookAuthProvider, OAuthProvider, signInWithPopup, AuthErrorCodes } from "firebase/auth";
+import { signInWithEmailAndPassword, GoogleAuthProvider, FacebookAuthProvider, OAuthProvider, signInWithPopup } from "firebase/auth";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 
@@ -45,7 +45,8 @@ export default function LoginPage() {
       router.push(redirectUrl);
     } catch (error: any) {
       let errorMessage = "Ocurrió un error inesperado. Por favor, inténtalo de nuevo.";
-      if (error.code === AuthErrorCodes.INVALID_CREDENTIAL) {
+      // Specific error handling for invalid credentials
+      if (error.code === 'auth/invalid-credential') {
         errorMessage = "El correo electrónico o la contraseña no son correctos. Por favor, verifica tus credenciales.";
       } else {
         // Log other unexpected errors to the console for debugging
