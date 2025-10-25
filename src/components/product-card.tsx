@@ -13,7 +13,7 @@ import { Button } from "./ui/button";
 import { StarRating } from "./star-rating";
 
 export function ProductCard({ product }: { product: Product }) {
-  const averageRating = product.reviews.length > 0
+  const averageRating = product.reviews && product.reviews.length > 0
     ? product.reviews.reduce((acc, review) => acc + review.rating, 0) / product.reviews.length
     : 0;
 
@@ -41,7 +41,7 @@ export function ProductCard({ product }: { product: Product }) {
         </CardTitle>
         <div className="flex items-center gap-2">
             <StarRating rating={averageRating} size="sm" />
-            <span className="text-xs text-muted-foreground">({product.reviews.length})</span>
+            <span className="text-xs text-muted-foreground">({product.reviews?.length || 0})</span>
         </div>
       </CardContent>
       <CardFooter className="p-4 pt-0 flex justify-between items-center">
@@ -63,5 +63,3 @@ function AddToCartButtonSimple({ product }: { product: Product }) {
         </Button>
     )
 }
-
-    

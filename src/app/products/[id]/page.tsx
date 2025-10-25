@@ -51,8 +51,10 @@ export default function ProductDetailPage({
   }
 
   const averageRating =
-    product.reviews.reduce((acc, review) => acc + review.rating, 0) /
-    product.reviews.length;
+    product.reviews && product.reviews.length > 0
+    ? product.reviews.reduce((acc, review) => acc + review.rating, 0) /
+      product.reviews.length
+    : 0;
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
@@ -63,7 +65,7 @@ export default function ProductDetailPage({
           <h1 className="text-3xl lg:text-4xl font-headline font-bold">{product.name}</h1>
           <div className="mt-2 flex items-center gap-2">
             <StarRating rating={averageRating} />
-            <span className="text-muted-foreground text-sm">({product.reviews.length} reseñas)</span>
+            <span className="text-muted-foreground text-sm">({product.reviews?.length || 0} reseñas)</span>
           </div>
           <p className="mt-4 text-lg text-muted-foreground">{product.description}</p>
           <p className="mt-4 text-3xl font-bold font-headline text-primary">Q{product.price.toFixed(2)}</p>
@@ -101,7 +103,7 @@ export default function ProductDetailPage({
       </div>
 
       <div className="mt-16">
-        <ProductReviews reviews={product.reviews} />
+        <ProductReviews reviews={product.reviews || []} />
       </div>
 
       <div className="mt-16">
@@ -110,5 +112,3 @@ export default function ProductDetailPage({
     </div>
   );
 }
-
-    

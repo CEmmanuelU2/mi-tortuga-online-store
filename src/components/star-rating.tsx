@@ -9,15 +9,18 @@ interface StarRatingProps {
 }
 
 export function StarRating({ rating, maxRating = 5, size = 'default', className }: StarRatingProps) {
-  const fullStars = Math.floor(rating);
-  const halfStar = rating % 1 >= 0.5;
+  // Ensure rating is a valid number, default to 0 if not.
+  const validRating = typeof rating === 'number' && !isNaN(rating) ? rating : 0;
+
+  const fullStars = Math.floor(validRating);
+  const halfStar = validRating % 1 >= 0.5;
   const emptyStars = maxRating - fullStars - (halfStar ? 1 : 0);
 
   const starSize = size === 'sm' ? 'h-3 w-3' : 'h-4 w-4';
 
   return (
     <div className={cn('flex items-center gap-0.5 text-amber-500', className)}>
-      {[...Array(fullStars)].map((_, i) => (
+      {[...Array(fullStars > 0 ? fullStars : 0)].map((_, i) => (
         <Star key={`full-${i}`} className={cn(starSize, 'fill-current')} />
       ))}
       {halfStar && (
@@ -28,7 +31,7 @@ export function StarRating({ rating, maxRating = 5, size = 'default', className 
             </div>
         </div>
       )}
-      {[...Array(emptyStars)].map((_, i) => (
+      {[...Array(emptyStars > 0 ? emptyStars : 0)].map((_, i) => (
         <Star key={`empty-${i}`} className={cn(starSize, 'text-muted-foreground/50 fill-current')} />
       ))}
     </div>
