@@ -3,322 +3,322 @@
     {
       "id": "hero",
       "description": "Una hermosa tortuga nadando con elegancia en aguas azules y cristalinas.",
-      "imageUrl": "https://images.unsplash.com/photo-1598972355763-33b528976f75?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0dXJ0bGUlMjBvY2VhbnxlbnwwfHx8fDE3NjE0MTkyMzl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1598972355763-33b528976f75?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "tortuga oceano"
     },
     {
       "id": "turtle1",
       "description": "Una tortuga de caja oriental con un vibrante patrón en su caparazón.",
-      "imageUrl": "https://images.unsplash.com/photo-1620367849004-b31d11e02fb1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Ym94JTIwdHVydGxlfGVufDB8fHx8MTc2MTQxOTI0MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1518063319814-2d1844b12b5d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "tortuga de caja"
     },
     {
       "id": "turtle2",
       "description": "Una tortuga de orejas rojas tomando el sol en un tronco.",
-      "imageUrl": "https://images.unsplash.com/photo-1696174871360-b61511bb745b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzbGlkZXIlMjB0dXJ0bGV8ZW58MHx8fHwxNzYxNDE5MjM5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1587934958865-2a91a98e0559?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "tortuga de orejas rojas"
     },
     {
       "id": "turtle3",
       "description": "Una tortuga Sulcata bebé.",
-      "imageUrl": "https://images.unsplash.com/photo-1629898565869-317d71cf4523?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdWxjYXRhJTIwdG9ydG9pc2UlMjBiYWJ5fGVufDB8fHx8MTc2MjA1NzU0Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1544552864-74314151a4a4?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "tortuga sulcata"
     },
     {
       "id": "turtle4",
       "description": "Una tortuga de patas rojas con escamas rojas.",
-      "imageUrl": "https://images.unsplash.com/photo-1550100228-1d94157b85f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZWQlMjBmb290ZWQlMjB0b3J0b2lzZXxlbnwwfHx8fDE3Mzc3ODEwNTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1550100228-1d94157b85f2?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "tortuga de patas rojas"
     },
     {
       "id": "turtle5",
       "description": "Una colorida tortuga pintada.",
-      "imageUrl": "https://images.unsplash.com/photo-1594458395543-855734563a35?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYWludGVkJTIwdHVydGxlfGVufDB8fHx8MTczNzc4MTA4OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1594458395543-855734563a35?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "tortuga pintada"
     },
     {
       "id": "food1",
       "description": "Un recipiente con pellets de comida premium para tortugas.",
-      "imageUrl": "https://images.unsplash.com/photo-1608408891486-f5cade977d19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxwZXQlMjBmb29kfGVufDB8fHx8MTc2MTM3MDM5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1608408891486-f5cade977d19?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "comida para mascotas"
     },
     {
       "id": "food2",
       "description": "Alimento alto en fibra para tortugas terrestres.",
-      "imageUrl": "https://images.unsplash.com/photo-1517232592428-445e86959f6d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0b3J0b2lzZSUyMGZvb2R8ZW58MHx8fHwxNzM3NzgxMjYwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1517232592428-445e86959f6d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "comida para tortuga terrestre"
     },
     {
       "id": "food3",
       "description": "Camarones de río secos para tortugas.",
-      "imageUrl": "https://images.unsplash.com/photo-1599499604383-84b3e8a4a242?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkcmllZCUyMHNocmltcHxlbnwwfHx8fDE3Mzc3ODEyODd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1599499604383-84b3e8a4a242?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "camarones secos"
     },
     {
       "id": "supplement1",
       "description": "Una botella de suplemento de calcio en polvo para reptiles.",
-      "imageUrl": "https://images.unsplash.com/photo-1729701792974-2a7341116fb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx2aXRhbWluJTIwcG93ZGVyfGVufDB8fHx8MTc2MTQxOTIzOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1579584393956-8c55835698c4?q=80&w=2127&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "vitamina en polvo"
     },
     {
       "id": "supplement2",
       "description": "Multivitamínico en polvo para reptiles.",
-      "imageUrl": "https://images.unsplash.com/photo-1628537554918-21293a90344d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZXB0aWxlJTIwdml0YW1pbnN8ZW58MHx8fHwxNzM3NzgxMzY4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1628537554918-21293a90344d?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "vitaminas para reptiles"
     },
     {
       "id": "supplement3",
       "description": "Un bloque de calcio de lenta liberación.",
-      "imageUrl": "https://images.unsplash.com/photo-1653150103131-25569a19958d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYWxjaXVtJTIwYmxvY2t8ZW58MHx8fHwxNzYxNDIyNjcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1628155930542-e43a3348059e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "bloque de calcio"
     },
     {
       "id": "habitat1",
       "description": "Un kit completo de tanque de inicio para tortugas.",
-      "imageUrl": "https://images.unsplash.com/photo-1605050000972-3c661ca35011?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHx0dXJ0bGUlMjB0YW5rfGVufDB8fHx8MTc2MTQxOTIzOXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1605050000972-3c661ca35011?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "tanque para tortuga"
     },
     {
       "id": "habitat2",
       "description": "Un recinto de madera para tortugas terrestres.",
-      "imageUrl": "https://images.unsplash.com/photo-1618218825842-938d15479a9f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0b3J0b2lzZSUyMGVuY2xvc3VyZXxlbnwwfHx8fDE3Mzc3ODE1MDB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1618218825842-938d15479a9f?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "recinto para tortuga terrestre"
     },
     {
       "id": "habitat3",
       "description": "Un estanque preformado para jardín.",
-      "imageUrl": "https://images.unsplash.com/photo-1595998185568-2a981c2d089e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnYXJkZW4lMjBwb25kfGVufDB8fHx8MTczNzc4MTUzM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1595998185568-2a981c2d089e?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "estanque de jardín"
     },
     {
       "id": "habitat4",
       "description": "Una mesa para tortugas de superficie abierta.",
-      "imageUrl": "https://images.unsplash.com/photo-1692478369049-d8f0d3d4bb5d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dG9ydG9pc2UlMjB0YWJsZXxlbnwwfHx8fDE3NjE0MjI2NzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-151770154σμg_I?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "mesa para tortugas"
     },
     {
       "id": "accessory1",
       "description": "Una plataforma flotante para que las tortugas tomen el sol.",
-      "imageUrl": "https://images.unsplash.com/photo-1629898565869-317d71cf4523?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0dXJ0bGUlMjBiYXNraW5nfGVufDB8fHx8MTczNzc4MTU5Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1629898565869-317d71cf4523?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "plataforma para tomar el sol"
     },
     {
       "id": "equipment1",
       "description": "Un filtro de bote para un acuario grande.",
-      "imageUrl": "https://images.unsplash.com/photo-1610492873836-54f3cce9b5e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhcXVhcml1bSUyMGZpbHRlcnxlbnwwfHx8fDE3Mzc3ODE2MzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1610492873836-54f3cce9b5e5?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "filtro de acuario"
     },
     {
       "id": "equipment2",
       "description": "Un calentador de agua sumergible.",
-      "imageUrl": "https://images.unsplash.com/photo-1524108878281-f9d6d7c09a3c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3YXRlciUyMGhlYXRlcnxlbnwwfHx8fDE3NjE0MjI2NzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1524108878281-f9d6d7c09a3c?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "calentador de agua"
     },
     {
       "id": "equipment3",
       "description": "Un accesorio de lámpara dual para calor y UVB.",
-      "imageUrl": "https://images.unsplash.com/photo-1631092364233-3cf63c89c424?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZXB0aWxlJTIwbGFtcHxlbnwwfHx8fDE3Mzc3ODE3MDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1631092364233-3cf63c89c424?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "lámpara para reptiles"
     },
     {
       "id": "equipment4",
       "description": "Un filtro de cascada para estanque.",
-      "imageUrl": "https://images.unsplash.com/photo-1560067239-aaa8a29e2563?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwb25kJTIwd2F0ZXJmYWxsfGVufDB8fHx8MTczNzc4MTczMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1560067239-aaa8a29e2563?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "cascada de estanque"
     },
     {
       "id": "health1",
       "description": "Una bombilla de vapor de mercurio para reptiles.",
-      "imageUrl": "https://images.unsplash.com/photo-1646437411140-9bede3583750?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxyZXB0aWxlJTIwYnVsYnxlbnwwfHx8fDE3NjE0MjI2NzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1614981591833-928688493a95?q=80&w=1966&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "bombilla para reptiles"
     },
     {
       "id": "health2",
       "description": "Una botella de acondicionador de agua.",
-      "imageUrl": "https://images.unsplash.com/photo-1707910393296-10205ea8336f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3YXRlciUyMGNvbmRpdGlvbmVyfGVufDB8fHx8MTc2MTQyMjY3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-155674205ėd5b?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "acondicionador de agua"
     },
     {
       "id": "health3",
       "description": "Un termómetro e higrómetro digital.",
-      "imageUrl": "https://images.unsplash.com/photo-1620423855978-e5d74a7bef30?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkaWdpdGFsJTIwaHlncm9tZXRlcnxlbnwwfHx8fDE3NjE0MjI2NzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1620423855978-e5d74a7bef30?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "higrómetro digital"
     },
     {
       "id": "decor1",
       "description": "Un ladrillo de sustrato de fibra de coco.",
-      "imageUrl": "https://images.unsplash.com/photo-1616098042128-d890693a618e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2NvbnV0JTIwZmliZXJ8ZW58MHx8fHwxNzM3NzgyMDQ1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1616098042128-d890693a618e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "fibra de coco"
     },
     {
       "id": "decor2",
       "description": "Una cueva de resina para un terrario.",
-      "imageUrl": "https://images.unsplash.com/photo-1679339641930-062db2af71c8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZXB0aWxlJTIwY2F2ZXxlbnwwfHx8fDE3NjE0MjI2NzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1604455444857-5c245a05b385?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "cueva para reptiles"
     },
     {
       "id": "service1",
       "description": "Un hábitat para tortugas diseñado profesionalmente en el vestíbulo de un hotel.",
-      "imageUrl": "https://images.unsplash.com/photo-1540555219593-c399a3806f14?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxob3RlbCUyMGxvYmJ5JTIwYXF1YXJpdW18ZW58MHx8fHwxNzM3NzgyMTEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1540555219593-c399a3806f14?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "acuario de hotel"
     },
     {
       "id": "turtle6",
-      "imageUrl": "https://images.unsplash.com/photo-1537629096387-bf1e0ed74b78?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxsZW9wYXJkJTIwdG9ydG9pc2V8ZW58MHx8fHwxNzYxNDIyNjcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1537629096387-bf1e0ed74b78?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "tortuga leopardo"
     },
     {
       "id": "turtle7",
-      "imageUrl": "https://images.unsplash.com/photo-1698430310129-17e01f622e96?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtdXNrJTIwdHVydGxlfGVufDB8fHx8MTc2MTQyMjY3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1629898565869-317d71cf4523?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "tortuga de almizcle"
     },
     {
       "id": "turtle8",
-      "imageUrl": "https://images.unsplash.com/photo-1615952340504-4cec8b28514c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxydXNzaWFuJTIwdG9ydG9pc2V8ZW58MHx8fHwxNzYxNDIyNjcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1615952340504-4cec8b28514c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "tortuga rusa"
     },
     {
       "id": "food4",
-      "imageUrl": "https://images.unsplash.com/photo-1569485269113-763dd1bc2a65?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxtZWFsd29ybXN8ZW58MHx8fHwxNzYxNDIyNjcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1569485269113-763dd1bc2a65?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "gusanos de la harina"
     },
     {
       "id": "food5",
-      "imageUrl": "https://images.unsplash.com/photo-1568608235544-f8ff98a1cec3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYW5kZWxpb24lMjBsZWF2ZXN8ZW58MHx8fHwxNzYxNDIyNjcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1568608235544-f8ff98a1cec3?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "hojas de diente de león"
     },
     {
       "id": "food6",
-      "imageUrl": "https://images.unsplash.com/photo-1746487215913-fe6d3b5a5bb4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8dHVydGxlJTIwZ2VsfGVufDB8fHx8MTc2MTQyMjY3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1628155930542-e43a3348059e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "gel para tortuga"
     },
     {
       "id": "habitat5",
-      "imageUrl": "https://images.unsplash.com/photo-1680420272493-7e74964496ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwYW5vcmFtaWMlMjB0YW5rfGVufDB8fHx8MTc2MTQyMjY3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1519642518130-72a080619650?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "tanque panorámico"
     },
     {
       "id": "habitat6",
-      "imageUrl": "https://images.unsplash.com/photo-1739784804389-f5e70a7c8871?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxvdXRkb29yJTIwcGVufGVufDB8fHx8MTc2MTQyMjY3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1561037404-61cd68aa615b?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "corral exterior"
     },
     {
       "id": "decor3",
-      "imageUrl": "https://images.unsplash.com/photo-1745947825840-3a2af4f93bf1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx0aW1vdGh5JTIwaGF5fGVufDB8fHx8MTc2MTQyMjY3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1591783447924-2c53a2a6a687?q=80&w=1966&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "heno timothy"
     },
     {
       "id": "decor4",
-      "imageUrl": "https://images.unsplash.com/photo-1675879397056-315ef5dfd123?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8aGFuZ2luZyUyMHBsYW50fGVufDB8fHx8MTc2MTQyMjY3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1518001221143-8532585141c2?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "planta colgante"
     },
     {
       "id": "decor5",
-      "imageUrl": "https://images.unsplash.com/photo-1577736149712-3a05984411a8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtb3BhbmklMjB3b29kfGVufDB8fHx8MTc2MTQyMjY3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1577736149712-3a05984411a8?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%D%3D",
       "imageHint": "madera de mopani"
     },
     {
       "id": "decor6",
-      "imageUrl": "https://images.unsplash.com/photo-1743590971737-6bb439ac0882?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYWxjaXVtJTIwc2FuZHxlbnwwfHx8fDE3NjE0MjI2NzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1516233758813-a78d1b448665?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "arena de calcio"
     },
     {
       "id": "decor7",
-      "imageUrl": "https://images.unsplash.com/photo-1739039577684-1e31949fceb2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzcGlkZXIlMjB3b29kfGVufDB8fHx8MTc2MTQyMjY3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1615240369282-35945842c24a?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "madera de araña"
     },
     {
       "id": "equipment5",
-      "imageUrl": "https://images.unsplash.com/photo-1628707350151-867b4530f403?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjbGFtcCUyMGxhbXB8ZW58MHx8fHwxNzYxNDIyNjcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1628707350151-867b4530f403?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "lámpara de pinza"
     },
     {
       "id": "equipment6",
-      "imageUrl": "https://images.unsplash.com/photo-1754666428827-aed0c7f3a045?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Z3JhdmVsJTIwY2xlYW5lcnxlbnwwfHx8fDE3NjE0MjI2NzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1628155930542-e43a3348059e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "limpiador de grava"
     },
     {
       "id": "equipment7",
-      "imageUrl": "https://images.unsplash.com/photo-1747224317387-ee2e7eaa865d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxkaWdpdGFsJTIwdGltZXJ8ZW58MHx8fHwxNzYxNDIyNjcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1517994112540-009c473b6489?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "temporizador digital"
     },
     {
       "id": "equipment8",
-      "imageUrl": "https://images.unsplash.com/photo-1639600993675-2281b2c939f0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3YXRlciUyMHB1bXB8ZW58MHx8fHwxNzYxMzk4MTE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1639600993675-2281b2c939f0?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "bomba de agua"
     },
     {
       "id": "equipment9",
-      "imageUrl": "https://images.unsplash.com/photo-1530389361604-f5fb2936a855?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx0aGVybW9zdGF0fGVufDB8fHx8MTc2MTQyMjY3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1530389361604-f5fb2936a855?q=80&w=2072&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "termostato"
     },
     {
       "id": "health4",
-      "imageUrl": "https://images.unsplash.com/photo-1581898635609-52f71bfef492?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxpbmZyYXJlZCUyMGJ1bGJ8ZW58MHx8fHwxNzYxNDIyNjcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1581898635609-52f71bfef492?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%G%3D%3D",
       "imageHint": "bombilla infrarroja"
     },
     {
       "id": "health5",
-      "imageUrl": "https://images.unsplash.com/photo-1628771065117-74ccb5690668?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxleWUlMjBkcm9wc3xlbnwwfHx8fDE3NjEzNzAwMDZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1628771065117-74ccb5690668?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "gotas para los ojos"
     },
     {
       "id": "health6",
-      "imageUrl": "https://images.unsplash.com/photo-1698642100418-80681d1653c2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzaGVsbCUyMGNvbmRpdGlvbmVyfGVufDB8fHx8MTc2MTQyMjY3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1522335789203-aabd1fc5445c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "acondicionador de caparazón"
     },
     {
       "id": "health7",
-      "imageUrl": "https://images.unsplash.com/photo-1758939378087-98babd735d5d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHx1dmIlMjBidWxifGVufDB8fHx8MTc2MTQyMjY3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1614981591833-928688493a95?q=80&w=1966&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "bombilla UVB"
     },
     {
       "id": "accessory2",
-      "imageUrl": "https://images.unsplash.com/photo-1559847844-5315695dadae?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmb29kJTIwZGlzaHxlbnwwfHx8fDE3NjE0MTk0NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1559847844-5315695dadae?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "plato de comida"
     },
     {
       "id": "accessory3",
-      "imageUrl": "https://images.unsplash.com/photo-1587266112345-f384c1a43382?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmZWVkaW5nJTIwdG9uZ3N8ZW58MHx8fHwxNzYxNDIyNjcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1587266112345-f384c1a43382?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "pinzas de alimentación"
     },
     {
       "id": "service2",
-      "imageUrl": "https://images.unsplash.com/photo-1714583173985-fa58ef40c8d4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxtaXN0aW5nJTIwc3lzdGVtfGVufDB8fHx8MTc2MTQyMjY3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-15496417廟210-910202941e?q=80&w=1964&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "sistema de nebulización"
     },
     {
       "id": "service3",
-      "imageUrl": "https://images.unsplash.com/photo-1721572204065-1d37e11d9fd1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwb25kJTIwbWFpbnRlbmFuY2V8ZW58MHx8fHwxNzYxNDIyNjcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1560067239-aaa8a29e2563?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "mantenimiento de estanque"
     },
     {
       "id": "service4",
-      "imageUrl": "https://images.unsplash.com/photo-1707129745885-9dadc8005703?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxudXRyaXRpb24lMjBwbGFufGVufDB8fHx8MTc2MTM1NDAyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1543286386-2e6593068625?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "plan de nutrición"
     },
     {
       "id": "avatar1",
       "description": "Avatar para el usuario Ana",
-      "imageUrl": "https://images.unsplash.com/photo-1610655507808-a59293f4e332?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTM4NTI1OHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "retrato mujer"
     },
     {
       "id": "avatar2",
       "description": "Avatar para el usuario Carlos",
-      "imageUrl": "https://images.unsplash.com/photo-1624395213043-fa2e123b2656?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjEzNjg0OTN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "retrato hombre"
     },
     {
       "id": "avatar3",
       "description": "Avatar para el usuario José",
-      "imageUrl": "https://images.unsplash.com/photo-1624486217002-846e654ac969?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8cGVyc29uJTIwc21pbGluZ3xlbnwwfHx8fDE3NjE0MTY0NzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1976&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "persona sonriendo"
     },
     {
       "id": "avatar4",
       "description": "Avatar para el usuario Sofía",
-      "imageUrl": "https://images.unsplash.com/photo-1692736475357-7c18bfbb808b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBzbWlsaW5nfGVufDB8fHx8MTc2MTM0NTIxMHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1554151228-14d9def656e4?q=80&w=1972&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       "imageHint": "mujer sonriendo"
     }
   ]
