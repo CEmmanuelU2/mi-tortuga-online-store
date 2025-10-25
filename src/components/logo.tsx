@@ -6,15 +6,45 @@ export function Logo() {
       className="h-8 w-8"
       aria-label="Mi Tortuga Logo"
     >
+      {/* Shell */}
       <path
-        d="M50 10 C 27.9 10, 10 27.9, 10 50 C 10 72.1, 27.9 90, 50 90 C 72.1 90, 90 72.1, 90 50 C 90 27.9, 72.1 10, 50 10 Z"
+        d="M25,50 C25,30 75,30 75,50 C75,70 25,70 25,50 Z"
         fill="hsl(var(--primary))"
+        stroke="hsl(var(--primary-foreground))"
+        strokeWidth="4"
       />
+      {/* Head */}
       <path
-        d="M35 35 L 65 65 M 65 35 L 35 65 M 50 20 V 80 M 20 50 H 80"
-        fill="none"
+        d="M70,35 C75,30 85,30 90,35 C95,40 95,50 90,55 C85,60 75,60 70,55"
+        fill="hsl(var(--primary))"
+        stroke="hsl(var(--primary-foreground))"
+        strokeWidth="4"
+      />
+      {/* Legs */}
+      <path
+        d="M30,70 L20,80"
         stroke="hsl(var(--primary-foreground))"
         strokeWidth="6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M70,70 L80,80"
+        stroke="hsl(var(--primary-foreground))"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+        <path
+        d="M30,30 L20,20"
+        stroke="hsl(var(--primary-foreground))"
+        strokeWidth="6"
+        strokeLinecap="round"
+      />
+      {/* Shell Pattern */}
+       <path
+        d="M50,32 V68 M28,50 H72"
+        fill="none"
+        stroke="hsl(var(--primary-foreground))"
+        strokeWidth="3"
         strokeLinecap="round"
       />
     </svg>
