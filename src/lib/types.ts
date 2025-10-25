@@ -1,5 +1,6 @@
 export type Product = {
   id: string;
+  productCode: string;
   name: string;
   description: string;
   longDescription: string;

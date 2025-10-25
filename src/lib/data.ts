@@ -23,6 +23,7 @@ export const products: Product[] = [
   // Animales Vivos
   {
     id: 'prod_1',
+    productCode: 'ID000001',
     name: 'Tortuga de Caja Oriental',
     description: 'Pequeña y amigable, con un caparazón de hermosos patrones.',
     longDescription: 'La tortuga de caja oriental es conocida por su naturaleza dócil y su impresionante caparazón en forma de cúpula. Son una excelente mascota para quienes se inician en el mundo de las tortugas terrestres. \n\n**Cuidados:**\n- **Dieta:** Omnívora, disfruta de una mezcla de insectos, vegetales de hoja verde y frutas.\n- **Hábitat:** Requiere un terrario espacioso con sustrato para excavar, un escondite y un plato de agua poco profundo.\n- **Temperatura:** Necesita un gradiente térmico con un punto de calor de 29-32°C.',
@@ -39,6 +40,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_2',
+    productCode: 'ID000002',
     name: 'Tortuga de Orejas Rojas (Jicotea)',
     description: 'Una popular y activa tortuga acuática, ideal para principiantes.',
     longDescription: 'La tortuga de orejas rojas es una de las mascotas acuáticas más populares. Son nadadoras activas y curiosas, conocidas por la distintiva mancha roja detrás de sus ojos. \n\n**Cuidados:**\n- **Dieta:** Principalmente pellets comerciales de alta calidad, complementados con vegetales y ocasionalmente proteínas.\n- **Hábitat:** Acuaterrario con un potente sistema de filtración, un calentador de agua (24-26°C) y una zona seca para tomar el sol con luz UVB.\n- **Tamaño:** Pueden crecer hasta 30 cm, por lo que requieren un tanque grande a largo plazo.',
@@ -55,6 +57,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_3',
+    productCode: 'ID000003',
     name: 'Tortuga Sulcata (Bebé)',
     description: 'Impresionante tortuga terrestre africana, requiere espacio.',
     longDescription: 'La tortuga Sulcata es la tercera especie de tortuga terrestre más grande del mundo. Son conocidas por su fuerte instinto de excavación y su personalidad activa. No son para principiantes debido a su gran tamaño final y sus necesidades específicas. \n\n**Cuidados:**\n- **Dieta:** Estrictamente herbívora, alta en fibra. Principalmente pastos y heno. Evitar frutas y vegetales con alto contenido de agua.\n- **Hábitat:** Requieren un gran espacio exterior seguro y a prueba de fugas. Son originarias de climas cálidos y secos.\n- **Crecimiento:** Crecen rápidamente y pueden superar los 70 kg de peso.',
@@ -68,6 +71,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_4',
+    productCode: 'ID000004',
     name: 'Tortuga de Patas Rojas',
     description: 'Tortuga terrestre de tamaño mediano con distintivas manchas rojas.',
     longDescription: 'Originarias de las sabanas de América del Sur, estas tortugas son conocidas por su carácter dócil y sus llamativas escamas rojas. Son una excelente opción intermedia para los aficionados a las tortugas terrestres. \n\n**Cuidados:**\n- **Dieta:** Omnívoras, con una dieta equilibrada de vegetales, frutas y proteínas animales.\n- **Hábitat:** Prefieren ambientes con alta humedad. Un terrario grande con sustrato que retenga la humedad es ideal.\n- **Social:** Son generalmente tolerantes con otras tortugas del mismo tamaño.',
@@ -81,6 +85,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_5',
+    productCode: 'ID000005',
     name: 'Tortuga Pintada',
     description: 'Nativa de Norteamérica, con colores vibrantes y muy activa en el agua.',
     longDescription: 'La tortuga pintada es una de las tortugas más coloridas y extendidas de Norteamérica. Su caparazón liso y oscuro contrasta con vibrantes marcas rojas y amarillas en su piel y plastrón. \n\n**Cuidados:**\n- **Dieta:** Omnívoras, disfrutan de una mezcla de pellets, insectos y plantas acuáticas.\n- **Hábitat:** Como la tortuga de orejas rojas, necesita un acuaterrario con excelente filtración, calentador y zona de asoleamiento con UVB.\n- **Comportamiento:** Son excelentes nadadoras y muy activas durante el día.',
@@ -94,6 +99,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_6',
+    productCode: 'ID000006',
     name: 'Pellets Premium para Tortuga Acuática',
     description: 'Pellets ricos en proteínas y fortificados con vitaminas y minerales.',
     longDescription: 'Nuestros Pellets Premium son una dieta base completa y equilibrada para todo tipo de tortugas acuáticas. \n\n**Características:**\n- **Ingredientes:** Formulados con harina de pescado y camarón de alta calidad para un sabor irresistible.\n- **Nutrición:** Fortificados con Vitamina D3 y Calcio para apoyar un crecimiento saludable del caparazón y la estructura ósea.\n- **Uso:** Ideal como alimento diario principal para especies como Jicoteas, Pintadas y de Almizcle.',
@@ -107,6 +113,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_7',
+    productCode: 'ID000007',
     name: 'Calcio con Vitamina D3 (Polvo)',
     description: 'Suplemento esencial para prevenir la enfermedad ósea metabólica.',
     longDescription: 'Un suplemento en polvo indispensable para la salud de todas las tortugas. La deficiencia de calcio es uno de los problemas más comunes y peligrosos en reptiles. \n\n**Beneficios:**\n- **Prevención:** Ayuda a prevenir la Enfermedad Ósea Metabólica (EOM).\n- **Absorción:** La Vitamina D3 es crucial para que el cuerpo pueda absorber y utilizar el calcio correctamente.\n- **Aplicación:** Simplemente espolvorea una ligera capa sobre la comida de tu tortuga (vegetales o insectos) 2-3 veces por semana.',
@@ -120,6 +127,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_8',
+    productCode: 'ID000008',
     name: 'Alimento para Tortuga Terrestre (Alta Fibra)',
     description: 'Dieta alta en fibra a base de heno y hierbas para tortugas terrestres.',
     longDescription: 'Formulado específicamente para las necesidades dietéticas de las tortugas terrestres herbívoras. \n\n**Ideal para:**\n- Especies como Sulcatas, Leopardos y Rusas.\n- **Composición:** A base de heno de fleo (Timothy) y otras hierbas, promueve una digestión saludable y un crecimiento lento y adecuado del caparazón.\n- **Enriquecido:** Contiene los niveles correctos de vitaminas y minerales, eliminando la necesidad de suplementos adicionales si se usa como dieta principal.',
@@ -133,6 +141,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_9',
+    productCode: 'ID000009',
     name: 'Camarones de Río Secos (Golosina)',
     description: 'Golosina natural y rica en proteínas para tortugas acuáticas.',
     longDescription: 'Un premio delicioso y natural que a las tortugas acuáticas les encanta. \n\n**Ventajas:**\n- **Alto en Proteínas:** Fomenta el crecimiento y la energía.\n- **Fuente de Calcio:** El exoesqueleto de los camarones es una fuente natural de calcio.\n- **Uso:** Ofrecer con moderación, 1-2 veces por semana, como un complemento a su dieta principal de pellets. Ayuda a enriquecer su comportamiento alimenticio.',
@@ -146,6 +155,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_10',
+    productCode: 'ID000010',
     name: 'Multivitamínico para Reptiles',
     description: 'Complejo vitamínico completo para la salud general de las tortugas.',
     longDescription: 'Asegura que tu tortuga reciba todo el espectro de nutrientes que necesita para prosperar. \n\n**Componentes Clave:**\n- **Vitamina A:** Esencial para la salud ocular y respiratoria.\n- **Aminoácidos y Minerales:** Un complejo completo para apoyar todas las funciones corporales.\n- **Uso:** Se recomienda usar en alternancia con el suplemento de Calcio + D3, espolvoreándolo sobre la comida una vez por semana.',
@@ -159,6 +169,7 @@ export const products: Product[] = [
   },
     {
     id: 'prod_11',
+    productCode: 'ID000011',
     name: 'Bloque de Calcio de Lenta Liberación',
     description: 'Acondiciona el agua mientras provee calcio esencial.',
     longDescription: 'Una solución fácil y de bajo mantenimiento para acuaterrarios. Este bloque se disuelve lentamente, liberando calcio beneficioso y otros minerales en el agua. \n\n**Funciones:**\n- **Suplemento de Calcio:** Proporciona una fuente constante de calcio que las tortugas pueden absorber.\n- **Acondicionador de Agua:** Ayuda a neutralizar el pH y a mantener el agua en condiciones óptimas.\n- **Duración:** Un bloque es adecuado para tanques de hasta 80 litros y dura varias semanas.',
@@ -172,6 +183,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_12',
+    productCode: 'ID000012',
     name: 'Kit de Acuaterrario para Principiantes (80 Litros)',
     description: 'Todo lo que necesitas para empezar con tu primera tortuga acuática.',
     longDescription: 'Este kit completo elimina las conjeturas al configurar el primer hogar de tu tortuga acuática. \n\n**Incluye:**\n- **Tanque de Vidrio:** 80 litros de capacidad, ideal para una tortuga bebé o pequeña.\n- **Plataforma para Asolearse:** Con ventosas para una fijación segura.\n- **Filtro Interno:** Mantiene el agua limpia y saludable.\n- **Iluminación:** Lámpara de pinza con bombillas UVA/UVB para calor y síntesis de vitamina D3.',
@@ -185,6 +197,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_13',
+    productCode: 'ID000013',
     name: 'Terrario de Madera para Tortuga Terrestre (120cm)',
     description: 'Espacioso y seguro, ideal para especies terrestres medianas.',
     longDescription: 'Un hábitat de alta calidad diseñado para el bienestar de las tortugas terrestres. \n\n**Características:**\n- **Material:** Construido con madera sostenible y resistente a la humedad.\n- **Ventilación:** Paneles de ventilación que aseguran un flujo de aire adecuado, previniendo problemas respiratorios.\n- **Funcionalidad:** Incluye un escondite o "dormitorio" incorporado y soportes metálicos para colgar lámparas de calor y UVB de forma segura.',
@@ -198,6 +211,7 @@ export const products: Product[] = [
   },
     {
     id: 'prod_14',
+    productCode: 'ID000014',
     name: 'Estanque Prefabricado para Jardín (570 Litros)',
     description: 'Crea un oasis para tus tortugas acuáticas en tu propio jardín.',
     longDescription: 'Lleva el hábitat de tus tortugas al siguiente nivel con un estanque exterior. Ideal para climas cálidos como el de Guatemala. \n\n**Ventajas:**\n- **Material Duradero:** Hecho de polietileno de alta densidad, es resistente a los rayos UV y a los impactos.\n- **Diseño Natural:** Forma irregular con múltiples niveles para colocar plantas y crear un entorno de aspecto natural.\n- **Espacio:** Perfecto para albergar varias tortugas acuáticas adultas, dándoles un amplio espacio para nadar.',
@@ -211,6 +225,7 @@ export const products: Product[] = [
   },
     {
     id: 'prod_15',
+    productCode: 'ID000015',
     name: 'Mesa para Tortugas (Deluxe)',
     description: 'Un hábitat abierto y elegante para tortugas terrestres pequeñas.',
     longDescription: 'Las "mesas para tortugas" son una opción popular para especies terrestres pequeñas, ya que ofrecen una ventilación superior. \n\n**Modelo Deluxe Incluye:**\n- **Base con Almacenamiento:** Un gabinete inferior para guardar alimentos y suministros.\n- **Área Privada:** Un escondite cerrado en un extremo para que la tortuga pueda dormir y sentirse segura.\n- **Diseño Elegante:** Se integra bien como un mueble más en el hogar.',
@@ -224,6 +239,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_16',
+    productCode: 'ID000016',
     name: 'Plataforma Flotante para Sol (Grande)',
     description: 'Un muelle flotante y seguro para que tu tortuga tome el sol.',
     longDescription: 'Proporcionar una zona seca para asolearse es absolutamente crucial para la salud de las tortugas acuáticas. \n\n**Características:**\n- **Autoajustable:** La plataforma sube y baja con el nivel del agua.\n- **Fácil Acceso:** Una rampa sumergida y texturizada permite a la tortuga subir sin esfuerzo.\n- **Fijación Segura:** Se sujeta firmemente a la pared del acuario con cuatro ventosas de alta resistencia. El tamaño grande es ideal para tortugas adultas.',
@@ -237,6 +253,7 @@ export const products: Product[] = [
   },
     {
     id: 'prod_17',
+    productCode: 'ID000017',
     name: 'Filtro Canister para Acuaterrario 400 Litros',
     description: 'Filtración potente de múltiples etapas para agua cristalina.',
     longDescription: 'Las tortugas son conocidas por ensuciar mucho el agua. Un filtro canister es la mejor solución para mantener un ambiente limpio. \n\n**Ventajas:**\n- **Potencia Superior:** Ideal para tanques grandes (hasta 400 litros) o con una alta carga biológica.\n- **Filtración Multietapa:** Incluye cestas para material de filtración mecánica (esponjas), química (carbón activado) y biológica (anillos de cerámica).\n- **Bajo Mantenimiento:** Al ser externo, su mantenimiento es más espaciado y limpio que el de los filtros internos.',
@@ -250,6 +267,7 @@ export const products: Product[] = [
   },
    {
     id: 'prod_18',
+    productCode: 'ID000018',
     name: 'Calentador de Agua Sumergible (150W)',
     description: 'Mantiene la temperatura del agua estable para la salud de tu tortuga.',
     longDescription: 'La mayoría de las tortugas acuáticas son de climas cálidos y necesitan una temperatura del agua constante para mantener su metabolismo y sistema inmunológico funcionando correctamente. \n\n**Características:**\n- **Termostato Ajustable:** Permite seleccionar la temperatura exacta (generalmente entre 24-27°C).\n- **Seguridad:** Fabricado con material resistente a los golpes y con sistema de apagado automático si se saca del agua.\n- **Potencia:** 150W es adecuado para acuarios de hasta 150 litros.',
@@ -263,6 +281,7 @@ export const products: Product[] = [
   },
    {
     id: 'prod_19',
+    productCode: 'ID000019',
     name: 'Lámpara Doble para Calor y UVB',
     description: 'Soporte para dos bombillas, una de calor y una de UVB.',
     longDescription: 'Este accesorio 2 en 1 es la solución de iluminación más conveniente para la mayoría de los hábitats de tortugas. \n\n**Funcionalidad:**\n- **Dos Zócalos:** Permite instalar una bombilla para calor (halógena o cerámica) y una bombilla UVB (fluorescente compacta) al mismo tiempo.\n- **Control Independiente:** Cada zócalo tiene su propio interruptor, permitiendo controlar los ciclos de día y noche de forma sencilla.\n- **Diseño:** El interior pulido de las cúpulas maximiza la emisión de luz y calor hacia la zona de asoleamiento.',
@@ -276,6 +295,7 @@ export const products: Product[] = [
   },
    {
     id: 'prod_20',
+    productCode: 'ID000020',
     name: 'Filtro de Cascada para Estanques',
     description: 'Sistema de filtración biológica para estanques de hasta 2000 litros.',
     longDescription: 'La solución profesional para grandes instalaciones en residencias, hoteles o centros comerciales. Este sistema de filtración biológica está diseñado para manejar una alta carga biológica. \n\n**Beneficios:**\n- **Filtración Biológica:** Utiliza una gran superficie de medios biológicos para que las bacterias beneficiosas descompongan los desechos.\n- **Estética y Oxigenación:** Crea una atractiva caída de agua que oxigena el estanque de forma natural, beneficiando a toda la vida acuática.\n- **Fácil de Ocultar:** Se puede integrar fácilmente en el paisaje con rocas y plantas.',
@@ -289,6 +309,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_21',
+    productCode: 'ID000021',
     name: 'Bombilla de Vapor de Mercurio (Todo en Uno)',
     description: 'Proporciona calor, luz visible y rayos UVA/UVB en una sola bombilla.',
     longDescription: 'La solución de iluminación definitiva para grandes terrarios o recintos interiores. Las bombillas de vapor de mercurio son una fuente potente y eficiente para todas las necesidades de tu reptil. \n\n**Ventajas:**\n- **Todo en Uno:** Emite calor, luz visible (UVA) y UVB, simulando la luz solar natural.\n- **Alta Intensidad:** Ideal para hábitats altos donde la luz UVB necesita penetrar una mayor distancia.\n- **Durabilidad:** Tienen una vida útil más larga que las bombillas fluorescentes compactas.',
@@ -302,6 +323,7 @@ export const products: Product[] = [
   },
     {
     id: 'prod_22',
+    productCode: 'ID000022',
     name: 'Acondicionador de Agua para Reptiles',
     description: 'Elimina cloro, cloramina y metales pesados del agua del grifo.',
     longDescription: 'El agua del grifo contiene químicos que pueden ser dañinos para las tortugas. Este acondicionador hace que el agua sea segura al instante. \n\n**Acción:**\n- **Neutraliza Químicos:** Elimina cloro, cloraminas y amoníaco.\n- **Desintoxica Metales:** Neutraliza metales pesados como el cobre y el plomo.\n- **Reduce Estrés:** Contiene extractos botánicos calmantes que ayudan a reducir el estrés durante los cambios de agua.',
@@ -315,6 +337,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_23',
+    productCode: 'ID000023',
     name: 'Termómetro e Higrómetro Digital Dual',
     description: 'Monitorea la temperatura y la humedad con precisión.',
     longDescription: 'Mantener el gradiente de temperatura y la humedad correctos es vital para la salud de una tortuga terrestre. \n\n**Características:**\n- **Doble Sonda:** Permite medir la temperatura en dos puntos distintos (ej. zona caliente y zona fría) y la humedad en un punto.\n- **Pantalla Digital:** Lecturas claras y fáciles de interpretar.\n- **Precisión:** Ofrece mediciones más precisas que los termómetros análogos de dial.',
@@ -328,6 +351,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_24',
+    productCode: 'ID000024',
     name: 'Sustrato de Fibra de Coco',
     description: 'Sustrato natural que mantiene la humedad, ideal para especies tropicales.',
     longDescription: 'Un sustrato 100% natural, seguro y ecológico, ideal para muchas especies de tortugas terrestres. \n\n**Propiedades:**\n- **Retención de Humedad:** Excelente para mantener los niveles de humedad requeridos por especies tropicales como las Tortugas de Patas Rojas.\n- **Excavación:** Su textura suave y esponjosa permite que las tortugas satisfagan su instinto natural de excavar.\n- **Control de Olores:** Ayuda a absorber y descomponer los desechos, controlando los olores en el terrario.',
@@ -341,6 +365,7 @@ export const products: Product[] = [
   },
     {
     id: 'prod_25',
+    productCode: 'ID000025',
     name: 'Cueva de Resina (Aspecto Roca)',
     description: 'Un escondite seguro y de aspecto natural para su tortuga.',
     longDescription: 'Proporcionar escondites es fundamental para reducir el estrés en las tortugas. Esta cueva ofrece un refugio perfecto. \n\n**Detalles:**\n- **Material Seguro:** Hecha de resina de alta calidad, no tóxica y segura para todos los animales.\n- **Aspecto Realista:** El acabado de roca natural se integra perfectamente en cualquier diseño de terrario.\n- **Fácil de Limpiar:** La superficie no porosa previene la acumulación de bacterias y es muy fácil de desinfectar.',
@@ -354,6 +379,7 @@ export const products: Product[] = [
   },
     {
     id: 'prod_26',
+    productCode: 'ID000026',
     name: 'Servicio de Diseño de Hábitat Profesional',
     description: 'Diseño a medida para residencias, hoteles y restaurantes.',
     longDescription: 'Ofrecemos un servicio premium para clientes que desean una exhibición de tortugas espectacular y de bajo mantenimiento. \n\n**El Servicio Incluye:**\n- **Consulta Inicial:** Un biólogo experto evalúa el espacio y discute las especies adecuadas y los objetivos del proyecto.\n- **Diseño 3D:** Creamos una representación digital del hábitat propuesto.\n- **Instalación Completa:** Nuestro equipo se encarga de todo, desde la construcción del recinto hasta la instalación de sistemas de soporte vital (filtración, iluminación, climatización) y la decoración.',
@@ -367,6 +393,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_27',
+    productCode: 'ID000027',
     name: 'Tortuga Leopardo (Bebé)',
     description: 'Hermosa tortuga terrestre con patrones únicos.',
     longDescription: 'La tortuga leopardo es una especie grande y atractiva, famosa por los patrones únicos de su caparazón que se asemejan a las manchas de un leopardo. \n\n**Cuidados:**\n- **Dieta:** Herbívora estricta, requiere una dieta muy alta en fibra y calcio. No deben comer fruta.\n- **Hábitat:** Necesitan un recinto grande, seco y soleado. No hibernan y son sensibles a la humedad y al frío.\n- **Temperamento:** Son generalmente tímidas y de naturaleza tranquila.',
@@ -380,6 +407,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_28',
+    productCode: 'ID000028',
     name: 'Tortuga de Almizcle Común',
     description: 'Pequeña tortuga acuática, ideal para tanques pequeños.',
     longDescription: 'También conocida como "stinkpot", esta pequeña tortuga es casi completamente acuática y una excelente opción para dueños con espacio limitado. \n\n**Cuidados:**\n- **Tamaño:** Rara vez superan los 12 cm, por lo que un acuario de 80 litros es suficiente para un adulto.\n- **Comportamiento:** Son conocidas por caminar por el fondo del acuario más que por nadar activamente. Son tímidas y principalmente nocturnas.\n- **Dieta:** Carnívoras, se alimentan de pellets, insectos y gusanos.',
@@ -393,6 +421,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_29',
+    productCode: 'ID000029',
     name: 'Gusanos de la Harina Vivos',
     description: 'Golosina viva y nutritiva para tortugas omnívoras.',
     longDescription: 'Una excelente manera de enriquecer la dieta y el comportamiento de tu tortuga. \n\n**Beneficios:**\n- **Estimulación:** Fomenta el instinto natural de caza.\n- **Nutrición:** Buena fuente de proteínas y grasas para especies omnívoras como las tortugas de caja.\n- **Uso:** Ofrecer como golosina, no como alimento base. Se deben espolvorear con calcio antes de dárselos a la tortuga.',
@@ -406,6 +435,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_30',
+    productCode: 'ID000030',
     name: 'Pienso de Hojas de Diente de León Secas',
     description: 'Suplemento de forraje natural alto en calcio.',
     longDescription: 'El diente de león es uno de los alimentos más saludables para las tortugas terrestres herbívoras. \n\n**Propiedades:**\n- **Alto en Calcio:** Naturalmente rico en calcio, con una proporción calcio/fósforo ideal.\n- **Fibra:** Promueve una digestión saludable.\n- **Modo de Uso:** Se puede ofrecer seco como forraje o rehidratado y mezclado con otros vegetales.',
@@ -419,6 +449,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_31',
+    productCode: 'ID000031',
     name: 'Acuaterrario Panorámico (280 Litros)',
     description: 'Tanque de lujo con frontal curvo para una vista espectacular.',
     longDescription: 'Ofrece a tus tortugas un hogar de cinco estrellas. El vidrio frontal curvo proporciona una vista panorámica sin distorsiones, convirtiendo tu hábitat en una impresionante pieza central. \n\n**Características:**\n- **Gran Capacidad:** 280 litros, ideal para múltiples tortugas acuáticas o especies que crecen.\n- **Vista Ininterrumpida:** Vidrio de una sola pieza en el frente y los costados.\n- **Mueble Opcional:** Disponible con un mueble a juego para un acabado elegante.',
@@ -432,6 +463,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_32',
+    productCode: 'ID000032',
     name: 'Sustrato de Heno de Timothy',
     description: 'Sustrato comestible y de alta fibra para tortugas terrestres.',
     longDescription: 'El heno de Timothy (o fleo) es un sustrato ideal y seguro para tortugas de desierto y pradera como las Sulcatas y Rusas. \n\n**Ventajas:**\n- **Comestible:** Es seguro si la tortuga lo ingiere, de hecho, es una parte clave de su dieta.\n- **Natural:** Ayuda a recrear un ambiente de pradera seca.\n- **Cómodo:** Permite que las tortugas se entierren y se sientan seguras.',
@@ -445,6 +477,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_33',
+    productCode: 'ID000033',
     name: 'Lámpara de Pinza con Domo de Aluminio',
     description: 'Soporte versátil para bombillas de calor o cerámica.',
     longDescription: 'Una solución de iluminación simple y efectiva. \n\n**Características:**\n- **Versatilidad:** La pinza de alta resistencia se puede sujetar al borde del terrario o a un soporte cercano.\n- **Eficiencia:** El interior del domo de aluminio pulido maximiza la salida de luz y calor, dirigiendo la energía directamente a la zona de asoleamiento.\n- **Compatibilidad:** Zócalo de cerámica compatible con bombillas incandescentes, halógenas y emisores de calor cerámicos.',
@@ -458,6 +491,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_34',
+    productCode: 'ID000034',
     name: 'Bombilla de Calor Infrarroja (75W)',
     description: 'Proporciona calor ambiental durante la noche sin luz visible.',
     longDescription: 'Perfecta para la calefacción nocturna, esta bombilla emite calor infrarrojo sin producir luz visible, lo que permite mantener un gradiente de temperatura las 24 horas sin interrumpir el ciclo de sueño de la tortuga. \n\n**Uso Ideal:**\n- **Calefacción Nocturna:** Mantiene las temperaturas durante la noche.\n- **Especies Tímidas:** Puede usarse durante el día para especies que se estresan con la luz brillante.',
@@ -471,6 +505,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_35',
+    productCode: 'ID000035',
     name: 'Planta Artificial Colgante',
     description: 'Añade un toque verde y cobertura a su terrario.',
     longDescription: 'Crea un ambiente de aspecto natural y proporciona escondites adicionales con estas realistas plantas colgantes artificiales. Son una excelente manera de añadir enriquecimiento visual y seguridad a un terrario. \n\n**Ventajas:**\n- **Seguras:** Hechas de plástico no tóxico.\n- **Fáciles de Limpiar:** A diferencia de las plantas vivas, no requieren mantenimiento y se pueden desinfectar fácilmente.\n- **Versátiles:** Se pueden colocar en cualquier lugar del hábitat gracias a su ventosa.',
@@ -484,6 +519,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_36',
+    productCode: 'ID000036',
     name: 'Comedero de Resina Anti-vuelco',
     description: 'Plato pesado y poco profundo para comida o agua.',
     longDescription: 'Evita derrames y desperdicio de comida. Su construcción pesada y su base ancha lo hacen muy difícil de volcar, incluso para las tortugas más activas. \n\n**Diseño:**\n- **Perfil Bajo:** Facilita el acceso a tortugas de todos los tamaños.\n- **Aspecto Natural:** Su acabado de roca se integra discretamente en el terrario.\n- **Higiene:** La superficie no porosa es fácil de limpiar y no alberga bacterias.',
@@ -497,6 +533,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_37',
+    productCode: 'ID000037',
     name: 'Limpiador de Grava para Acuario',
     description: 'Sifón para cambios de agua y limpieza del sustrato fáciles.',
     longDescription: 'Una herramienta esencial para el mantenimiento de cualquier acuario o acuaterrario. Permite limpiar los desechos acumulados en la grava mientras se realiza un cambio de agua parcial. \n\n**Funcionamiento:**\n- **Sifón:** Utiliza la gravedad para drenar el agua.\n- **Limpieza:** El tubo ancho remueve los detritos de la grava sin succionarla.\n- **Beneficios:** Ayuda a mantener bajos los niveles de nitratos y el agua cristalina.',
@@ -510,6 +547,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_38',
+    productCode: 'ID000038',
     name: 'Gotas Oculares para Reptiles',
     description: 'Solución salina estéril para limpiar y refrescar los ojos.',
     longDescription: 'Una adición vital para el botiquín de primeros auxilios de cualquier dueño de reptil. Ayuda a tratar problemas oculares menores y a mantener la higiene. \n\n**Usos:**\n- **Limpieza:** Ayuda a eliminar partículas extrañas o sustrato de los ojos.\n- **Hidratación:** Alivia la sequedad ocular en ambientes de baja humedad.\n- **Infecciones Leves:** Puede ayudar en el tratamiento de conjuntivitis leves, aunque siempre se recomienda consultar a un veterinario.',
@@ -523,6 +561,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_39',
+    productCode: 'ID000039',
     name: 'Temporizador Digital de Doble Salida',
     description: 'Automatiza los ciclos de luz y calor de tu hábitat.',
     longDescription: 'Simula un ciclo natural de día y noche de forma precisa y automática. Esencial para el bienestar de tu tortuga. \n\n**Programación:**\n- **Doble Salida:** Permite programar horarios diferentes para dos dispositivos, como la luz UVB durante el día y un emisor de calor cerámico por la noche.\n- **Digital:** Programación precisa al minuto, con múltiples programas disponibles.',
@@ -536,6 +575,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_40',
+    productCode: 'ID000040',
     name: 'Tronco de Mopani Grande',
     description: 'Madera natural para decoración y áreas para tomar el sol.',
     longDescription: 'Una hermosa y densa pieza de madera de Mopani, perfecta como pieza central o como plataforma para tomar el sol. \n\n**Características:**\n- **Natural:** Cada pieza es única, con formas y texturas interesantes.\n- **Duradera:** Es una madera muy dura y resistente a la descomposición, ideal para ambientes húmedos.\n- **Beneficiosa:** En acuarios, libera taninos que tienen propiedades antibacterianas leves y tiñen el agua ligeramente, imitando un río de aguas negras.',
@@ -549,6 +589,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_41',
+    productCode: 'ID000041',
     name: 'Instalación de Sistema de Nebulización Automático',
     description: 'Servicio profesional para mantener la humedad ideal.',
     longDescription: 'Para hábitats de especies tropicales o instalaciones a gran escala, un sistema de nebulización es la forma más eficaz de mantener una humedad constante. \n\n**Nuestro Servicio Incluye:**\n- **Diseño:** Planificación del número y la ubicación de las boquillas para una cobertura óptima.\n- **Instalación Profesional:** Montaje de la bomba de alta presión, las tuberías y las boquillas de forma discreta y estética.\n- **Programación:** Configuración del temporizador para crear ciclos de nebulización que imiten el rocío matutino o las lluvias tropicales.',
@@ -562,6 +603,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_42',
+    productCode: 'ID000042',
     name: 'Tortuga Rusa',
     description: 'Pequeña, robusta y muy popular como mascota terrestre.',
     longDescription: 'Una de las tortugas terrestres más recomendadas para principiantes debido a su tamaño manejable y su naturaleza activa y curiosa. \n\n**Cuidados:**\n- **Personalidad:** Son muy activas y les encanta excavar.\n- **Dieta:** Herbívoras, comen una variedad de malezas y hojas verdes. No se les debe dar fruta.\n- **Hábitat:** Se adaptan bien a recintos interiores ("mesas de tortuga") o exteriores bien asegurados.',
@@ -575,6 +617,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_43',
+    productCode: 'ID000043',
     name: 'Gelatina Nutricional para Tortugas',
     description: 'Alimento en gel fácil de comer, ideal para tortugas convalecientes.',
     longDescription: 'Este alimento en gel es una excelente opción para tortugas enfermas, que se niegan a comer o que son quisquillosas. \n\n**Ventajas:**\n- **Alta Palatabilidad:** Su sabor y textura son muy atractivos para la mayoría de los reptiles.\n- **Fácil de Digerir:** Ideal para sistemas digestivos sensibles.\n- **Versátil:** Se puede usar para ocultar medicamentos o como base para mezclar otros suplementos.',
@@ -588,6 +631,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_44',
+    productCode: 'ID000044',
     name: 'Cercado Exterior Plegable',
     description: 'Corral seguro para que las tortugas tomen sol al aire libre.',
     longDescription: 'Proporciona a tu tortuga terrestre un espacio seguro para hacer ejercicio y tomar el sol natural, que es la mejor fuente de UVB. \n\n**Características:**\n- **Portátil:** Se pliega para un fácil almacenamiento y transporte.\n- **Seguro:** Las paredes son lo suficientemente altas para evitar escapes y la cubierta de malla protege de aves rapaces y otros depredadores.\n- **Espacioso:** Ofrece un área amplia para que la tortuga pueda pastar y moverse libremente.',
@@ -601,6 +645,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_45',
+    productCode: 'ID000045',
     name: 'Bomba de Agua Sumergible Compacta',
     description: 'Crea cascadas o arroyos en acuaterrarios.',
     longDescription: 'Añade movimiento y sonido relajante a tu hábitat acuático. El movimiento del agua ayuda a la oxigenación y a prevenir el estancamiento. \n\n**Aplicaciones:**\n- **Cascadas:** Se puede conectar a una manguera para crear una cascada sobre rocas o troncos.\n- **Circulación:** Simplemente colocada en el agua, genera una corriente suave.\n- **Potencia Ajustable:** Incluye un dial para regular el flujo de agua.',
@@ -614,6 +659,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_46',
+    productCode: 'ID000046',
     name: 'Acondicionador de Caparazón con Aloe Vera',
     description: 'Crema para mantener el caparazón hidratado y brillante.',
     longDescription: 'Una crema especialmente formulada para el cuidado del caparazón de las tortugas terrestres. Ayuda a prevenir la sequedad y el "piramidismo" leve manteniendo los escudos hidratados. \n\n**Beneficios:**\n- **Hidratación:** Penetra en los escudos para mantener su flexibilidad.\n- **Brillo Saludable:** Deja el caparazón con un aspecto sano y natural, no grasoso.\n- **Aloe Vera:** Ayuda a calmar la piel de las patas y el cuello.',
@@ -627,6 +673,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_47',
+    productCode: 'ID000047',
     name: 'Arena de Calcio Fina (Varios Colores)',
     description: 'Sustrato seguro y digerible, una fuente de calcio.',
     longDescription: 'A diferencia de las arenas de construcción o de juego, esta arena a base de carbonato de calcio es segura si se ingiere en pequeñas cantidades. \n\n**Seguridad:**\n- **Digerible:** Pasa a través del sistema digestivo sin causar impactación.\n- **Fuente de Calcio:** Proporciona un pequeño suplemento de calcio.\n- **Estética:** Disponible en varios colores de aspecto natural para combinar con la decoración de tu terrario.',
@@ -640,6 +687,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_48',
+    productCode: 'ID000048',
     name: 'Programa de Mantenimiento de Estanques (Mensual)',
     description: 'Servicio de limpieza y revisión para grandes instalaciones.',
     longDescription: 'Mantén tu estanque de tortugas en perfectas condiciones sin esfuerzo. Nuestro servicio mensual es ideal para clientes residenciales o comerciales con grandes instalaciones. \n\n**El Servicio Incluye:**\n- **Limpieza de Filtros:** Mantenimiento de filtros de cascada y bombas.\n- **Análisis del Agua:** Pruebas de pH, amoníaco, nitritos y nitratos.\n- **Revisión de Salud:** Inspección visual de los animales.\n- **Mantenimiento General:** Poda de plantas acuáticas, limpieza de algas y reposición de agua.',
@@ -653,6 +701,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_49',
+    productCode: 'ID000049',
     name: 'Bombilla UVB Compacta Fluorescente 10.0',
     description: 'Luz UVB esencial para reptiles desérticos en portalámparas estándar.',
     longDescription: 'Esta bombilla de rosca es una forma fácil de proporcionar UVB a tu reptil. La versión 10.0 está diseñada para especies desérticas que requieren una alta exposición a UVB. \n\n**Importancia del UVB:**\n- **Vitamina D3:** La luz UVB es esencial para que la tortuga pueda sintetizar vitamina D3.\n- **Metabolismo del Calcio:** Sin D3, la tortuga no puede absorber el calcio de su dieta, lo que conduce a enfermedades graves.\n- **Reemplazo:** Estas bombillas deben reemplazarse cada 6-8 meses, ya que su producción de UVB disminuye con el tiempo.',
@@ -666,6 +715,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_50',
+    productCode: 'ID000050',
     name: 'Pinzas de Alimentación de Acero Inoxidable (30cm)',
     description: 'Para alimentar de forma segura a tortugas tímidas o agresivas.',
     longDescription: 'Una herramienta simple pero muy útil. Estas pinzas largas te permiten ofrecer comida a tus tortugas a una distancia segura, previniendo mordeduras accidentales y reduciendo el estrés del animal durante la alimentación. \n\n**Material:**\n- **Acero Inoxidable:** Fáciles de limpiar y desinfectar, no se oxidan.\n- **Punta de Goma:** Algunos modelos incluyen puntas de goma para un agarre más suave y para evitar dañar la boca de la tortuga.',
@@ -679,6 +729,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_51',
+    productCode: 'ID000051',
     name: 'Termostato Digital con Sonda',
     description: 'Controla con precisión la temperatura de las fuentes de calor.',
     longDescription: 'Un dispositivo indispensable para la seguridad de tu mascota. Simplemente conecta tu fuente de calor (como una lámpara o manta térmica) al termostato y coloca la sonda en el punto que deseas controlar. \n\n**Funcionamiento:**\n- **Control Preciso:** El termostato encenderá o apagará la fuente de calor para mantener la temperatura que has programado, evitando el sobrecalentamiento o el enfriamiento excesivo.',
@@ -692,6 +743,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_52',
+    productCode: 'ID000052',
     name: 'Raíz de Araña para Decoración',
     description: 'Crea una apariencia natural y compleja en tu acuario.',
     longDescription: 'Con sus múltiples ramas delgadas y entrelazadas, la madera de araña (Spiderwood) crea un efecto visual impresionante y dinámico en acuaterrarios. \n\n**Beneficios:**\n- **Enriquecimiento:** Ofrece múltiples escondites y superficies para explorar.\n- **Decoración:** Es una pieza central hermosa y natural.\n- **Calidad del Agua:** Libera taninos beneficiosos que pueden ayudar a suavizar ligeramente el agua y tienen propiedades antibacterianas.',
@@ -705,6 +757,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_53',
+    productCode: 'ID000053',
     name: 'Plan de Nutrición Personalizado',
     description: 'Consulta con un nutricionista de reptiles para una dieta perfecta.',
     longDescription: '¿No estás seguro de qué alimentar a tu tortuga? Cada especie tiene necesidades únicas. Nuestro experto en nutrición de reptiles creará un plan de dieta personalizado. \n\n**El Servicio Incluye:**\n- **Análisis:** Evaluación de la especie, edad, tamaño y estado de salud de tu mascota.\n- **Plan de Dieta:** Un calendario de alimentación detallado con los tipos y cantidades de alimentos recomendados.\n- **Guía de Suplementos:** Recomendaciones sobre qué suplementos usar y con qué frecuencia.',
@@ -718,6 +771,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_54',
+    productCode: 'ID000054',
     name: 'Tortuga Mapa de Misisipi',
     description: 'Tortuga acuática con un distintivo patrón en su caparazón.',
     longDescription: 'La tortuga mapa de Misisipi es conocida por las líneas amarillas que se asemejan a un mapa en su caparazón y piel. Son excelentes nadadoras y disfrutan de aguas con corriente moderada.\n\n**Cuidados:**\n- **Dieta:** Omnívora, con preferencia por insectos, caracoles y pellets.\n- **Hábitat:** Acuaterrario grande con excelente filtración y una zona de asoleamiento espaciosa.\n- **Carácter:** Pueden ser más tímidas que otras tortugas acuáticas y aprecian tener muchas plantas y escondites.',
@@ -731,6 +785,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_55',
+    productCode: 'ID000055',
     name: 'Grillos Vivos (Caja de 50)',
     description: 'Alimento vivo para estimular el instinto de caza.',
     longDescription: 'Los grillos son una de las mejores fuentes de alimento vivo para tortugas omnívoras. Son nutritivos y fomentan un comportamiento de caza activo y natural.\n\n**Recomendaciones:**\n- **Gut Loading:** Alimenta a los grillos con una dieta nutritiva 24 horas antes de dárselos a tu tortuga para maximizar su valor nutricional.\n- **Suplementación:** Espolvorea los grillos con calcio y vitaminas antes de ofrecerlos.\n- **Contenido:** Caja con aproximadamente 50 grillos de tamaño mediano.',
@@ -744,6 +799,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_56',
+    productCode: 'ID000056',
     name: 'Sistema de Riel de Iluminación para Terrarios',
     description: 'Solución profesional para iluminar recintos grandes uniformemente.',
     longDescription: 'Para terrarios grandes o personalizados, un sistema de riel ofrece una cobertura de luz y UVB mucho más uniforme que las lámparas de pinza. Ideal para instalaciones profesionales.\n\n**Características:**\n- **Flexibilidad:** Permite colocar múltiples bombillas fluorescentes lineales (T5 o T8) a lo largo del recinto.\n- **Cobertura Completa:** Asegura que no haya "puntos ciegos" sin UVB, permitiendo a la tortuga moverse libremente.\n- **Incluye:** Riel de aluminio de 100 cm, dos soportes para tubos T5 y balastro electrónico.',
@@ -757,6 +813,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_57',
+    productCode: 'ID000057',
     name: 'Corteza de Abeto para Terrarios',
     description: 'Sustrato clásico y natural para tortugas de bosque y tropicales.',
     longDescription: 'La corteza de abeto es una opción popular y confiable para el sustrato de muchas especies de tortugas terrestres que requieren humedad moderada a alta.\n\n**Beneficios:**\n- **Retención de Humedad:** Ayuda a mantener la humedad ambiental sin compactarse.\n- **Aspecto Natural:** Proporciona una apariencia de suelo de bosque.\n- **Seguridad:** Los trozos son lo suficientemente grandes para no ser ingeridos accidentalmente.',
@@ -770,6 +827,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_58',
+    productCode: 'ID000058',
     name: 'Filtro Interno Sumergible (Bajo Nivel de Agua)',
     description: 'Filtro diseñado para terrarios con poca profundidad de agua.',
     longDescription: 'Este filtro es perfecto para hábitats de tortugas semi-acuáticas o anfibios que no requieren un nivel de agua alto. Puede operar de forma vertical u horizontal.\n\n**Ideal para:**\n- **Paludarios:** Ambientes que combinan tierra y agua.\n- **Crías:** Tanques de cría con niveles de agua bajos para seguridad.\n- **Funcionamiento:** Proporciona filtración mecánica y biológica en un diseño compacto y silencioso.',
@@ -783,6 +841,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_59',
+    productCode: 'ID000059',
     name: 'Desinfectante para Hábitats de Reptiles',
     description: 'Limpiador seguro y eficaz para terrarios y accesorios.',
     longDescription: 'Mantén el hábitat de tu tortuga libre de bacterias y gérmenes dañinos con este desinfectante veterinario. Es potente contra una amplia gama de patógenos pero seguro para los animales una vez seco.\n\n**Instrucciones:**\n- **Uso:** Retira al animal del terrario. Rocía todas las superficies, accesorios, comederos y bebederos. Deja actuar por 10 minutos.\n- **Enjuague:** Enjuaga a fondo todos los artículos con agua limpia antes de reintroducir a tu mascota.',
@@ -796,6 +855,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_60',
+    productCode: 'ID000060',
     name: 'Manta Térmica Adhesiva para Terrario (15W)',
     description: 'Proporciona calor suave y constante desde la base del terrario.',
     longDescription: 'Las mantas térmicas son una excelente manera de proporcionar calor de fondo, especialmente durante la noche. Se adhieren a la parte inferior del tanque de vidrio.\n\n**Recomendación:**\n- **Uso con Termostato:** Es crucial usar siempre una manta térmica con un termostato para evitar el sobrecalentamiento y garantizar la seguridad de tu tortuga.\n- **Colocación:** Colocar en un lado del terrario para ayudar a crear un gradiente de temperatura, no en el centro.',
@@ -809,6 +869,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_61',
+    productCode: 'ID000061',
     name: 'Tortuga de Espolones Africana (Juvenil)',
     description: 'Una impresionante tortuga Sulcata juvenil, ya establecida.',
     longDescription: 'Para aquellos que desean una Sulcata un poco más grande y robusta que una cría. Este ejemplar juvenil ya está bien establecido, comiendo activamente y mostrando un gran crecimiento.\n\n**Detalles:**\n- **Tamaño:** Aproximadamente 15-20 cm de caparazón.\n- **Dieta:** Acostumbrada a una dieta de heno, pastos y hojas de hibisco.\n- **Requisitos:** Ya necesita un recinto exterior espacioso y seguro para prosperar.',
@@ -822,6 +883,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_62',
+    productCode: 'ID000062',
     name: 'Musgo Sphagnum Prensado',
     description: 'Ideal para crear escondites húmedos y ayudar en la muda.',
     longDescription: 'El musgo Sphagnum es increíblemente versátil. Es perfecto para rellenar cuevas y crear un microclima húmedo, lo cual es esencial para muchas especies de tortugas terrestres para una hidratación y muda adecuadas.\n\n**Usos:**\n- **Cámaras de Humedad:** Crea un "escondite húmedo" para facilitar la muda de piel y caparazón.\n- **Sustrato:** Puede mezclarse con otros sustratos para aumentar la retención de humedad general.\n- **Incubación:** Es también un medio de incubación de huevos popular.',
@@ -835,6 +897,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_63',
+    productCode: 'ID000063',
     name: 'Bebedero de Esquina para Terrario',
     description: 'Ahorra espacio con este bebedero de resina de aspecto natural.',
     longDescription: 'Diseñado para encajar perfectamente en la esquina de cualquier terrario, este bebedero maximiza el espacio útil para tu tortuga. Su diseño de rampa interna previene que las tortugas pequeñas puedan ahogarse.\n\n**Características:**\n- **Diseño Inteligente:** La forma de esquina lo hace estable y ahorra espacio.\n- **Seguridad:** Rampa de salida para crías y animales pequeños.\n- **Material:** Resina no porosa, fácil de limpiar y que no alberga bacterias.',
@@ -848,6 +911,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_64',
+    productCode: 'ID000064',
     name: 'Bombilla Halógena de Asoleamiento (100W)',
     description: 'Emite calor intenso y luz brillante para la zona de asoleamiento.',
     longDescription: 'Las bombillas halógenas son más eficientes que las incandescentes estándar, produciendo más calor y luz con menos energía. Son perfectas para crear un punto focal de calor intenso donde tu tortuga pueda termorregularse.\n\n**Ventajas:**\n- **Luz Brillante:** Simula la luz solar directa, promoviendo comportamientos naturales.\n- **Calor Intenso:** Crea el gradiente de temperatura necesario en terrarios grandes.\n- **Compatibilidad:** Usa un portalámparas de cerámica estándar (E27).',
@@ -861,6 +925,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_65',
+    productCode: 'ID000065',
     name: 'Alimento en Gel para Tortugas Terrestres',
     description: 'Dieta completa en gel con sabor a frutas y flores.',
     longDescription: 'Una forma innovadora de alimentar a tus tortugas terrestres. Simplemente mezcla el polvo con agua caliente, remueve y deja que se enfríe para formar un gel firme. Es altamente apetecible y una gran fuente de hidratación.\n\n**Ingredientes Destacados:**\n- **Flores y Frutas:** Contiene hibisco, diente de león, papaya y mango.\n- **Nutrición Completa:** Fortificado con todas las vitaminas y minerales necesarios.',
@@ -874,6 +939,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_66',
+    productCode: 'ID000066',
     name: 'Tortuga de Deslizador de Cumberland',
     description: 'Similar a la de orejas rojas, pero con un patrón de caparazón distinto.',
     longDescription: 'Una subespecie cercana a la tortuga de orejas rojas, el deslizador de Cumberland comparte muchas de sus características pero carece de la mancha roja, presentando en su lugar líneas amarillas más finas. Son igualmente activas y una gran mascota acuática.\n\n**Cuidados:**\n- **Hábitat:** Idéntico al de la tortuga de orejas rojas, requieren un gran acuaterrario con buena filtración y zona de asoleamiento UVB.\n- **Dieta:** Omnívoras, prosperan con una dieta variada de pellets, vegetales e insectos.',
@@ -887,6 +953,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_67',
+    productCode: 'ID000067',
     name: 'Servicio de Cuidado de Tortugas por Vacaciones',
     description: 'Cuidamos de tu mascota en nuestras instalaciones mientras viajas.',
     longDescription: '¿Te vas de vacaciones? ¡No te preocupes por tu tortuga! Ofrecemos un servicio de pensión profesional en nuestras instalaciones. Cada tortuga se aloja en su propio hábitat temporal con las condiciones adecuadas para su especie.\n\n**El Servicio Incluye:**\n- **Alojamiento Individual:** Hábitat limpio y adecuado.\n- **Alimentación Personalizada:** Seguimos la dieta habitual de tu mascota.\n- **Supervisión Experta:** Cuidado diario por parte de nuestro personal capacitado.',
@@ -900,6 +967,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_68',
+    productCode: 'ID000068',
     name: 'Controlador de Humedad para Sistemas de Nebulización',
     description: 'Automatiza tu sistema de nebulización basándose en la humedad.',
     longDescription: 'Lleva tu sistema de nebulización al siguiente nivel. En lugar de funcionar con un temporizador, este controlador (higrostato) activa la nebulización solo cuando la humedad cae por debajo del nivel que has programado.\n\n**Beneficios:**\n- **Precisión:** Mantiene un nivel de humedad constante y preciso.\n- **Eficiencia:** Evita el exceso de nebulización, ahorrando agua y previniendo que el sustrato se sature.\n- **Seguridad:** Previene problemas de salud relacionados con una humedad demasiado alta o baja.',
@@ -913,6 +981,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_69',
+    productCode: 'ID000069',
     name: 'Hojas de Catappa (Hojas de Almendro Indio)',
     description: 'Acondicionador de agua natural para tanques acuáticos.',
     longDescription: 'Utilizadas durante décadas en el acuarismo, las hojas de Catappa son un acondicionador de agua natural excepcional. Al descomponerse, liberan taninos con propiedades beneficiosas.\n\n**Efectos:**\n- **Antibacteriano y Antifúngico:** Ayudan a prevenir infecciones en la piel y el caparazón.\n- **Reducción de pH:** Bajan ligeramente el pH, recreando condiciones de aguas negras.\n- **Refugio:** Las hojas en el fondo del tanque proporcionan escondites para tortugas pequeñas.',
@@ -926,6 +995,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_70',
+    productCode: 'ID000070',
     name: 'Libro: "La Guía Definitiva para el Cuidado de Tortugas"',
     description: 'Un libro completo para dueños primerizos y experimentados.',
     longDescription: 'Escrito por expertos en herpetología, este libro es una referencia indispensable. Cubre todo lo que necesitas saber sobre el cuidado de las tortugas acuáticas y terrestres más populares.\n\n**Contenido:**\n- **Selección de Especies:** Guías detalladas sobre más de 20 especies.\n- **Configuración del Hábitat:** Instrucciones paso a paso para terrarios y acuaterrarios.\n- **Nutrición y Salud:** Capítulos dedicados a la dieta, suplementación y reconocimiento de enfermedades comunes.',
@@ -939,6 +1009,7 @@ export const products: Product[] = [
   },
     {
     id: 'prod_71',
+    productCode: 'ID000071',
     name: 'Tortuga de Concha Blanda de Florida',
     description: 'Una tortuga acuática única con un caparazón coriáceo.',
     longDescription: 'Fascinante y activa, la tortuga de concha blanda es para el cuidador experimentado. Carecen de escudos duros, teniendo en su lugar un caparazón flexible y similar al cuero. Son depredadoras de emboscada y nadadoras increíblemente rápidas.\n\n**Cuidados Avanzados:**\n- **Calidad del Agua:** Extremadamente sensibles a la mala calidad del agua. Requieren filtración impecable.\n- **Sustrato:** Necesitan un sustrato de arena fina y profunda para poder enterrarse por completo.\n- **Dieta:** Carnívoras, se alimentan de peces, insectos y pellets altos en proteína.',
@@ -952,6 +1023,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_72',
+    productCode: 'ID000072',
     name: 'Pellets Flotantes para Crías de Tortuga',
     description: 'Micro pellets formulados para el rápido crecimiento de las crías.',
     longDescription: 'Las crías de tortuga tienen necesidades nutricionales diferentes a las de los adultos, requiriendo más proteína para su desarrollo. Estos micro pellets son del tamaño perfecto para sus pequeñas bocas.\n\n**Características:**\n- **Alto en Proteína:** Formulado para un crecimiento saludable y rápido.\n- **Tamaño Mini:** Fácil de comer para las crías más pequeñas.\n- **Fortificado:** Con calcio, fósforo y vitamina D3 para un desarrollo óptimo del caparazón.',
@@ -965,6 +1037,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_73',
+    productCode: 'ID000073',
     name: 'Medidor de UVB Solarmeter 6.5R',
     description: 'Mide con precisión la intensidad de UVB de tus bombillas.',
     longDescription: 'La única manera de saber realmente si tus bombillas UVB siguen siendo efectivas es midiéndolas. El Solarmeter 6.5R es el estándar de la industria para medir la radiación UVB y garantizar que tu reptil reciba la cantidad correcta.\n\n**Uso Profesional:**\n- **Verificación:** Mide la intensidad de UVB a diferentes distancias para mapear el gradiente en el terrario.\n- **Control de Reemplazo:** Te indica exactamente cuándo una bombilla ha perdido su efectividad y necesita ser reemplazada.',
@@ -978,6 +1051,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_74',
+    productCode: 'ID000074',
     name: 'Recinto de PVC para Tortugas (120x60x60cm)',
     description: 'Hábitat profesional de PVC, ligero y superior en retención de calor.',
     longDescription: 'Los recintos de PVC son la elección de los cuidadores serios. A diferencia de la madera, el PVC es totalmente impermeable y mucho mejor para retener el calor y la humedad, lo que lo hace más eficiente energéticamente.\n\n**Ventajas:**\n- **Aislamiento:** Mantiene la temperatura y la humedad de forma estable.\n- **Ligero:** Más fácil de mover y manejar que los terrarios de vidrio o madera.\n- **Duradero e Higiénico:** No se pudre ni se deforma, y es muy fácil de desinfectar.',
@@ -991,6 +1065,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_75',
+    productCode: 'ID000075',
     name: 'Pinzas Hemostáticas Curvas (Para Alimentación)',
     description: 'Pinzas de precisión para ofrecer alimento o remover parásitos.',
     longDescription: 'Unas pinzas hemostáticas (o fórceps) son una herramienta multiusos. Su mecanismo de bloqueo permite sujetar firmemente los alimentos, lo que es ideal para la alimentación con presas o para animar a comer a tortugas tímidas.\n\n**Otros Usos:**\n- **Remoción de Garrapatas:** Permiten agarrar y remover parásitos externos de forma segura.\n- **Primeros Auxilios:** Útiles para manipular gasas o aplicar ungüentos en áreas pequeñas.',
@@ -1004,6 +1079,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_76',
+    productCode: 'ID000076',
     name: 'Emisor de Calor Cerámico (100W)',
     description: 'Fuente de calor sin luz, ideal para calefacción las 24 horas.',
     longDescription: 'A diferencia de las bombillas, los emisores de calor cerámicos (CHE) solo producen calor infrarrojo, sin ninguna luz. Esto los convierte en la mejor opción para proporcionar calor durante la noche sin alterar el ciclo día-noche de tu mascota.\n\n**Seguridad:**\n- **Portalámparas de Cerámica:** Deben usarse obligatoriamente en un portalámparas de cerámica debido al intenso calor que generan.\n- **Jaula Protectora:** Se recomienda usar una jaula de malla alrededor para prevenir quemaduras por contacto.',
@@ -1017,6 +1093,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_77',
+    productCode: 'ID000077',
     name: 'Kit de Incubación de Huevos de Reptil',
     description: 'Todo lo necesario para incubar tus propios huevos de tortuga.',
     longDescription: 'Experimenta el increíble proceso de la eclosión con este kit de incubación completo. Incluye todo lo necesario para proporcionar un ambiente estable y seguro para los huevos de tortuga.\n\n**El Kit Contiene:**\n- **Incubadora Digital:** Con control preciso de temperatura y display digital.\n- **Sustrato de Incubación:** Perlita, para mantener la humedad correcta.\n- **Cajas de Incubación:** Contenedores pequeños para organizar y proteger los huevos.',
@@ -1030,9 +1107,10 @@ export const products: Product[] = [
   },
   {
     id: 'prod_78',
+    productCode: 'ID000078',
     name: 'Tortuga de Cumberland (Variación Amarilla)',
     description: 'Una hermosa variante de la tortuga de Cumberland con más amarillo.',
-    longDescription: 'Esta es una variante de color criada selectivamente de la tortuga de Cumberland, que muestra una mayor predominancia de tonos amarillos y naranjas brillantes en su piel y caparazón. Son visualmente impactantes.\n\n**Cuidados:**\n- **Idénticos a la Cumberland estándar:** Requieren las mismas condiciones de hábitat y dieta, pero su coloración puede hacerlas una pieza central en un acuaterrario.',
+    longDescription: 'Esta es una variante de color criada selectivamente de la tortuga de Cumberland, que muestra una mayor predominancia de tonos amarillos y naranjas brillantes en su piel y caparazón. Son visualmente impactantes.\n\n**Cuidados:**\n- **Idénticos a la Cumberland estándar:** Requieren las mesmas condiciones de hábitat y dieta, pero su coloración puede hacerlas una pieza central en un acuaterrario.',
     price: 850.00,
     imageUrl: getImage('turtle13').imageUrl,
     imageHint: 'yellow belly slider',
@@ -1043,6 +1121,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_79',
+    productCode: 'ID000079',
     name: 'Fondo de Poliuretano 3D para Terrario (Aspecto Roca)',
     description: 'Crea una pared de escalada y un fondo realista para tu hábitat.',
     longDescription: 'Transforma un simple tanque de vidrio en un paisaje rocoso tridimensional. Estos fondos no solo son estéticos, sino que también aumentan el espacio útil para la tortuga, permitiéndole trepar.\n\n**Instalación:**\n- **Fácil de Cortar:** Se puede cortar fácilmente con una sierra o cuchillo para adaptarse a cualquier tamaño de terrario.\n- **Fijación:** Se adhiere a la parte trasera del vidrio con silicona de acuario.',
@@ -1056,6 +1135,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_80',
+    productCode: 'ID000080',
     name: 'Lámpara de Vapor de Mercurio para Tortugas de Bosque (80W)',
     description: 'Luz y calor todo-en-uno, calibrado para especies de bosque.',
     longDescription: 'Similar a la bombilla de vapor de mercurio estándar, pero esta versión de 80W está calibrada para emitir una intensidad de UVB y calor más moderada, ideal para especies de bosque o tropicales como la Tortuga de Patas Rojas, que no requieren la misma intensidad que las especies desérticas.\n\n**Beneficios:**\n- **Solución Simple:** Cubre todas las necesidades de iluminación y calor con una sola bombilla.\n- **Larga Duración:** Vida útil de hasta 12 meses.',
@@ -1069,6 +1149,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_81',
+    productCode: 'ID000081',
     name: 'Tenebrios (Zophobas morio) Vivos',
     description: 'Golosina grande y carnosa para tortugas omnívoras más grandes.',
     longDescription: 'Los tenebrios, también conocidos como "superworms", son una excelente golosina rica en proteínas y grasas para tortugas omnívoras de mayor tamaño. Su movimiento activo estimula una fuerte respuesta de alimentación.\n\n**Aviso:**\n- **No para Especies Pequeñas:** Su fuerte mandíbula puede ser un riesgo para tortugas pequeñas.\n- **Uso Ocasional:** Debido a su alto contenido de grasa, deben ofrecerse como un premio ocasional y no como dieta base.',
@@ -1082,6 +1163,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_82',
+    productCode: 'ID000082',
     name: 'Tortuga Casco de Olla (Kinosternon)',
     description: 'Pequeña y tímida tortuga de lodo, ideal para acuarios más pequeños.',
     longDescription: 'Las tortugas del género Kinosternon son pequeñas tortugas de fondo, conocidas por su capacidad de cerrar parcialmente su caparazón gracias a una o dos "bisagras" en su plastrón. Son relativamente inactivas y una gran opción para principiantes con espacio limitado.\n\n**Cuidados:**\n- **Hábitat:** Un acuario de 80-100 litros es suficiente. Aprecian tener muchas plantas y escondites.\n- **Dieta:** Principalmente carnívoras, se alimentan de pellets, insectos, gusanos y caracoles.',
@@ -1095,6 +1177,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_83',
+    productCode: 'ID000083',
     name: 'Bomba de Aire con Piedra Difusora',
     description: 'Oxigena el agua y mejora la circulación en acuaterrarios.',
     longDescription: 'Aunque no es estrictamente necesario para las tortugas que respiran aire, una bomba de aire mejora enormemente la calidad del agua. Las burbujas aumentan la oxigenación del agua, lo que beneficia a las bacterias del filtro y ayuda a prevenir zonas de agua estancada.\n\n**Componentes:**\n- **Bomba de Aire Silenciosa:** Motor de bajo consumo y ruido.\n- **Manguera de Silicona:** Flexible y duradera.\n- **Piedra Difusora:** Crea una cortina de finas burbujas.',
@@ -1108,6 +1191,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_84',
+    productCode: 'ID000084',
     name: 'Transportadora de Mascotas Rígida (Aprobada por Aerolíneas)',
     description: 'Transporta a tu tortuga de forma segura al veterinario o en viajes.',
     longDescription: 'Una transportadora segura es un accesorio esencial para cualquier dueño de mascota. Este modelo rígido ofrece una protección superior en comparación con las bolsas blandas. Cuenta con excelente ventilación y un cierre seguro.\n\n**Características:**\n- **Seguridad:** Construcción de plástico duro y puerta de metal con cierre de resorte.\n- **Ventilación:** Ranuras de ventilación en los cuatro lados.\n- **Versatilidad:** Cumple con los requisitos de la mayoría de las aerolíneas para el transporte de mascotas en cabina (verificar con la aerolínea).',
@@ -1121,6 +1205,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_85',
+    productCode: 'ID000085',
     name: 'Sustrato de Ciprés para Terrarios',
     description: 'Sustrato que retiene bien la humedad y resiste el moho.',
     longDescription: 'El mantillo de ciprés es una de las mejores opciones de sustrato para reptiles que requieren alta humedad. Retiene la humedad de manera excelente sin encharcarse y tiene propiedades naturales que ayudan a resistir el crecimiento de moho y hongos.\n\n**Ideal para:**\n- **Tortugas de Patas Rojas, Tortugas de Caja y otras especies de bosque.**\n- **Excavación:** Permite que las tortugas excaven y se entierren, un comportamiento natural que les da seguridad.',
@@ -1134,6 +1219,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_86',
+    productCode: 'ID000086',
     name: 'Kit de Sexado de Tortugas por Temperatura',
     description: 'Consulta y equipo para intentar influir en el sexo de las crías.',
     longDescription: 'Para el criador avanzado. El sexo de muchas especies de tortugas se determina por la temperatura de incubación (TSD). Este servicio de consultoría y kit te guía en el proceso.\n\n**El Kit/Servicio Incluye:**\n- **Consulta:** Sesión con un experto para determinar las temperaturas críticas para tu especie.\n- **Incubadora de Alta Precisión:** Una incubadora que puede mantener la temperatura con una variación mínima (menos de 0.5°C).\n- **Termómetro de Precisión:** Para verificar la temperatura real dentro de la caja de huevos.',
@@ -1147,6 +1233,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_87',
+    productCode: 'ID000087',
     name: 'Tortuga de Aldabra (Bebé, CITES)',
     description: 'La segunda tortuga terrestre más grande del mundo. Solo para expertos.',
     longDescription: 'Un verdadero gigante del mundo de los reptiles. La tortuga de Aldabra puede vivir más de 150 años y superar los 200 kg. Poseer una es un compromiso de por vida (o más). Se requiere documentación CITES para su venta y posesión legal.\n\n**Requisitos Extremos:**\n- **Espacio:** Requieren recintos exteriores de cientos de metros cuadrados.\n- **Dieta:** Herbívoros que pastan durante horas. Su dieta debe ser manejada cuidadosamente.\n- **Legal:** Se vende con toda la documentación CITES requerida que prueba su origen legal de cría en cautividad.',
@@ -1160,6 +1247,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_88',
+    productCode: 'ID000088',
     name: 'Pistola de Temperatura Infrarroja',
     description: 'Mide la temperatura de superficie de forma instantánea y precisa.',
     longDescription: 'La forma más rápida y precisa de medir las temperaturas en el hábitat de tu reptil. Simplemente apunta al objeto (roca de asoleamiento, sustrato, agua) y presiona el gatillo para obtener una lectura instantánea.\n\n**Imprescindible para:**\n- **Verificar Gradientes:** Asegurarse de que la zona de asoleamiento esté a la temperatura correcta.\n- **Seguridad:** Comprobar que ninguna superficie esté demasiado caliente y pueda causar quemaduras.',
@@ -1173,6 +1261,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_89',
+    productCode: 'ID000089',
     name: 'Generador de Niebla Ultrasónico para Estanques',
     description: 'Crea una niebla densa y baja para aumentar la humedad y la estética.',
     longDescription: 'Añade un efecto visual impresionante a tu estanque o gran paludario. Este dispositivo utiliza vibraciones ultrasónicas para crear una niebla fría y densa que se mantiene a nivel del agua, aumentando la humedad ambiental.\n\n**Características:**\n- **Seguridad:** Funciona con bajo voltaje. Incluye un sensor que apaga el dispositivo si el nivel del agua es demasiado bajo.\n- **Efecto Visual:** Especialmente impresionante por la mañana o al atardecer, combinado con iluminación LED.',
@@ -1186,6 +1275,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_90',
+    productCode: 'ID000090',
     name: 'Hueso de Jibia para Tortugas (Paquete de 2)',
     description: 'Fuente natural de calcio para que las tortugas lo muerdan.',
     longDescription: 'El hueso de jibia es una forma excelente y natural de proporcionar calcio. Las tortugas (especialmente las terrestres) lo muerden a voluntad, lo que no solo les proporciona calcio sino que también ayuda a mantener sus picos recortados.\n\n**Uso:**\n- **Colocación:** Simplemente colócalo en el hábitat.\n- **Preparación:** Asegúrate de que el lado blando esté hacia arriba para que sea más fácil de morder.',
@@ -1199,6 +1289,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_91',
+    productCode: 'ID000091',
     name: 'Valla de Vidrio Templado para Recintos de Tortugas (Por Metro)',
     description: 'Solución elegante y segura para recintos de interior en hoteles o residencias.',
     longDescription: 'Para instalaciones de lujo donde la estética es clave, ofrecemos vallas de vidrio templado a medida. Permiten una visión sin obstáculos de las tortugas mientras garantizan su seguridad y evitan que el sustrato se salga.\n\n**Servicio Profesional:**\n- **Medición:** Nuestro equipo tomará medidas precisas en el lugar.\n- **Instalación:** Instalamos los paneles de vidrio con soportes de acero inoxidable para un acabado limpio y moderno.\n- **Precio por metro lineal instalado.**',
@@ -1212,6 +1303,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_92',
+    productCode: 'ID000092',
     name: 'Tortuga China de Tres Crestas (Reeves)',
     description: 'Pequeña tortuga semi-acuática, muy resistente y adaptable.',
     longDescription: 'La tortuga de Reeves es una excelente opción para principiantes. Son pequeñas, resistentes y toleran un rango más amplio de temperaturas que otras especies. Pasan tiempo tanto en el agua como en tierra.\n\n**Cuidados:**\n- **Hábitat:** Un acuaterrario de 120 litros es suficiente para un adulto. Disfrutan de un área terrestre más grande que otras tortugas acuáticas.\n- **Carácter:** Son conocidas por ser muy interactivas y desarrollar personalidades curiosas.',
@@ -1225,6 +1317,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_93',
+    productCode: 'ID000093',
     name: 'Grava de Río Natural (Bolsa de 10kg)',
     description: 'Sustrato clásico y de aspecto natural para fondos de acuario.',
     longDescription: 'Grava de río redondeada y de colores naturales. Es una opción segura y atractiva para el fondo de los acuaterrarios. Su tamaño es lo suficientemente grande para no ser ingerido por la mayoría de las tortugas.\n\n**Limpieza:**\n- **Enjuague:** Siempre se debe enjuagar a fondo la grava antes de añadirla al acuario para eliminar el polvo y los sedimentos finos.',
@@ -1238,6 +1331,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_94',
+    productCode: 'ID000094',
     name: 'Red de Malla Fina para Acuario',
     description: 'Herramienta esencial para atrapar tortugas pequeñas o limpiar restos.',
     longDescription: 'Una red es una herramienta indispensable para cualquier dueño de tortugas acuáticas. Esta red tiene una malla fina y suave para no dañar la piel o el caparazón de tu mascota.\n\n**Usos:**\n- **Manejo:** Para mover a las crías o tortugas pequeñas de forma segura.\n- **Limpieza:** Para retirar restos de comida no consumida u otros desechos de la superficie del agua.',
@@ -1251,6 +1345,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_95',
+    productCode: 'ID000095',
     name: 'Sistema de Drenaje para Terrarios Bioactivos',
     description: 'Capa de drenaje y malla para crear un ecosistema autosostenible.',
     longDescription: 'Construye un terrario bioactivo con este kit. La capa de drenaje (usando bolas de arcilla expandida o LECA) en el fondo crea un depósito de agua, mientras que la malla separadora evita que el sustrato se mezcle y se sature de agua.\n\n**Beneficios Bioactivos:**\n- **Ecosistema:** Permite la introducción de microfauna (como colémbolos e isópodos) que ayudan a descomponer los desechos.\n- **Menos Mantenimiento:** Reduce la frecuencia con la que necesitas cambiar el sustrato.',
@@ -1264,6 +1359,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_96',
+    productCode: 'ID000096',
     name: 'Análisis Fecal de Laboratorio para Parásitos',
     description: 'Servicio de envío de muestras para un análisis de parásitos internos.',
     longDescription: 'La prevención es clave. Este servicio te permite enviar una muestra fecal fresca de tu tortuga a nuestro laboratorio asociado para un análisis completo de parásitos internos. Es una forma no invasiva de asegurar la salud de tu mascota.\n\n**Proceso:**\n- **Compra el Kit:** Te enviamos un kit de recolección de muestras con instrucciones.\n- **Envía la Muestra:** Envía la muestra en el sobre prepagado.\n- **Recibe Resultados:** Recibirás un informe detallado por correo electrónico en 5-7 días hábiles.',
@@ -1277,6 +1373,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_97',
+    productCode: 'ID000097',
     name: 'Tortuga de Caja de Yucatán (Terrapene yucatana)',
     description: 'Una rara y hermosa tortuga de caja nativa de la península de Yucatán.',
     longDescription: 'Una joya para el coleccionista serio. La tortuga de caja de Yucatán es una especie distintiva, conocida por su coloración más clara y su caparazón ligeramente más alargado en comparación con otras tortugas de caja. Son una especie protegida y solo se ofrecen ejemplares criados en cautividad con la debida documentación.\n\n**Cuidados de Especialista:**\n- **Hábitat:** Requieren un ambiente que imite el bosque seco subtropical de Yucatán, con alta humedad pero buen drenaje.\n- **Dieta:** Omnívora, con un mayor énfasis en frutas y vegetales que otras tortugas de caja.',
@@ -1290,6 +1387,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_98',
+    productCode: 'ID000098',
     name: 'Alimento "Mazuri" para Tortugas Acuáticas',
     description: 'La dieta estándar de oro utilizada por zoológicos y profesionales.',
     longDescription: 'Mazuri es una marca reconocida mundialmente por su investigación y formulación de dietas para animales exóticos. Su alimento para tortugas acuáticas es considerado por muchos como el mejor del mercado.\n\n**Calidad Profesional:**\n- **Nutrición Basada en Ciencia:** Formulada por nutricionistas de zoológicos para una salud a largo plazo.\n- **Ingredientes Premium:** Contiene múltiples fuentes de proteína animal y vegetal.\n- **Alta Palatabilidad:** Atrae incluso a las tortugas más quisquillosas.',
@@ -1303,6 +1401,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_99',
+    productCode: 'ID000099',
     name: 'Jaula Protectora para Lámparas de Calor',
     description: 'Evita quemaduras accidentales por contacto con bombillas calientes.',
     longDescription: 'La seguridad es lo primero. Las bombillas de calor y los emisores cerámicos pueden alcanzar temperaturas extremadamente altas. Esta jaula de malla metálica se instala alrededor de la lámpara, creando una barrera que previene que tu tortuga toque directamente la fuente de calor y sufra quemaduras graves.\n\n**Fácil Instalación:**\n- **Diseño con Bisagras:** Se abre para facilitar el cambio de la bombilla sin tener que desmontar toda la jaula.',
@@ -1316,6 +1415,7 @@ export const products: Product[] = [
   },
   {
     id: 'prod_100',
+    productCode: 'ID000100',
     name: 'Pared de Musgo Artificial para Terrario',
     description: 'Crea un fondo verde y exuberante sin el mantenimiento del musgo vivo.',
     longDescription: 'Consigue el aspecto de un terrario bioactivo y húmedo con la facilidad de lo artificial. Estos paneles de musgo artificial de alta calidad proporcionan un fondo verde vibrante y texturizado.\n\n**Ventajas:**\n- **Cero Mantenimiento:** No necesita luz ni agua.\n- **Fácil de Limpiar:** Se puede enjuagar fácilmente para mantenerlo como nuevo.\n- **Instalación Sencilla:** Los paneles se pueden cortar y unir para adaptarse a cualquier tamaño de terrario.',

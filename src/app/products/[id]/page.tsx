@@ -78,14 +78,18 @@ export default function ProductDetailPage({
 
           <div className="space-y-4 text-sm text-muted-foreground">
             <div className="flex">
-                <span className="w-24 font-semibold text-foreground">Categoría</span>
+                <span className="w-32 font-semibold text-foreground">Categoría</span>
                 <span>{product.category}</span>
             </div>
              <div className="flex">
-                <span className="w-24 font-semibold text-foreground">Disponibles</span>
+                <span className="w-32 font-semibold text-foreground">Disponibles</span>
                 <span className={product.stock > 0 ? 'text-green-600' : 'text-red-600'}>
                     {product.stock > 0 ? `${product.stock} disponibles` : "Agotado"}
                 </span>
+            </div>
+            <div className="flex">
+                <span className="w-32 font-semibold text-foreground">Código de Producto</span>
+                <span>{product.productCode}</span>
             </div>
           </div>
         </div>
@@ -97,7 +101,7 @@ export default function ProductDetailPage({
                 <CardTitle className="font-headline">Acerca de este Producto</CardTitle>
             </CardHeader>
             <CardContent>
-                <p className="text-muted-foreground">{product.longDescription}</p>
+                <p className="text-muted-foreground whitespace-pre-wrap">{product.longDescription}</p>
             </CardContent>
         </Card>
       </div>
