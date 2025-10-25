@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import Header from "@/components/header";
-import { Footer } from "@/components/footer";
 import { Toaster } from "@/components/ui/toaster";
 import { CartProvider } from "@/components/cart-provider";
+import { ClientLayout } from "@/components/client-layout";
 
 export const metadata: Metadata = {
   title: "Mi Tortuga Online",
@@ -33,13 +31,9 @@ export default function RootLayout({
         )}
       >
         <CartProvider>
-          <div className="relative flex min-h-dvh flex-col bg-background">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </div>
-          <Toaster />
+          <ClientLayout>{children}</ClientLayout>
         </CartProvider>
+        <Toaster />
       </body>
     </html>
   );
