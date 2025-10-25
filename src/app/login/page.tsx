@@ -39,6 +39,7 @@ export default function LoginPage() {
     e.preventDefault();
     setIsLoading(true);
     setError(null);
+    if (!auth) return;
     try {
       await signInWithEmailAndPassword(auth, email, password);
       router.push(redirectUrl);
@@ -58,6 +59,7 @@ export default function LoginPage() {
   const handleGoogleSignIn = async () => {
     setIsLoading(true);
     setError(null);
+    if (!auth) return;
     const provider = new GoogleAuthProvider();
     try {
       await signInWithPopup(auth, provider);
