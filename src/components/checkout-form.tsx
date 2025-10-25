@@ -69,7 +69,11 @@ export function CheckoutForm() {
     (acc, item) => acc + item.product.price * item.quantity,
     0
   );
-  const total = subtotal + shippingCost;
+  
+  const freeShippingThreshold = 300;
+  const isShippingFree = subtotal >= freeShippingThreshold;
+  const finalShippingCost = isShippingFree ? 0 : shippingCost;
+  const total = subtotal + finalShippingCost;
 
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -91,17 +95,14 @@ export function CheckoutForm() {
   const selectedShippingMethod = form.watch("shippingMethod");
 
   useEffect(() => {
-    const freeShippingThreshold = 300;
     let cost = 0;
-    if (subtotal < freeShippingThreshold) {
-        if (selectedShippingMethod === "capital") {
-            cost = 35;
-        } else if (selectedShippingMethod === "departamentos") {
-            cost = 55;
-        }
+    if (selectedShippingMethod === "capital") {
+        cost = 35;
+    } else if (selectedShippingMethod === "departamentos") {
+        cost = 55;
     }
     setShippingCost(cost);
-  }, [selectedShippingMethod, subtotal]);
+  }, [selectedShippingMethod]);
 
   useEffect(() => {
     if (user) {
@@ -111,7 +112,7 @@ export function CheckoutForm() {
   }, [user, form]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    const finalOrder = { ...values, subtotal, shippingCost, total };
+    const finalOrder = { ...values, subtotal, shippingCost: finalShippingCost, total };
     console.log("Simulando pago con valores:", finalOrder);
     toast({
       title: "Procesando Pago...",
@@ -297,10 +298,15 @@ export function CheckoutForm() {
                             onSelect={field.onChange}
                             disabled={(date) => {
                                 const today = new Date();
+                                const twoDaysFromNow = new Date();
+                                twoDaysFromNow.setDate(today.getDate() + 1);
+                                twoDaysFromNow.setHours(0,0,0,0);
+
                                 const thirtyDaysFromNow = new Date();
-                                today.setHours(0,0,0,0);
                                 thirtyDaysFromNow.setDate(today.getDate() + 30);
-                                return date <= today || date > thirtyDaysFromNow;
+                                thirtyDaysFromNow.setHours(23,59,59,999);
+
+                                return date < twoDaysFromNow || date > thirtyDaysFromNow;
                             }}
                             initialFocus
                         />
@@ -401,9 +407,9 @@ export function CheckoutForm() {
                 </div>
                  <div className="flex justify-between">
                     <span className="text-muted-foreground">Envío</span>
-                    <span>Q{shippingCost.toFixed(2)}</span>
+                    <span>Q{shippingCost > 0 ? shippingCost.toFixed(2) : (0).toFixed(2)}</span>
                 </div>
-                {subtotal >= 300 && (
+                {isShippingFree && shippingCost > 0 && (
                     <div className="flex justify-between text-green-600">
                         <span >Descuento por envío gratis</span>
                         <span>-Q{shippingCost.toFixed(2)}</span>
@@ -424,3 +430,5 @@ export function CheckoutForm() {
     </Form>
   );
 }
+
+    
