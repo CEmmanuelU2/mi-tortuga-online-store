@@ -11,7 +11,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "./ui/button";
 import { StarRating } from "./star-rating";
-import { AddToCartButton } from "./add-to-cart-button-simple";
 
 export function ProductCard({ product }: { product: Product }) {
   const averageRating = product.reviews.length > 0
@@ -47,7 +46,7 @@ export function ProductCard({ product }: { product: Product }) {
       </CardContent>
       <CardFooter className="p-4 pt-0 flex justify-between items-center">
         <p className="text-lg font-semibold text-primary">${product.price.toFixed(2)}</p>
-        <AddToCartButton product={product} />
+        <AddToCartButtonSimple product={product} />
       </CardFooter>
     </Card>
   );
