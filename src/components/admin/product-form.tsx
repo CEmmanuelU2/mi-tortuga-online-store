@@ -49,6 +49,7 @@ const formSchema = z.object({
   stock: z.coerce.number().int().min(0, { message: "El stock no puede ser negativo." }),
   category: z.string({ required_error: "Debes seleccionar una categoría." }),
   images: z.array(imageSchema).min(1, { message: "Debes añadir al menos una imagen." }),
+  status: z.enum(['active', 'archived']),
 });
 
 type ProductFormValues = z.infer<typeof formSchema>;
@@ -85,6 +86,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
       stock: 0,
       category: "",
       images: [],
+      status: "active",
     },
   });
 
@@ -260,7 +262,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
               <CardHeader>
                 <CardTitle>Organización</CardTitle>
               </CardHeader>
-              <CardContent>
+              <CardContent className="space-y-4">
                  <FormField
                   control={form.control}
                   name="category"
@@ -281,6 +283,30 @@ export function ProductForm({ initialData }: ProductFormProps) {
                           ))}
                         </SelectContent>
                       </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                 <FormField
+                  control={form.control}
+                  name="status"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Estado</FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Selecciona un estado" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                            <SelectItem value="active">Activo</SelectItem>
+                            <SelectItem value="archived">Archivado</SelectItem>
+                        </SelectContent>
+                      </Select>
+                       <FormDescription>
+                        Los productos archivados no son visibles en la tienda.
+                       </FormDescription>
                       <FormMessage />
                     </FormItem>
                   )}

@@ -41,6 +41,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 5,
     rating: 4.5,
+    status: 'active',
     reviews: [
       { id: 'rev_1', user: 'Ana G.', avatarUrl: getAvatar('avatar1'), comment: '¡Qué tortuga tan bonita! Llegó sana y muy activa.', rating: 5 },
       { id: 'rev_2', user: 'Carlos V.', avatarUrl: getAvatar('avatar2'), comment: 'El patrón del caparazón es precioso. Un poco tímida al principio.', rating: 4 },
@@ -57,6 +58,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 12,
     rating: 4.7,
+    status: 'active',
     reviews: [
       { id: 'rev_3', user: 'José M.', avatarUrl: getAvatar('avatar3'), comment: '¡Muy activa y entretenida de ver! Necesita un acuario grande.', rating: 5 },
       { id: 'rev_4', user: 'Sofía P.', avatarUrl: getAvatar('avatar4'), comment: 'Llegó en perfectas condiciones, muy contentos con la compra.', rating: 5 },
@@ -73,6 +75,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 3,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -86,6 +89,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 6,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -99,6 +103,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 8,
     rating: 4.6,
+    status: 'active',
     reviews: [],
   },
   {
@@ -112,6 +117,7 @@ export const products: Product[] = [
     category: 'Alimento y Suplementos',
     stock: 50,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -125,6 +131,7 @@ export const products: Product[] = [
     category: 'Alimento y Suplementos',
     stock: 100,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -138,6 +145,7 @@ export const products: Product[] = [
     category: 'Alimento y Suplementos',
     stock: 40,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -151,6 +159,7 @@ export const products: Product[] = [
     category: 'Alimento y Suplementos',
     stock: 80,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -164,6 +173,7 @@ export const products: Product[] = [
     category: 'Alimento y Suplementos',
     stock: 60,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
     {
@@ -177,6 +187,7 @@ export const products: Product[] = [
     category: 'Alimento y Suplementos',
     stock: 150,
     rating: 4.5,
+    status: 'active',
     reviews: [],
   },
   {
@@ -190,6 +201,7 @@ export const products: Product[] = [
     category: 'Hábitats y Terrarios',
     stock: 15,
     rating: 4.6,
+    status: 'active',
     reviews: [],
   },
   {
@@ -203,6 +215,7 @@ export const products: Product[] = [
     category: 'Hábitats y Terrarios',
     stock: 10,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
     {
@@ -216,6 +229,7 @@ export const products: Product[] = [
     category: 'Hábitats y Terrarios',
     stock: 8,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
     {
@@ -229,6 +243,7 @@ export const products: Product[] = [
     category: 'Hábitats y Terrarios',
     stock: 12,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -242,6 +257,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 30,
     rating: 4.6,
+    status: 'active',
     reviews: [],
   },
     {
@@ -255,6 +271,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 20,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
    {
@@ -268,6 +285,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 45,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
    {
@@ -281,6 +299,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 35,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
    {
@@ -294,6 +313,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 10,
     rating: 5.0,
+    status: 'active',
     reviews: [],
   },
   {
@@ -307,6 +327,7 @@ export const products: Product[] = [
     category: 'Salud y Bienestar',
     stock: 25,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
     {
@@ -320,6 +341,7 @@ export const products: Product[] = [
     category: 'Salud y Bienestar',
     stock: 70,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -333,6 +355,7 @@ export const products: Product[] = [
     category: 'Salud y Bienestar',
     stock: 50,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -346,6 +369,7 @@ export const products: Product[] = [
     category: 'Decoración y Sustratos',
     stock: 60,
     rating: 4.6,
+    status: 'active',
     reviews: [],
   },
     {
@@ -359,6 +383,7 @@ export const products: Product[] = [
     category: 'Decoración y Sustratos',
     stock: 40,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
     {
@@ -372,6 +397,7 @@ export const products: Product[] = [
     category: 'Servicios Profesionales',
     stock: 100,
     rating: 5.0,
+    status: 'active',
     reviews: [],
   },
   {
@@ -385,6 +411,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 4,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -398,6 +425,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 15,
     rating: 4.4,
+    status: 'active',
     reviews: [],
   },
   {
@@ -411,6 +439,7 @@ export const products: Product[] = [
     category: 'Alimento y Suplementos',
     stock: 100,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -424,6 +453,7 @@ export const products: Product[] = [
     category: 'Alimento y Suplementos',
     stock: 50,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -437,6 +467,7 @@ export const products: Product[] = [
     category: 'Hábitats y Terrarios',
     stock: 5,
     rating: 5.0,
+    status: 'active',
     reviews: [],
   },
   {
@@ -450,6 +481,7 @@ export const products: Product[] = [
     category: 'Decoración y Sustratos',
     stock: 30,
     rating: 4.6,
+    status: 'active',
     reviews: [],
   },
   {
@@ -463,6 +495,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 40,
     rating: 4.5,
+    status: 'active',
     reviews: [],
   },
   {
@@ -476,6 +509,7 @@ export const products: Product[] = [
     category: 'Salud y Bienestar',
     stock: 50,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -489,6 +523,7 @@ export const products: Product[] = [
     category: 'Decoración y Sustratos',
     stock: 60,
     rating: 4.4,
+    status: 'active',
     reviews: [],
   },
   {
@@ -502,6 +537,7 @@ export const products: Product[] = [
     category: 'Accesorios',
     stock: 50,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -515,6 +551,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 40,
     rating: 4.6,
+    status: 'active',
     reviews: [],
   },
   {
@@ -528,6 +565,7 @@ export const products: Product[] = [
     category: 'Salud y Bienestar',
     stock: 30,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -541,6 +579,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 35,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -554,6 +593,7 @@ export const products: Product[] = [
     category: 'Decoración y Sustratos',
     stock: 20,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -567,6 +607,7 @@ export const products: Product[] = [
     category: 'Servicios Profesionales',
     stock: 100,
     rating: 5.0,
+    status: 'active',
     reviews: [],
   },
   {
@@ -580,6 +621,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 7,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -593,6 +635,7 @@ export const products: Product[] = [
     category: 'Alimento y Suplementos',
     stock: 40,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -606,6 +649,7 @@ export const products: Product[] = [
     category: 'Hábitats y Terrarios',
     stock: 20,
     rating: 4.6,
+    status: 'active',
     reviews: [],
   },
   {
@@ -619,6 +663,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 30,
     rating: 4.5,
+    status: 'active',
     reviews: [],
   },
   {
@@ -632,6 +677,7 @@ export const products: Product[] = [
     category: 'Salud y Bienestar',
     stock: 40,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -645,6 +691,7 @@ export const products: Product[] = [
     category: 'Decoración y Sustratos',
     stock: 50,
     rating: 4.4,
+    status: 'active',
     reviews: [],
   },
   {
@@ -658,6 +705,7 @@ export const products: Product[] = [
     category: 'Servicios Profesionales',
     stock: 100,
     rating: 5.0,
+    status: 'active',
     reviews: [],
   },
   {
@@ -671,6 +719,7 @@ export const products: Product[] = [
     category: 'Salud y Bienestar',
     stock: 60,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -684,6 +733,7 @@ export const products: Product[] = [
     category: 'Accesorios',
     stock: 50,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -697,6 +747,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 30,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -710,6 +761,7 @@ export const products: Product[] = [
     category: 'Decoración y Sustratos',
     stock: 25,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -723,6 +775,7 @@ export const products: Product[] = [
     category: 'Servicios Profesionales',
     stock: 100,
     rating: 5.0,
+    status: 'active',
     reviews: [],
   },
   {
@@ -736,6 +789,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 10,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -749,6 +803,7 @@ export const products: Product[] = [
     category: 'Alimento y Suplementos',
     stock: 200,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -762,6 +817,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 15,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -775,6 +831,7 @@ export const products: Product[] = [
     category: 'Decoración y Sustratos',
     stock: 50,
     rating: 4.6,
+    status: 'active',
     reviews: [],
   },
   {
@@ -788,6 +845,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 30,
     rating: 4.5,
+    status: 'active',
     reviews: [],
   },
   {
@@ -801,6 +859,7 @@ export const products: Product[] = [
     category: 'Salud y Bienestar',
     stock: 60,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -814,6 +873,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 40,
     rating: 4.6,
+    status: 'active',
     reviews: [],
   },
   {
@@ -827,6 +887,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 2,
     rating: 5.0,
+    status: 'active',
     reviews: [],
   },
   {
@@ -840,6 +901,7 @@ export const products: Product[] = [
     category: 'Decoración y Sustratos',
     stock: 70,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -853,6 +915,7 @@ export const products: Product[] = [
     category: 'Accesorios',
     stock: 45,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -866,6 +929,7 @@ export const products: Product[] = [
     category: 'Salud y Bienestar',
     stock: 50,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -879,6 +943,7 @@ export const products: Product[] = [
     category: 'Alimento y Suplementos',
     stock: 35,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -892,6 +957,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 9,
     rating: 4.6,
+    status: 'active',
     reviews: [],
   },
   {
@@ -905,6 +971,7 @@ export const products: Product[] = [
     category: 'Servicios Profesionales',
     stock: 100,
     rating: 5.0,
+    status: 'active',
     reviews: [],
   },
   {
@@ -918,6 +985,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 25,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -931,6 +999,7 @@ export const products: Product[] = [
     category: 'Decoración y Sustratos',
     stock: 100,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -944,6 +1013,7 @@ export const products: Product[] = [
     category: 'Accesorios',
     stock: 30,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
     {
@@ -957,6 +1027,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 5,
     rating: 4.8,
+    status: 'archived',
     reviews: [],
   },
   {
@@ -970,6 +1041,7 @@ export const products: Product[] = [
     category: 'Alimento y Suplementos',
     stock: 80,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -983,6 +1055,7 @@ export const products: Product[] = [
     category: 'Salud y Bienestar',
     stock: 10,
     rating: 5.0,
+    status: 'active',
     reviews: [],
   },
   {
@@ -996,6 +1069,7 @@ export const products: Product[] = [
     category: 'Hábitats y Terrarios',
     stock: 8,
     rating: 5.0,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1009,6 +1083,7 @@ export const products: Product[] = [
     category: 'Accesorios',
     stock: 60,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1022,6 +1097,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 40,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1035,6 +1111,7 @@ export const products: Product[] = [
     category: 'Accesorios',
     stock: 12,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1048,6 +1125,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 6,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1061,6 +1139,7 @@ export const products: Product[] = [
     category: 'Decoración y Sustratos',
     stock: 20,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1074,6 +1153,7 @@ export const products: Product[] = [
     category: 'Salud y Bienestar',
     stock: 25,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1087,6 +1167,7 @@ export const products: Product[] = [
     category: 'Alimento y Suplementos',
     stock: 150,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1100,6 +1181,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 12,
     rating: 4.6,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1113,6 +1195,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 50,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1126,6 +1209,7 @@ export const products: Product[] = [
     category: 'Accesorios',
     stock: 30,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1139,6 +1223,7 @@ export const products: Product[] = [
     category: 'Decoración y Sustratos',
     stock: 40,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1152,6 +1237,7 @@ export const products: Product[] = [
     category: 'Servicios Profesionales',
     stock: 5,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1165,6 +1251,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 1,
     rating: 5.0,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1178,6 +1265,7 @@ export const products: Product[] = [
     category: 'Salud y Bienestar',
     stock: 40,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1191,6 +1279,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 20,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1204,6 +1293,7 @@ export const products: Product[] = [
     category: 'Alimento y Suplementos',
     stock: 150,
     rating: 4.8,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1217,6 +1307,7 @@ export const products: Product[] = [
     category: 'Servicios Profesionales',
     stock: 100,
     rating: 5.0,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1230,6 +1321,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 15,
     rating: 4.7,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1243,6 +1335,7 @@ export const products: Product[] = [
     category: 'Decoración y Sustratos',
     stock: 40,
     rating: 4.5,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1256,6 +1349,7 @@ export const products: Product[] = [
     category: 'Accesorios',
     stock: 80,
     rating: 4.6,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1269,6 +1363,7 @@ export const products: Product[] = [
     category: 'Equipamiento y Filtración',
     stock: 25,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1282,6 +1377,7 @@ export const products: Product[] = [
     category: 'Servicios Profesionales',
     stock: 100,
     rating: 5.0,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1295,6 +1391,7 @@ export const products: Product[] = [
     category: 'Animales Vivos',
     stock: 3,
     rating: 5.0,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1308,6 +1405,7 @@ export const products: Product[] = [
     category: 'Alimento y Suplementos',
     stock: 30,
     rating: 5.0,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1321,6 +1419,7 @@ export const products: Product[] = [
     category: 'Accesorios',
     stock: 50,
     rating: 4.9,
+    status: 'active',
     reviews: [],
   },
   {
@@ -1334,6 +1433,7 @@ export const products: Product[] = [
     category: 'Decoración y Sustratos',
     stock: 25,
     rating: 4.6,
+    status: 'active',
     reviews: [],
   }
 ];

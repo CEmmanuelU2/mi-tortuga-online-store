@@ -15,6 +15,7 @@ export type Product = {
   category: string;
   stock: number;
   rating: number;
+  status: 'active' | 'archived';
   reviews: {
     id: string;
     user: string;
