@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
-import { Menu, User } from "lucide-react";
+import { Menu, User, Shield } from "lucide-react";
 import { Logo } from "./logo";
 import { CartSheet } from "./cart-sheet";
 import { useAuth, useUser } from "@/firebase";
@@ -14,6 +14,8 @@ const navLinks = [
   { href: "/products", label: "Productos" },
   { href: "/faq", label: "Preguntas Frecuentes" },
 ];
+
+const adminEmail = "mitortugaadmin@gmail.com";
 
 export default function Header() {
   const { user, isUserLoading } = useUser();
@@ -26,6 +28,8 @@ export default function Header() {
       router.push("/");
     }
   };
+
+  const isAdmin = user?.email === adminEmail;
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -69,6 +73,11 @@ export default function Header() {
                     Mi Cuenta
                   </Link>
                 )}
+                 {isAdmin && (
+                  <Link href="/admin" className="text-lg font-medium text-primary hover:text-primary/90">
+                    Admin
+                  </Link>
+                )}
               </nav>
             </div>
           </SheetContent>
@@ -85,6 +94,12 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
+          {isAdmin && (
+              <Link href="/admin" className="flex items-center gap-1 font-medium text-primary transition-colors hover:text-primary/80">
+                <Shield size={16} />
+                Admin
+              </Link>
+            )}
         </nav>
         
         <div className="flex flex-1 items-center justify-end gap-2">
