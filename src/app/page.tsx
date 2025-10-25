@@ -26,9 +26,6 @@ export default function Home() {
   const featuredProducts = products.slice(0, 4);
 
   const [api, setApi] = React.useState<CarouselApi>()
-  const plugin = React.useRef(
-    Autoplay({ delay: 5000, stopOnInteraction: true })
-  );
   
   React.useEffect(() => {
     if (!api) {
@@ -46,7 +43,6 @@ export default function Home() {
       <section className="relative w-full h-[60vh] md:h-[80vh] bg-muted/20">
         <Carousel 
           className="absolute inset-0 w-full h-full"
-          plugins={[plugin.current]}
           opts={{
             loop: true,
           }}
