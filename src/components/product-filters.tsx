@@ -20,16 +20,29 @@ interface ProductFiltersProps {
 export function ProductFilters({ allProducts }: ProductFiltersProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [category, setCategory] = useState("all");
+  const [sortBy, setSortBy] = useState("popularity");
 
   const categories = ["all", ...new Set(allProducts.map((p) => p.category))];
 
-  const filteredProducts = allProducts.filter((product) => {
-    const matchesSearch = product.name
-      .toLowerCase()
-      .includes(searchTerm.toLowerCase());
-    const matchesCategory = category === "all" || product.category === category;
-    return matchesSearch && matchesCategory;
-  });
+  const filteredProducts = allProducts
+    .filter((product) => {
+      const matchesSearch = product.name
+        .toLowerCase()
+        .includes(searchTerm.toLowerCase());
+      const matchesCategory = category === "all" || product.category === category;
+      return matchesSearch && matchesCategory;
+    })
+    .sort((a, b) => {
+      switch (sortBy) {
+        case "price-asc":
+          return a.price - b.price;
+        case "price-desc":
+          return b.price - a.price;
+        case "popularity":
+        default:
+          return (b.rating || 0) - (a.rating || 0);
+      }
+    });
 
   return (
     <div>
@@ -54,6 +67,16 @@ export function ProductFilters({ allProducts }: ProductFiltersProps) {
               </SelectItem>
             ))}
           </SelectContent>
+        </Select>
+        <Select value={sortBy} onValueChange={setSortBy}>
+            <SelectTrigger className="w-full md:w-[200px]">
+                <SelectValue placeholder="Ordenar por" />
+            </SelectTrigger>
+            <SelectContent>
+                <SelectItem value="popularity">Popularidad</SelectItem>
+                <SelectItem value="price-asc">Precio: Menor a Mayor</SelectItem>
+                <SelectItem value="price-desc">Precio: Mayor a Menor</SelectItem>
+            </SelectContent>
         </Select>
       </div>
       {filteredProducts.length > 0 ? (
