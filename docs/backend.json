@@ -1,10 +1,41 @@
 {
   "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the Mi Tortuga Online system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "name": {
+          "type": "string",
+          "description": "The user's full name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "profileImageUrl": {
+          "type": "string",
+          "description": "URL of the user's profile image.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email"
+      ]
+    },
     "Product": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Product",
       "type": "object",
-      "description": "Represents a product sold on Mi Tortuga Online.",
+      "description": "Represents a product available for sale in the online store.",
       "properties": {
         "id": {
           "type": "string",
@@ -12,28 +43,28 @@
         },
         "name": {
           "type": "string",
-          "description": "Name of the product."
+          "description": "The name of the product."
         },
         "description": {
           "type": "string",
-          "description": "Detailed description of the product."
+          "description": "A detailed description of the product."
         },
         "price": {
           "type": "number",
-          "description": "Price of the product."
+          "description": "The price of the product."
         },
         "imageUrl": {
           "type": "string",
           "description": "URL of the product image.",
           "format": "uri"
         },
-        "categoryId": {
+        "category": {
           "type": "string",
-          "description": "Reference to Category. (Relationship: Category 1:N Product)"
+          "description": "The category of the product."
         },
         "stockQuantity": {
           "type": "number",
-          "description": "Current stock quantity of the product."
+          "description": "The number of units of this product currently in stock."
         }
       },
       "required": [
@@ -42,88 +73,15 @@
         "description",
         "price",
         "imageUrl",
-        "categoryId",
+        "category",
         "stockQuantity"
-      ]
-    },
-    "Category": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "Category",
-      "type": "object",
-      "description": "Represents a category of products.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the category."
-        },
-        "name": {
-          "type": "string",
-          "description": "Name of the category."
-        },
-        "description": {
-          "type": "string",
-          "description": "Description of the category."
-        }
-      },
-      "required": [
-        "id",
-        "name",
-        "description"
-      ]
-    },
-    "User": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "User",
-      "type": "object",
-      "description": "Represents a user of Mi Tortuga Online.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the user."
-        },
-        "firstName": {
-          "type": "string",
-          "description": "First name of the user."
-        },
-        "lastName": {
-          "type": "string",
-          "description": "Last name of the user."
-        },
-        "email": {
-          "type": "string",
-          "description": "Email address of the user.",
-          "format": "email"
-        },
-        "address": {
-          "type": "string",
-          "description": "Shipping address of the user."
-        },
-        "facebookId": {
-          "type": "string",
-          "description": "Facebook ID of the user, if they registered with Facebook. Used for login."
-        },
-        "googleId": {
-          "type": "string",
-          "description": "Google ID of the user, if they registered with Google. Used for login."
-        },
-        "outhookId": {
-          "type": "string",
-          "description": "Outhook ID of the user, if they registered with Outhook. Used for login."
-        }
-      },
-      "required": [
-        "id",
-        "firstName",
-        "lastName",
-        "email",
-        "address"
       ]
     },
     "Order": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Order",
       "type": "object",
-      "description": "Represents an order placed by a user.",
+      "description": "Represents a customer order.",
       "properties": {
         "id": {
           "type": "string",
@@ -135,20 +93,20 @@
         },
         "orderDate": {
           "type": "string",
-          "description": "Date when the order was placed.",
+          "description": "The date the order was placed.",
           "format": "date-time"
         },
         "totalAmount": {
           "type": "number",
-          "description": "Total amount of the order."
+          "description": "The total amount of the order."
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the order (e.g., pending, processing, shipped, delivered)."
         },
         "shippingAddress": {
           "type": "string",
-          "description": "Shipping address for the order."
-        },
-        "orderStatus": {
-          "type": "string",
-          "description": "Status of the order (e.g., pending, shipped, delivered)."
+          "description": "The shipping address for the order."
         }
       },
       "required": [
@@ -156,8 +114,8 @@
         "userId",
         "orderDate",
         "totalAmount",
-        "shippingAddress",
-        "orderStatus"
+        "status",
+        "shippingAddress"
       ]
     },
     "OrderItem": {
@@ -180,11 +138,11 @@
         },
         "quantity": {
           "type": "number",
-          "description": "Quantity of the product in the order item."
+          "description": "The quantity of the product in the order item."
         },
-        "itemPrice": {
+        "unitPrice": {
           "type": "number",
-          "description": "Price of the product at the time of the order."
+          "description": "The price of one unit of the product at the time of the order."
         }
       },
       "required": [
@@ -192,34 +150,63 @@
         "orderId",
         "productId",
         "quantity",
-        "itemPrice"
+        "unitPrice"
       ]
     },
-    "AiRecommendation": {
+    "Category": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "AiRecommendation",
+      "title": "Category",
       "type": "object",
-      "description": "Represents an AI-powered product recommendation for a user.",
+      "description": "Represents a category of product.",
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the recommendation."
+          "description": "Unique identifier for the category."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the product category."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the product category."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description"
+      ]
+    },
+    "Review": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Review",
+      "type": "object",
+      "description": "Represents a product review submitted by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the review."
         },
         "userId": {
           "type": "string",
-          "description": "Reference to User. (Relationship: User 1:N AiRecommendation)"
+          "description": "Reference to User. (Relationship: User 1:N Review)"
         },
         "productId": {
           "type": "string",
-          "description": "Reference to Product. (Relationship: Product 1:N AiRecommendation)"
+          "description": "Reference to Product. (Relationship: Product 1:N Review)"
         },
-        "reason": {
-          "type": "string",
-          "description": "Reason for the product recommendation (e.g., viewing history, cart contents)."
+        "rating": {
+          "type": "number",
+          "description": "The rating given by the user (e.g., 1-5 stars)."
         },
-        "recommendationDate": {
+        "comment": {
           "type": "string",
-          "description": "Date when the recommendation was generated.",
+          "description": "The user's comments about the product."
+        },
+        "reviewDate": {
+          "type": "string",
+          "description": "The date the review was submitted.",
           "format": "date-time"
         }
       },
@@ -227,22 +214,78 @@
         "id",
         "userId",
         "productId",
-        "reason",
-        "recommendationDate"
+        "rating",
+        "comment",
+        "reviewDate"
+      ]
+    },
+    "Shipment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Shipment",
+      "type": "object",
+      "description": "Represents a shipment of an order.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the shipment."
+        },
+        "orderId": {
+          "type": "string",
+          "description": "Reference to Order. (Relationship: Order 1:N Shipment)"
+        },
+        "shippingDate": {
+          "type": "string",
+          "description": "The date the order was shipped.",
+          "format": "date-time"
+        },
+        "deliveryDate": {
+          "type": "string",
+          "description": "The estimated delivery date.",
+          "format": "date-time"
+        },
+        "trackingNumber": {
+          "type": "string",
+          "description": "The tracking number for the shipment."
+        },
+        "carrier": {
+          "type": "string",
+          "description": "The shipping carrier (e.g., UPS, FedEx, DHL)."
+        }
+      },
+      "required": [
+        "id",
+        "orderId",
+        "shippingDate",
+        "deliveryDate",
+        "trackingNumber",
+        "carrier"
       ]
     }
   },
   "auth": {
     "providers": [
       "password",
-      "anonymous",
-      "google.com",
-      "facebook.com",
-      "microsoft.com"
+      "anonymous"
     ]
   },
   "firestore": {
     "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile information. Accessible only by the user themselves.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
       {
         "path": "/products/{productId}",
         "definition": {
@@ -250,11 +293,51 @@
           "schema": {
             "$ref": "#/backend/entities/Product"
           },
-          "description": "Stores product information.  Publicly readable.",
+          "description": "Stores product details. Publicly readable.",
           "params": [
             {
               "name": "productId",
-              "description": "Unique identifier for the product."
+              "description": "The unique identifier of the product."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/orders/{orderId}",
+        "definition": {
+          "entityName": "Order",
+          "schema": {
+            "$ref": "#/backend/entities/Order"
+          },
+          "description": "Stores order information for a specific user. Accessible only by the user who owns the order. Includes denormalized 'userId' field for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "orderId",
+              "description": "The unique identifier of the order."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/orders/{orderId}/orderItems/{orderItemId}",
+        "definition": {
+          "entityName": "OrderItem",
+          "schema": {
+            "$ref": "#/backend/entities/OrderItem"
+          },
+          "description": "Stores order items within a specific order. Accessible only by the user who owns the parent order.",
+          "params": [
+            {
+              "name": "orderId",
+              "description": "The unique identifier of the order."
+            },
+            {
+              "name": "orderItemId",
+              "description": "The unique identifier of the order item."
             }
           ]
         }
@@ -270,92 +353,44 @@
           "params": [
             {
               "name": "categoryId",
-              "description": "Unique identifier for the category."
+              "description": "The unique identifier of the category."
             }
           ]
         }
       },
       {
-        "path": "/users/{userId}",
+        "path": "/reviews/{reviewId}",
         "definition": {
-          "entityName": "User",
+          "entityName": "Review",
           "schema": {
-            "$ref": "#/backend/entities/User"
+            "$ref": "#/backend/entities/Review"
           },
-          "description": "Stores user profiles. Only accessible by the user themselves.",
+          "description": "Stores product reviews. Includes denormalized 'userId' and 'productId' fields.",
           "params": [
             {
-              "name": "userId",
-              "description": "Unique identifier for the user.  Corresponds to Firebase auth UID."
+              "name": "reviewId",
+              "description": "The unique identifier of the review."
             }
           ]
         }
       },
       {
-        "path": "/users/{userId}/orders/{orderId}",
+        "path": "/shipments/{shipmentId}",
         "definition": {
-          "entityName": "Order",
+          "entityName": "Shipment",
           "schema": {
-            "$ref": "#/backend/entities/Order"
+            "$ref": "#/backend/entities/Shipment"
           },
-          "description": "Stores order information for a specific user. Only accessible by the user themselves.",
+          "description": "Stores shipment information for an order.",
           "params": [
             {
-              "name": "userId",
-              "description": "Unique identifier for the user.  Corresponds to Firebase auth UID."
-            },
-            {
-              "name": "orderId",
-              "description": "Unique identifier for the order."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/orders/{orderId}/order_items/{orderItemId}",
-        "definition": {
-          "entityName": "OrderItem",
-          "schema": {
-            "$ref": "#/backend/entities/OrderItem"
-          },
-          "description": "Stores order items for a specific order. Only accessible by the user themselves.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "Unique identifier for the user.  Corresponds to Firebase auth UID."
-            },
-            {
-              "name": "orderId",
-              "description": "Unique identifier for the order."
-            },
-            {
-              "name": "orderItemId",
-              "description": "Unique identifier for the order item."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/ai_recommendations/{recommendationId}",
-        "definition": {
-          "entityName": "AiRecommendation",
-          "schema": {
-            "$ref": "#/backend/entities/AiRecommendation"
-          },
-          "description": "Stores AI-powered product recommendations for a specific user. Only accessible by the user themselves.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "Unique identifier for the user. Corresponds to Firebase auth UID."
-            },
-            {
-              "name": "recommendationId",
-              "description": "Unique identifier for the recommendation."
+              "name": "shipmentId",
+              "description": "The unique identifier of the shipment."
             }
           ]
         }
       }
     ],
-    "reasoning": "The Firestore structure is designed to support Mi Tortuga Online's e-commerce platform, focusing on product sales, user management, and AI-driven recommendations. To ensure security and scalability, the structure prioritizes authorization independence and clear access modeling. The structure facilitates login with Facebook, Google, and other OAuth providers by storing relevant IDs in the user document.\n\n*   **Authorization Independence:** To avoid hierarchical authorization dependencies, no explicit denormalization is needed. The structure relies on path-based ownership and roles based on direct user relationships (e.g., orders belonging to a user). No `get()` calls are expected in the security rules.\n*   **QAPs (Rules are not Filters):** The structure supports secure `list` operations by ensuring that collections with different access needs are segregated.\n    *   Products and Categories can be listed publicly. Orders and AI Recommendations can be listed securely within the user's private collection.\n*   **User Authentication:** Enables user registration and authentication using email/password, Facebook, Google, and Outhook. Each user document stores the corresponding IDs (`facebookId`, `googleId`, `outhookId`) for authentication purposes. This supports the user's request to enable login with various providers.\n*   **Data Segregation:** Segregates user-specific data (orders, AI recommendations) under the `/users/{userId}` path to ensure private access.\n*   **Inventory Management:** This structure enables efficient stock management by organizing products and categories in separate collections.\n*   **AI Recommendations:** Storing AI recommendations under the user's document (`/users/{userId}/ai_recommendations`) ensures that recommendations are specific to each user and can be accessed securely."
+    "reasoning": "The Firestore structure is designed to facilitate a secure and scalable e-commerce application for Mi Tortuga Online. It emphasizes authorization independence and clear data segregation to simplify security rules and improve debuggability.\n\n*   **Authorization Independence:**  The structure avoids using `get()` calls in security rules. Ownership is enforced via path-based rules (e.g., `/users/{userId}/orders/{orderId}`), eliminating the need to read parent documents for authorization. The `userId` field in the `/orders` and `/reviews` collections ensures we can authorize based on the requesting user's ID without additional reads.\n*   **QAPs Support:** The structure supports secure `list` operations by ensuring that collections contain documents with homogeneous security requirements. For example, only the user who owns the orders can list all the orders under `/users/{userId}/orders`. This segregation prevents unauthorized access and enables secure listing based on ownership.\n*   **Denormalization:** While not explicitly denormalizing membership maps, the design incorporates the `userId` in the Order and Review documents. This allows direct association and authorization without needing to traverse to a parent user document. We should consider denormalizing product details into OrderItems to maintain historical order data and to prevent issues if product details change after an order is placed, but those details would not be related to authorization context.\n*   **Structural Segregation:** User-related data is stored under the `/users/{userId}` path, clearly separating user-specific information. The structure avoids mixing data with different access needs within the same collection.\n\nThis structure aims to improve security, scalability, and maintainability by reducing the complexity of security rules and by promoting clear ownership and authorization patterns."
   }
 }
