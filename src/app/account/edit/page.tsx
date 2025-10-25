@@ -30,7 +30,7 @@ export default function EditAccountPage() {
              <h1 className="text-4xl font-headline font-bold">Editar Perfil</h1>
              <p className="text-muted-foreground mt-2">Gestiona la información de tu cuenta y tus datos de envío.</p>
         </div>
-        <EditProfileForm />
+        <EditProfileForm currentUser={user} />
     </div>
   );
 }

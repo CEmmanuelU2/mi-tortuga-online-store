@@ -23,8 +23,8 @@ import {
   CardTitle,
 } from "./ui/card";
 import { useFirebase, useUser, useFirestore, useMemoFirebase } from "@/firebase";
-import { useEffect, useState } from "react";
-import { updateEmail, updateProfile } from "firebase/auth";
+import { useEffect, useState, useRef } from "react";
+import { updateEmail, updateProfile, User } from "firebase/auth";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import {
   Select,
@@ -35,6 +35,9 @@ import {
 } from "./ui/select";
 import { guatemalaData } from "@/lib/guatemala-data";
 import { Textarea } from "./ui/textarea";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { uploadProfilePicture } from "@/lib/storage";
+import { Loader2 } from "lucide-react";
 
 const departments = Object.keys(guatemalaData);
 
@@ -50,24 +53,27 @@ const profileFormSchema = z.object({
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>;
 
-export function EditProfileForm() {
+export function EditProfileForm({ currentUser }: { currentUser: User }) {
   const { toast } = useToast();
-  const { user } = useUser();
   const auth = useFirebase().auth;
   const firestore = useFirestore();
   const [isLoading, setIsLoading] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [avatarUrl, setAvatarUrl] = useState(currentUser.photoURL);
+
 
   const userDocRef = useMemoFirebase(() => {
-    if (!firestore || !user) return null;
-    return doc(firestore, "users", user.uid);
-  }, [firestore, user]);
+    if (!firestore || !currentUser) return null;
+    return doc(firestore, "users", currentUser.uid);
+  }, [firestore, currentUser]);
 
 
   const form = useForm<ProfileFormValues>({
     resolver: zodResolver(profileFormSchema),
     defaultValues: {
-      displayName: user?.displayName || "",
-      email: user?.email || "",
+      displayName: currentUser?.displayName || "",
+      email: currentUser?.email || "",
       address: "",
       departamento: "",
       municipio: "",
@@ -80,15 +86,15 @@ export function EditProfileForm() {
   const municipios = selectedDepartamento ? guatemalaData[selectedDepartamento] : [];
 
   useEffect(() => {
-    if (user && firestore && userDocRef) {
+    if (currentUser && firestore && userDocRef) {
       setIsLoading(true);
       const fetchUserData = async () => {
         const docSnap = await getDoc(userDocRef);
         if (docSnap.exists()) {
           const data = docSnap.data();
           form.reset({
-            displayName: user.displayName || data.displayName || "",
-            email: user.email || data.email || "",
+            displayName: currentUser.displayName || data.displayName || "",
+            email: currentUser.email || data.email || "",
             address: data.address || "",
             departamento: data.departamento || "",
             municipio: data.municipio || "",
@@ -97,15 +103,19 @@ export function EditProfileForm() {
           });
         } else {
              form.reset({
-                displayName: user.displayName || "",
-                email: user.email || "",
+                displayName: currentUser.displayName || "",
+                email: currentUser.email || "",
             });
         }
         setIsLoading(false);
       };
       fetchUserData();
     }
-  }, [user, firestore, form, userDocRef]);
+  }, [currentUser, firestore, form, userDocRef]);
+  
+  useEffect(() => {
+    setAvatarUrl(currentUser.photoURL);
+  }, [currentUser.photoURL]);
 
   // Reset municipio when department changes
   useEffect(() => {
@@ -114,6 +124,35 @@ export function EditProfileForm() {
     }
   }, [selectedDepartamento, form]);
 
+
+  const handleAvatarClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file && auth?.currentUser) {
+      setIsUploading(true);
+      try {
+        const downloadURL = await uploadProfilePicture(file, auth.currentUser.uid);
+        await updateProfile(auth.currentUser, { photoURL: downloadURL });
+        setAvatarUrl(downloadURL);
+        toast({
+          title: "Foto de perfil actualizada",
+          description: "Tu nueva foto de perfil ha sido guardada.",
+        });
+      } catch (error) {
+        console.error("Error uploading profile picture:", error);
+        toast({
+          variant: "destructive",
+          title: "Error al subir la imagen",
+          description: "No se pudo actualizar tu foto de perfil. Inténtalo de nuevo.",
+        });
+      } finally {
+        setIsUploading(false);
+      }
+    }
+  };
 
   async function onSubmit(data: ProfileFormValues) {
     if (!auth?.currentUser || !firestore || !userDocRef) {
@@ -164,6 +203,30 @@ export function EditProfileForm() {
 
   return (
     <Form {...form}>
+       <div className="flex flex-col items-center gap-4 mb-8">
+        <div className="relative">
+          <Avatar className="w-32 h-32">
+            <AvatarImage src={avatarUrl ?? undefined} alt="Foto de perfil" />
+            <AvatarFallback>{currentUser.displayName?.charAt(0) || currentUser.email?.charAt(0)}</AvatarFallback>
+          </Avatar>
+           {isUploading && (
+            <div className="absolute inset-0 bg-black/50 flex items-center justify-center rounded-full">
+              <Loader2 className="h-8 w-8 animate-spin text-white" />
+            </div>
+          )}
+        </div>
+        <Button type="button" variant="outline" onClick={handleAvatarClick} disabled={isUploading}>
+          Cambiar Foto
+        </Button>
+        <Input
+          type="file"
+          ref={fileInputRef}
+          onChange={handleFileChange}
+          className="hidden"
+          accept="image/png, image/jpeg, image/webp"
+        />
+      </div>
+
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
         <Card>
             <CardHeader>
@@ -297,8 +360,8 @@ export function EditProfileForm() {
             </CardContent>
         </Card>
 
-        <Button type="submit" disabled={isLoading || !form.formState.isDirty}>
-          {isLoading ? "Guardando..." : "Guardar Cambios"}
+        <Button type="submit" disabled={isLoading || isUploading || !form.formState.isDirty}>
+          {(isLoading || isUploading) ? "Guardando..." : "Guardar Cambios"}
         </Button>
       </form>
     </Form>
