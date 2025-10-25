@@ -1,0 +1,73 @@
+'use client';
+
+import { useState } from "react";
+import type { Product } from "@/lib/types";
+import { Input } from "./ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
+import { ProductCard } from "./product-card";
+import { Search } from "lucide-react";
+
+interface ProductFiltersProps {
+  allProducts: Product[];
+}
+
+export function ProductFilters({ allProducts }: ProductFiltersProps) {
+  const [searchTerm, setSearchTerm] = useState("");
+  const [category, setCategory] = useState("all");
+
+  const categories = ["all", ...new Set(allProducts.map((p) => p.category))];
+
+  const filteredProducts = allProducts.filter((product) => {
+    const matchesSearch = product.name
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+    const matchesCategory = category === "all" || product.category === category;
+    return matchesSearch && matchesCategory;
+  });
+
+  return (
+    <div>
+      <div className="flex flex-col md:flex-row gap-4 mb-8">
+        <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+            <Input
+                placeholder="Search products..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                className="pl-10"
+            />
+        </div>
+        <Select value={category} onValueChange={setCategory}>
+          <SelectTrigger className="w-full md:w-[200px]">
+            <SelectValue placeholder="Filter by category" />
+          </SelectTrigger>
+          <SelectContent>
+            {categories.map((cat) => (
+              <SelectItem key={cat} value={cat} className="capitalize">
+                {cat}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+      {filteredProducts.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            {filteredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+            ))}
+        </div>
+      ) : (
+        <div className="text-center py-16">
+            <h3 className="text-xl font-semibold">No Products Found</h3>
+            <p className="text-muted-foreground mt-2">Try adjusting your search or filters.</p>
+        </div>
+      )}
+    </div>
+  );
+}

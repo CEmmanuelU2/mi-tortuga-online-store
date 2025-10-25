@@ -1,0 +1,85 @@
+import Link from "next/link";
+import { Button } from "./ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
+import { Menu, User } from "lucide-react";
+import { Logo } from "./logo";
+import { CartSheet } from "./cart-sheet";
+
+const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/products", label: "Products" },
+  { href: "/faq", label: "FAQ" },
+];
+
+export default function Header() {
+  return (
+    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container mx-auto flex h-16 items-center px-4">
+        <div className="mr-6 hidden md:flex">
+          <Link href="/" className="flex items-center gap-2">
+            <Logo />
+            <span className="font-bold font-headline">Mi Tortuga</span>
+          </Link>
+        </div>
+
+        {/* Mobile Nav */}
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button variant="ghost" size="icon" className="md:hidden">
+              <Menu />
+              <span className="sr-only">Toggle Menu</span>
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left">
+            <div className="flex flex-col gap-6 pt-6">
+              <Link href="/" className="flex items-center gap-2">
+                <Logo />
+                <span className="font-bold font-headline">Mi Tortuga</span>
+              </Link>
+              <nav className="flex flex-col gap-4">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="text-lg font-medium text-muted-foreground hover:text-foreground"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </nav>
+            </div>
+          </SheetContent>
+        </Sheet>
+        
+        {/* Desktop Nav */}
+        <nav className="hidden items-center gap-6 text-sm md:flex">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="font-medium text-muted-foreground/80 transition-colors hover:text-foreground"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+        
+        <div className="flex flex-1 items-center justify-end gap-2">
+            <Link href="/login" className="md:hidden">
+                <Button variant="ghost" size="icon">
+                    <User className="h-5 w-5" />
+                    <span className="sr-only">Account</span>
+                </Button>
+            </Link>
+            <Link href="/login" className="hidden md:inline-flex">
+                <Button variant="ghost">Sign In</Button>
+            </Link>
+            <Link href="/register" className="hidden md:inline-flex">
+                <Button>Sign Up</Button>
+            </Link>
+           <CartSheet />
+        </div>
+      </div>
+    </header>
+  );
+}

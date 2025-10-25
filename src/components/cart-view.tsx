@@ -1,0 +1,92 @@
+'use client';
+
+import { useCart } from '@/lib/hooks';
+import { Button } from './ui/button';
+import Link from 'next/link';
+import Image from 'next/image';
+import { Separator } from './ui/separator';
+import { ScrollArea } from './ui/scroll-area';
+import { CartItemControls } from './cart-item-controls';
+import { useEffect, useState } from 'react';
+
+export function CartView() {
+  const { cart } = useCart();
+  const [isClient, setIsClient] = useState(false);
+  
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  const subtotal = cart.items.reduce(
+    (acc, item) => acc + item.product.price * item.quantity,
+    0
+  );
+  
+  if (!isClient) {
+    return (
+       <div className="flex flex-col h-full">
+         <div className="flex-1 flex items-center justify-center">
+          <p className="text-muted-foreground">Loading cart...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (cart.items.length === 0) {
+    return (
+      <div className="flex flex-col h-full">
+         <div className="flex-1 flex flex-col items-center justify-center text-center">
+            <h3 className="font-semibold text-lg">Your cart is empty</h3>
+            <p className="text-muted-foreground text-sm mt-1">Add some products to get started.</p>
+            <Button asChild className="mt-4">
+                <Link href="/products">Browse Products</Link>
+            </Button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-col h-full">
+      <ScrollArea className="flex-1 -mx-6">
+        <div className="px-6 flex flex-col gap-4">
+        {cart.items.map((item) => (
+          <div key={item.product.id} className="flex gap-4">
+            <div className="relative h-20 w-20 rounded-md overflow-hidden bg-muted">
+              <Image
+                src={item.product.imageUrl}
+                alt={item.product.name}
+                fill
+                sizes="80px"
+                className="object-cover"
+                data-ai-hint={item.product.imageHint}
+              />
+            </div>
+            <div className="flex-1 flex flex-col justify-between">
+              <div>
+                <Link href={`/products/${item.product.id}`} className="font-medium hover:underline">
+                    {item.product.name}
+                </Link>
+                <p className="text-sm text-muted-foreground">${item.product.price.toFixed(2)}</p>
+              </div>
+              <CartItemControls item={item} />
+            </div>
+          </div>
+        ))}
+        </div>
+      </ScrollArea>
+      <div className="mt-auto pt-4 border-t">
+        <div className="flex justify-between font-semibold">
+          <span>Subtotal</span>
+          <span>${subtotal.toFixed(2)}</span>
+        </div>
+        <p className="text-xs text-muted-foreground mt-1">
+          Taxes and shipping calculated at checkout.
+        </p>
+        <Button asChild className="w-full mt-4 bg-accent text-accent-foreground hover:bg-accent/90">
+          <Link href="/checkout">Proceed to Checkout</Link>
+        </Button>
+      </div>
+    </div>
+  );
+}
