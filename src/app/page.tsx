@@ -7,36 +7,50 @@ import Image from "next/image";
 import { products } from "@/lib/data";
 import { ProductCard } from "@/components/product-card";
 import { Award, ShieldCheck, Truck } from "lucide-react";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import placeholderData from "@/lib/placeholder-images.json";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import type { CarouselApi } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-react";
+import React from "react";
 
 const heroImages = [
-  PlaceHolderImages.find(p => p.id === 'hero'),
-  PlaceHolderImages.find(p => p.id === 'turtle2'),
-  PlaceHolderImages.find(p => p.id === 'turtle5'),
-  PlaceHolderImages.find(p => p.id === 'turtle12'),
-  PlaceHolderImages.find(p => p.id === 'turtle1'),
+  placeholderData.placeholderImages.find(p => p.id === 'hero'),
+  placeholderData.placeholderImages.find(p => p.id === 'turtle2'),
+  placeholderData.placeholderImages.find(p => p.id === 'turtle5'),
+  placeholderData.placeholderImages.find(p => p.id === 'turtle12'),
+  placeholderData.placeholderImages.find(p => p.id === 'turtle1'),
 ].filter(Boolean);
 
 
 export default function Home() {
   const featuredProducts = products.slice(0, 4);
 
+  const [api, setApi] = React.useState<CarouselApi>()
+  const plugin = React.useRef(
+    Autoplay({ delay: 5000, stopOnInteraction: false })
+  )
+
+  React.useEffect(() => {
+    if (!api) {
+      return
+    }
+ 
+    api.on("select", () => {
+      // Do something on select.
+    })
+  }, [api])
+
+
   return (
     <div className="flex flex-col">
       <section className="relative w-full h-[60vh] md:h-[80vh] bg-muted/20">
         <Carousel 
           className="absolute inset-0 w-full h-full"
-          plugins={[
-            Autoplay({
-              delay: 5000,
-              stopOnInteraction: false,
-            }),
-          ]}
+          plugins={[plugin.current]}
           opts={{
             loop: true,
           }}
+          setApi={setApi}
         >
           <CarouselContent>
             {heroImages.map((img, index) => (

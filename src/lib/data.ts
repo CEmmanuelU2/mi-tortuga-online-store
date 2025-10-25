@@ -1,9 +1,9 @@
 
 import type { Product } from './types';
-import { PlaceHolderImages } from './placeholder-images';
+import placeholderData from './placeholder-images.json';
 
 const getImage = (id: string) => {
-    const img = PlaceHolderImages.find(p => p.id === id);
+    const img = placeholderData.placeholderImages.find(p => p.id === id);
     if (!img) {
       console.warn(`Image with id "${id}" not found.`);
       return {
@@ -16,7 +16,7 @@ const getImage = (id: string) => {
         imageHint: img.imageHint
     }
 }
-const getAvatar = (id: string) => PlaceHolderImages.find(p => p.id === id)?.imageUrl || '';
+const getAvatar = (id: string) => placeholderData.placeholderImages.find(p => p.id === id)?.imageUrl || '';
 
 
 export const products: Product[] = [
