@@ -27,22 +27,22 @@ export default function Home() {
         <div className="absolute inset-0 bg-black/40" />
         <div className="relative container mx-auto h-full flex flex-col items-center justify-center text-center text-white p-4">
           <h1 className="text-4xl md:text-6xl font-headline font-bold !leading-tight tracking-tight drop-shadow-lg">
-            Find Your Forever Shellmate
+            Encuentra tu Compañera con Caparazón
           </h1>
           <p className="mt-4 max-w-2xl text-lg md:text-xl text-primary-foreground/90 drop-shadow-md">
-            Discover our exclusive collection of ethically-sourced turtle companions and premium care products.
+            Descubre nuestra colección exclusiva de tortugas de origen ético y productos de primera calidad para su cuidado.
           </p>
           <Button asChild size="lg" className="mt-8 bg-accent text-accent-foreground hover:bg-accent/90">
-            <Link href="/products">Shop All Products</Link>
+            <Link href="/products">Comprar Productos</Link>
           </Button>
         </div>
       </section>
 
       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl md:text-4xl font-headline font-bold text-center">Featured Products</h2>
+          <h2 className="text-3xl md:text-4xl font-headline font-bold text-center">Productos Destacados</h2>
           <p className="mt-4 max-w-2xl mx-auto text-center text-muted-foreground">
-            Hand-picked selections that our turtles (and their owners) absolutely love.
+            Selecciones especiales que nuestras tortugas (y sus dueños) adoran.
           </p>
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {featuredProducts.map((product) => (
@@ -51,7 +51,7 @@ export default function Home() {
           </div>
           <div className="text-center mt-12">
             <Button asChild variant="outline">
-              <Link href="/products">View All Products</Link>
+              <Link href="/products">Ver Todos los Productos</Link>
             </Button>
           </div>
         </div>
@@ -64,27 +64,27 @@ export default function Home() {
               <div className="bg-primary/10 p-4 rounded-full">
                 <ShieldCheck className="w-10 h-10 text-primary" />
               </div>
-              <h3 className="mt-4 text-xl font-headline font-semibold">Ethical Sourcing</h3>
+              <h3 className="mt-4 text-xl font-headline font-semibold">Origen Ético</h3>
               <p className="mt-2 text-muted-foreground">
-                All our turtles are sourced from reputable, conservation-focused breeders.
+                Todas nuestras tortugas provienen de criadores de renombre centrados en la conservación.
               </p>
             </div>
             <div className="flex flex-col items-center">
               <div className="bg-primary/10 p-4 rounded-full">
                 <Award className="w-10 h-10 text-primary" />
               </div>
-              <h3 className="mt-4 text-xl font-headline font-semibold">Premium Quality</h3>
+              <h3 className="mt-4 text-xl font-headline font-semibold">Calidad Premium</h3>
               <p className="mt-2 text-muted-foreground">
-                We provide only the best food, habitats, and accessories for your companion.
+                Ofrecemos solo los mejores alimentos, hábitats y accesorios para tu compañera.
               </p>
             </div>
             <div className="flex flex-col items-center">
               <div className="bg-primary/10 p-4 rounded-full">
                 <Truck className="w-10 h-10 text-primary" />
               </div>
-              <h3 className="mt-4 text-xl font-headline font-semibold">Safe & Fast Shipping</h3>
+              <h3 className="mt-4 text-xl font-headline font-semibold">Envío Rápido y Seguro</h3>
               <p className="mt-2 text-muted-foreground">
-                Specialized, climate-controlled shipping to ensure your new friend arrives safely.
+                Envío especializado y climatizado para garantizar que tu nueva amiga llegue segura.
               </p>
             </div>
           </div>
@@ -93,3 +93,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

@@ -22,28 +22,28 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-    title: "My Account - Mi Tortuga Online",
-    description: "View your profile and order history.",
+    title: "Mi Cuenta - Mi Tortuga Online",
+    description: "Ve tu perfil e historial de pedidos.",
 };
 
 const mockOrders = [
   {
     id: "ORD-001",
     date: "2023-10-26",
-    status: "Delivered",
-    total: 125.0,
+    status: "Entregado",
+    total: 950.0,
   },
   {
     id: "ORD-002",
     date: "2023-11-15",
-    status: "Shipped",
-    total: 75.5,
+    status: "Enviado",
+    total: 450.0,
   },
   {
     id: "ORD-003",
     date: "2023-11-20",
-    status: "Processing",
-    total: 210.25,
+    status: "Procesando",
+    total: 1650.00,
   },
 ];
 
@@ -60,32 +60,32 @@ export default function AccountPage() {
                 {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt="User Avatar" data-ai-hint={userAvatar.imageHint} />}
                 <AvatarFallback>U</AvatarFallback>
               </Avatar>
-              <CardTitle className="font-headline">User Name</CardTitle>
-              <CardDescription>user@example.com</CardDescription>
+              <CardTitle className="font-headline">Nombre de Usuario</CardTitle>
+              <CardDescription>usuario@example.com</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-2">
-                <Button variant="outline">Edit Profile</Button>
-                <Button variant="destructive">Log Out</Button>
+                <Button variant="outline">Editar Perfil</Button>
+                <Button variant="destructive">Cerrar Sesión</Button>
             </CardContent>
           </Card>
         </div>
         <div className="md:col-span-2">
           <Card>
             <CardHeader>
-              <CardTitle className="font-headline">Order History</CardTitle>
+              <CardTitle className="font-headline">Historial de Pedidos</CardTitle>
               <CardDescription>
-                Review your past orders and their status.
+                Revisa tus pedidos anteriores y su estado.
               </CardDescription>
             </CardHeader>
             <CardContent>
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Order ID</TableHead>
-                    <TableHead>Date</TableHead>
-                    <TableHead>Status</TableHead>
+                    <TableHead>Pedido ID</TableHead>
+                    <TableHead>Fecha</TableHead>
+                    <TableHead>Estado</TableHead>
                     <TableHead className="text-right">Total</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
+                    <TableHead className="text-right">Acciones</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -96,23 +96,23 @@ export default function AccountPage() {
                       <TableCell>
                         <Badge
                           variant={
-                            order.status === "Delivered"
+                            order.status === "Entregado"
                               ? "default"
-                              : order.status === "Shipped"
+                              : order.status === "Enviado"
                               ? "secondary"
                               : "outline"
                           }
-                          className={order.status === 'Delivered' ? 'bg-green-100 text-green-800' : ''}
+                          className={order.status === 'Entregado' ? 'bg-green-100 text-green-800' : ''}
                         >
                           {order.status}
                         </Badge>
                       </TableCell>
                       <TableCell className="text-right">
-                        ${order.total.toFixed(2)}
+                        Q{order.total.toFixed(2)}
                       </TableCell>
                        <TableCell className="text-right">
                         <Button variant="ghost" size="sm" asChild>
-                            <Link href="#">Track</Link>
+                            <Link href="#">Rastrear</Link>
                         </Button>
                       </TableCell>
                     </TableRow>
@@ -126,3 +126,5 @@ export default function AccountPage() {
     </div>
   );
 }
+
+    

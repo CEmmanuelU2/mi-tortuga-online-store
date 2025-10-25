@@ -8,9 +8,9 @@ import { Logo } from "./logo";
 import { CartSheet } from "./cart-sheet";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/products", label: "Products" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/", label: "Inicio" },
+  { href: "/products", label: "Productos" },
+  { href: "/faq", label: "Preguntas Frecuentes" },
 ];
 
 export default function Header() {
@@ -70,14 +70,14 @@ export default function Header() {
             <Link href="/login" className="md:hidden">
                 <Button variant="ghost" size="icon">
                     <User className="h-5 w-5" />
-                    <span className="sr-only">Account</span>
+                    <span className="sr-only">Cuenta</span>
                 </Button>
             </Link>
             <Link href="/login" className="hidden md:inline-flex">
-                <Button variant="ghost">Sign In</Button>
+                <Button variant="ghost">Iniciar Sesión</Button>
             </Link>
             <Link href="/register" className="hidden md:inline-flex">
-                <Button>Sign Up</Button>
+                <Button>Registrarse</Button>
             </Link>
            <CartSheet />
         </div>
@@ -85,3 +85,5 @@ export default function Header() {
     </header>
   );
 }
+
+    

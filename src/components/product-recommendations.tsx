@@ -50,7 +50,7 @@ export function ProductRecommendations({ currentProductId }: { currentProductId:
         setRecommendations(recommendedProductsData);
       } catch (e) {
         console.error("Failed to get AI recommendations:", e);
-        setError("Could not load recommendations at this time.");
+        setError("No se pudieron cargar las recomendaciones en este momento.");
       } finally {
         setIsLoading(false);
       }
@@ -62,7 +62,7 @@ export function ProductRecommendations({ currentProductId }: { currentProductId:
   if (isLoading) {
     return (
       <div>
-        <h2 className="text-2xl md:text-3xl font-headline font-bold mb-6">You Might Also Like</h2>
+        <h2 className="text-2xl md:text-3xl font-headline font-bold mb-6">También te podría interesar</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {[...Array(4)].map((_, i) => (
             <div key={i} className="space-y-2">
@@ -80,7 +80,7 @@ export function ProductRecommendations({ currentProductId }: { currentProductId:
      return (
         <Alert variant="default" className="bg-accent/10">
           <Lightbulb className="h-4 w-4" />
-          <AlertTitle>Can't get recommendations</AlertTitle>
+          <AlertTitle>No se pueden obtener recomendaciones</AlertTitle>
           <AlertDescription>
             {error}
           </AlertDescription>
@@ -94,7 +94,7 @@ export function ProductRecommendations({ currentProductId }: { currentProductId:
 
   return (
     <div>
-        <h2 className="text-2xl md:text-3xl font-headline font-bold mb-6">You Might Also Like</h2>
+        <h2 className="text-2xl md:text-3xl font-headline font-bold mb-6">También te podría interesar</h2>
         <Carousel
             opts={{
                 align: "start",
@@ -116,3 +116,5 @@ export function ProductRecommendations({ currentProductId }: { currentProductId:
     </div>
   );
 }
+
+    

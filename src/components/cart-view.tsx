@@ -26,7 +26,7 @@ export function CartView() {
     return (
        <div className="flex flex-col h-full">
          <div className="flex-1 flex items-center justify-center">
-          <p className="text-muted-foreground">Loading cart...</p>
+          <p className="text-muted-foreground">Cargando carrito...</p>
         </div>
       </div>
     )
@@ -36,10 +36,10 @@ export function CartView() {
     return (
       <div className="flex flex-col h-full">
          <div className="flex-1 flex flex-col items-center justify-center text-center">
-            <h3 className="font-semibold text-lg">Your cart is empty</h3>
-            <p className="text-muted-foreground text-sm mt-1">Add some products to get started.</p>
+            <h3 className="font-semibold text-lg">Tu carrito está vacío</h3>
+            <p className="text-muted-foreground text-sm mt-1">Añade algunos productos para empezar.</p>
             <Button asChild className="mt-4">
-                <Link href="/products">Browse Products</Link>
+                <Link href="/products">Ver Productos</Link>
             </Button>
         </div>
       </div>
@@ -67,7 +67,7 @@ export function CartView() {
                 <Link href={`/products/${item.product.id}`} className="font-medium hover:underline">
                     {item.product.name}
                 </Link>
-                <p className="text-sm text-muted-foreground">${item.product.price.toFixed(2)}</p>
+                <p className="text-sm text-muted-foreground">Q{item.product.price.toFixed(2)}</p>
               </div>
               <CartItemControls item={item} />
             </div>
@@ -78,15 +78,17 @@ export function CartView() {
       <div className="mt-auto pt-4 border-t">
         <div className="flex justify-between font-semibold">
           <span>Subtotal</span>
-          <span>${subtotal.toFixed(2)}</span>
+          <span>Q{subtotal.toFixed(2)}</span>
         </div>
         <p className="text-xs text-muted-foreground mt-1">
-          Taxes and shipping calculated at checkout.
+          Impuestos y envío calculados al finalizar la compra.
         </p>
         <Button asChild className="w-full mt-4 bg-accent text-accent-foreground hover:bg-accent/90">
-          <Link href="/checkout">Proceed to Checkout</Link>
+          <Link href="/checkout">Proceder al Pago</Link>
         </Button>
       </div>
     </div>
   );
 }
+
+    

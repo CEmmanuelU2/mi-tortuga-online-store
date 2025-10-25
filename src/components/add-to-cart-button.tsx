@@ -16,8 +16,8 @@ export function AddToCartButton({ product }: { product: Product }) {
   const handleAddToCart = () => {
     addToCart(product, quantity);
     toast({
-      title: "Added to cart",
-      description: `${quantity} x ${product.name} has been added to your cart.`,
+      title: "Añadido al carrito",
+      description: `${quantity} x ${product.name} ha sido añadido a tu carrito.`,
     });
   };
 
@@ -56,8 +56,10 @@ export function AddToCartButton({ product }: { product: Product }) {
             </Button>
         </div>
         <Button onClick={handleAddToCart} disabled={product.stock === 0} className="flex-1 bg-accent text-accent-foreground hover:bg-accent/90">
-            {product.stock > 0 ? 'Add to Cart' : 'Out of Stock'}
+            {product.stock > 0 ? 'Añadir al Carrito' : 'Agotado'}
         </Button>
     </div>
   );
 }
+
+    

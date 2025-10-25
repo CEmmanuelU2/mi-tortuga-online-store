@@ -28,8 +28,8 @@ export async function generateMetadata(
  
   if (!product) {
     return {
-        title: "Product Not Found",
-        description: "The requested product could not be found.",
+        title: "Producto No Encontrado",
+        description: "El producto solicitado no pudo ser encontrado.",
     }
   }
  
@@ -63,10 +63,10 @@ export default function ProductDetailPage({
           <h1 className="text-3xl lg:text-4xl font-headline font-bold">{product.name}</h1>
           <div className="mt-2 flex items-center gap-2">
             <StarRating rating={averageRating} />
-            <span className="text-muted-foreground text-sm">({product.reviews.length} reviews)</span>
+            <span className="text-muted-foreground text-sm">({product.reviews.length} reseñas)</span>
           </div>
           <p className="mt-4 text-lg text-muted-foreground">{product.description}</p>
-          <p className="mt-4 text-3xl font-bold font-headline text-primary">${product.price.toFixed(2)}</p>
+          <p className="mt-4 text-3xl font-bold font-headline text-primary">Q{product.price.toFixed(2)}</p>
           
           <div className="mt-6">
              <AddToCartButton product={product} />
@@ -76,13 +76,13 @@ export default function ProductDetailPage({
 
           <div className="space-y-4 text-sm text-muted-foreground">
             <div className="flex">
-                <span className="w-24 font-semibold text-foreground">Category</span>
+                <span className="w-24 font-semibold text-foreground">Categoría</span>
                 <span>{product.category}</span>
             </div>
              <div className="flex">
-                <span className="w-24 font-semibold text-foreground">Stock</span>
+                <span className="w-24 font-semibold text-foreground">Disponibles</span>
                 <span className={product.stock > 0 ? 'text-green-600' : 'text-red-600'}>
-                    {product.stock > 0 ? `${product.stock} available` : "Out of Stock"}
+                    {product.stock > 0 ? `${product.stock} disponibles` : "Agotado"}
                 </span>
             </div>
           </div>
@@ -92,7 +92,7 @@ export default function ProductDetailPage({
       <div className="mt-16">
         <Card>
             <CardHeader>
-                <CardTitle className="font-headline">About This Product</CardTitle>
+                <CardTitle className="font-headline">Acerca de este Producto</CardTitle>
             </CardHeader>
             <CardContent>
                 <p className="text-muted-foreground">{product.longDescription}</p>
@@ -110,3 +110,5 @@ export default function ProductDetailPage({
     </div>
   );
 }
+
+    

@@ -32,9 +32,9 @@ const formSchema = z.object({
   postalCode: z.string().min(4),
   country: z.string().min(2),
   cardName: z.string().min(2),
-  cardNumber: z.string().regex(/^\d{16}$/, "Must be 16 digits"),
-  cardExpiry: z.string().regex(/^(0[1-9]|1[0-2])\/\d{2}$/, "MM/YY format"),
-  cardCvc: z.string().regex(/^\d{3,4}$/, "Must be 3 or 4 digits"),
+  cardNumber: z.string().regex(/^\d{16}$/, "Debe tener 16 dígitos"),
+  cardExpiry: z.string().regex(/^(0[1-9]|1[0-2])\/\d{2}$/, "Formato MM/AA"),
+  cardCvc: z.string().regex(/^\d{3,4}$/, "Debe tener 3 o 4 dígitos"),
 });
 
 export function CheckoutForm() {
@@ -50,7 +50,7 @@ export function CheckoutForm() {
       address: "",
       city: "",
       postalCode: "",
-      country: "",
+      country: "Guatemala",
       cardName: "",
       cardNumber: "",
       cardExpiry: "",
@@ -59,10 +59,10 @@ export function CheckoutForm() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log("Simulating payment with values:", values);
+    console.log("Simulando pago con valores:", values);
     toast({
-      title: "Processing Payment...",
-      description: "Please wait while we process your payment.",
+      title: "Procesando Pago...",
+      description: "Por favor espera mientras procesamos tu pago.",
     });
     
     // Simulate API call
@@ -77,7 +77,7 @@ export function CheckoutForm() {
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
         <Card>
           <CardHeader>
-            <CardTitle className="font-headline">Shipping Information</CardTitle>
+            <CardTitle className="font-headline">Información de Envío</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
             <FormField
@@ -85,9 +85,9 @@ export function CheckoutForm() {
               name="email"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Email</FormLabel>
+                  <FormLabel>Correo Electrónico</FormLabel>
                   <FormControl>
-                    <Input placeholder="you@example.com" {...field} />
+                    <Input placeholder="tu@correo.com" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -98,9 +98,9 @@ export function CheckoutForm() {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Full Name</FormLabel>
+                  <FormLabel>Nombre Completo</FormLabel>
                   <FormControl>
-                    <Input placeholder="Your Name" {...field} />
+                    <Input placeholder="Tu Nombre" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -111,9 +111,9 @@ export function CheckoutForm() {
               name="address"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Address</FormLabel>
+                  <FormLabel>Dirección</FormLabel>
                   <FormControl>
-                    <Input placeholder="123 Turtle Lane" {...field} />
+                    <Input placeholder="123 Calle de las Tortugas" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -125,9 +125,9 @@ export function CheckoutForm() {
                 name="city"
                 render={({ field }) => (
                     <FormItem>
-                    <FormLabel>City</FormLabel>
+                    <FormLabel>Ciudad</FormLabel>
                     <FormControl>
-                        <Input placeholder="Shell City" {...field} />
+                        <Input placeholder="Ciudad de Guatemala" {...field} />
                     </FormControl>
                     <FormMessage />
                     </FormItem>
@@ -138,9 +138,9 @@ export function CheckoutForm() {
                 name="postalCode"
                 render={({ field }) => (
                     <FormItem>
-                    <FormLabel>Postal Code</FormLabel>
+                    <FormLabel>Código Postal</FormLabel>
                     <FormControl>
-                        <Input placeholder="12345" {...field} />
+                        <Input placeholder="01001" {...field} />
                     </FormControl>
                     <FormMessage />
                     </FormItem>
@@ -151,9 +151,9 @@ export function CheckoutForm() {
                 name="country"
                 render={({ field }) => (
                     <FormItem>
-                    <FormLabel>Country</FormLabel>
+                    <FormLabel>País</FormLabel>
                     <FormControl>
-                        <Input placeholder="United States" {...field} />
+                        <Input placeholder="Guatemala" {...field} />
                     </FormControl>
                     <FormMessage />
                     </FormItem>
@@ -165,8 +165,8 @@ export function CheckoutForm() {
 
         <Card>
           <CardHeader>
-            <CardTitle className="font-headline">Payment Details</CardTitle>
-            <CardDescription>All transactions are secure and encrypted.</CardDescription>
+            <CardTitle className="font-headline">Detalles de Pago</CardTitle>
+            <CardDescription>Todas las transacciones son seguras y encriptadas.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <FormField
@@ -174,9 +174,9 @@ export function CheckoutForm() {
               name="cardName"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Name on Card</FormLabel>
+                  <FormLabel>Nombre en la Tarjeta</FormLabel>
                   <FormControl>
-                    <Input placeholder="Your Name" {...field} />
+                    <Input placeholder="Tu Nombre Completo" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -187,7 +187,7 @@ export function CheckoutForm() {
               name="cardNumber"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Card Number</FormLabel>
+                  <FormLabel>Número de Tarjeta</FormLabel>
                   <FormControl>
                     <Input placeholder="•••• •••• •••• ••••" {...field} />
                   </FormControl>
@@ -201,9 +201,9 @@ export function CheckoutForm() {
                 name="cardExpiry"
                 render={({ field }) => (
                     <FormItem>
-                    <FormLabel>Expiry Date</FormLabel>
+                    <FormLabel>Fecha de Expiración</FormLabel>
                     <FormControl>
-                        <Input placeholder="MM/YY" {...field} />
+                        <Input placeholder="MM/AA" {...field} />
                     </FormControl>
                     <FormMessage />
                     </FormItem>
@@ -226,9 +226,11 @@ export function CheckoutForm() {
           </CardContent>
         </Card>
         <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={form.formState.isSubmitting}>
-            {form.formState.isSubmitting ? 'Processing...' : 'Place Order'}
+            {form.formState.isSubmitting ? 'Procesando...' : 'Realizar Pedido'}
         </Button>
       </form>
     </Form>
   );
 }
+
+    

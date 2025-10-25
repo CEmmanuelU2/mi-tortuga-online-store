@@ -45,7 +45,7 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
       </CardContent>
       <CardFooter className="p-4 pt-0 flex justify-between items-center">
-        <p className="text-lg font-semibold text-primary">${product.price.toFixed(2)}</p>
+        <p className="text-lg font-semibold text-primary">Q{product.price.toFixed(2)}</p>
         <AddToCartButtonSimple product={product} />
       </CardFooter>
     </Card>
@@ -58,8 +58,10 @@ function AddToCartButtonSimple({ product }: { product: Product }) {
     return (
         <Button asChild size="sm" className="bg-accent text-accent-foreground hover:bg-accent/90">
             <Link href={`/products/${product.id}`}>
-                View
+                Ver
             </Link>
         </Button>
     )
 }
+
+    

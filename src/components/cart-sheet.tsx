@@ -33,15 +33,17 @@ export function CartSheet() {
               {itemCount}
             </span>
           )}
-          <span className="sr-only">Open cart</span>
+          <span className="sr-only">Abrir carrito</span>
         </Button>
       </SheetTrigger>
       <SheetContent className="w-full sm:max-w-md flex flex-col">
         <SheetHeader>
-          <SheetTitle className="font-headline">Your Cart ({itemCount})</SheetTitle>
+          <SheetTitle className="font-headline">Tu Carrito ({itemCount})</SheetTitle>
         </SheetHeader>
         <CartView />
       </SheetContent>
     </Sheet>
   );
 }
+
+    

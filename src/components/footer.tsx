@@ -4,15 +4,15 @@ import { Github, Twitter, Youtube } from "lucide-react";
 import { Button } from "./ui/button";
 
 const footerNavs = [
-    { href: '/', name: 'Home' },
-    { href: '/products', name: 'Products' },
-    { href: '/account', name: 'My Account' },
-    { href: '/faq', name: 'FAQ' },
+    { href: '/', name: 'Inicio' },
+    { href: '/products', name: 'Productos' },
+    { href: '/account', name: 'Mi Cuenta' },
+    { href: '/faq', name: 'Preguntas Frecuentes' },
 ];
 
 const legalNavs = [
-    { href: '/terms-and-conditions', name: 'Terms' },
-    { href: '/privacy-policy', name: 'Privacy' },
+    { href: '/terms-and-conditions', name: 'Términos' },
+    { href: '/privacy-policy', name: 'Privacidad' },
 ];
 
 export function Footer() {
@@ -26,13 +26,13 @@ export function Footer() {
                             <span className="font-bold font-headline text-lg">Mi Tortuga</span>
                         </Link>
                         <p className="text-muted-foreground text-sm max-w-xs">
-                            Dedicated to the health and happiness of your shelled companions.
+                            Dedicados a la salud y felicidad de tus compañeras con caparazón.
                         </p>
                     </div>
 
                     <div className="grid grid-cols-2 gap-8">
                         <div>
-                            <h4 className="font-semibold mb-3">Quick Links</h4>
+                            <h4 className="font-semibold mb-3">Enlaces Rápidos</h4>
                             <ul className="space-y-2">
                                 {footerNavs.map((item) => (
                                     <li key={item.name}>
@@ -58,7 +58,7 @@ export function Footer() {
                     </div>
                     
                     <div className="md:ml-auto">
-                        <h4 className="font-semibold mb-3">Follow Us</h4>
+                        <h4 className="font-semibold mb-3">Síguenos</h4>
                         <div className="flex items-center gap-2">
                             <Button variant="ghost" size="icon" asChild>
                                 <Link href="#" aria-label="Twitter"><Twitter className="w-5 h-5" /></Link>
@@ -74,9 +74,11 @@ export function Footer() {
                 </div>
 
                 <div className="mt-10 pt-8 border-t text-center text-sm text-muted-foreground">
-                    <p>&copy; {new Date().getFullYear()} Mi Tortuga Online. All rights reserved.</p>
+                    <p>&copy; {new Date().getFullYear()} Mi Tortuga Online. Todos los derechos reservados.</p>
                 </div>
             </div>
         </footer>
     )
 }
+
+    
