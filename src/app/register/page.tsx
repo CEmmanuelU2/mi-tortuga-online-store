@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function RegisterPage() {
   return (
     <div className="container mx-auto flex min-h-[80vh] items-center justify-center px-4 py-12">
-      <Card className="w-full max-w-sm">
+      <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-headline">Crear una Cuenta</CardTitle>
           <CardDescription>Únete a nuestra comunidad de amantes de las tortugas.</CardDescription>
@@ -43,21 +43,27 @@ export default function RegisterPage() {
             <Label htmlFor="password">Contraseña</Label>
             <Input id="password" type="password" required />
           </div>
-            <Separator className="my-4" />
+            <Button className="w-full mt-4">Crear Cuenta</Button>
+        </CardContent>
+
+        <Separator className="my-0 mb-6" />
+
+        <CardContent>
+            <p className="text-center text-sm text-muted-foreground mb-4">O regístrate con</p>
              <div className="grid grid-cols-3 gap-2">
-                <Button variant="outline">
-                    <GoogleIcon className="h-5 w-5" />
+                <Button variant="outline" className="p-2">
+                    <GoogleIcon className="h-6 w-6" />
                 </Button>
-                <Button variant="outline">
-                    <FacebookIcon className="h-5 w-5" />
+                <Button variant="outline" className="p-2">
+                    <FacebookIcon className="h-6 w-6" />
                 </Button>
-                <Button variant="outline">
-                    <OuthookIcon className="h-5 w-5" />
+                <Button variant="outline" className="p-2">
+                    <OuthookIcon className="h-6 w-6" />
                 </Button>
             </div>
         </CardContent>
-        <CardFooter className="flex flex-col gap-4">
-          <Button className="w-full">Crear Cuenta</Button>
+
+        <CardFooter className="flex-col gap-4">
           <div className="text-center text-sm text-muted-foreground">
             ¿Ya tienes una cuenta?{' '}
              <Button variant="link" asChild className="p-0">

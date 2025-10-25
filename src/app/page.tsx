@@ -62,7 +62,7 @@ export default function Home() {
           <div className="grid md:grid-cols-3 gap-12 text-center">
             <div className="flex flex-col items-center">
               <div className="bg-primary/10 p-4 rounded-full">
-                <ShieldCheck className="w-10 h-10 text-primary" />
+                <ShieldCheck className="w-10 h-10 text-primary" strokeWidth={1.5} />
               </div>
               <h3 className="mt-4 text-xl font-headline font-semibold">Origen Ético</h3>
               <p className="mt-2 text-muted-foreground">
@@ -71,7 +71,7 @@ export default function Home() {
             </div>
             <div className="flex flex-col items-center">
               <div className="bg-primary/10 p-4 rounded-full">
-                <Award className="w-10 h-10 text-primary" />
+                <Award className="w-10 h-10 text-primary" strokeWidth={1.5} />
               </div>
               <h3 className="mt-4 text-xl font-headline font-semibold">Calidad Premium</h3>
               <p className="mt-2 text-muted-foreground">
@@ -80,7 +80,7 @@ export default function Home() {
             </div>
             <div className="flex flex-col items-center">
               <div className="bg-primary/10 p-4 rounded-full">
-                <Truck className="w-10 h-10 text-primary" />
+                <Truck className="w-10 h-10 text-primary" strokeWidth={1.5} />
               </div>
               <h3 className="mt-4 text-xl font-headline font-semibold">Envío Rápido y Seguro</h3>
               <p className="mt-2 text-muted-foreground">
