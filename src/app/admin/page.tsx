@@ -72,7 +72,7 @@ export default function AdminPage() {
                 </CardHeader>
                 <CardContent>
                     <p className="text-muted-foreground mb-4">Gestiona los roles y permisos de los administradores.</p>
-                     <Button asChild variant="outline">
+                     <Button asChild variant="outline" disabled>
                         <Link href="#">Gestionar Admins</Link>
                     </Button>
                 </CardContent>
@@ -87,7 +87,7 @@ export default function AdminPage() {
                 </CardHeader>
                 <CardContent>
                     <p className="text-muted-foreground mb-4">Configura las alertas de stock bajo y otras notificaciones.</p>
-                     <Button asChild variant="outline">
+                     <Button asChild variant="outline" disabled>
                         <Link href="#">Configurar Alertas</Link>
                     </Button>
                 </CardContent>
@@ -102,7 +102,7 @@ export default function AdminPage() {
                 </CardHeader>
                 <CardContent>
                     <p className="text-muted-foreground mb-4">Visualiza las estadísticas de ventas y rendimiento.</p>
-                     <Button asChild variant="outline">
+                     <Button asChild variant="outline" disabled>
                         <Link href="#">Ver Reportes</Link>
                     </Button>
                 </CardContent>
