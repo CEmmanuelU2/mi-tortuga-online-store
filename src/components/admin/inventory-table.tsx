@@ -55,6 +55,7 @@ export function InventoryTable({ products }: InventoryTableProps) {
               <span className="sr-only">Imagen</span>
             </TableHead>
             <TableHead>Nombre</TableHead>
+            <TableHead className="hidden md:table-cell">Código</TableHead>
             <TableHead>Categoría</TableHead>
             <TableHead className="hidden md:table-cell">Stock</TableHead>
             <TableHead>Precio</TableHead>
@@ -77,6 +78,7 @@ export function InventoryTable({ products }: InventoryTableProps) {
                 />
               </TableCell>
               <TableCell className="font-medium">{product.name}</TableCell>
+               <TableCell className="hidden md:table-cell font-mono text-xs">{product.productCode}</TableCell>
               <TableCell>
                 <Badge variant="outline">{product.category}</Badge>
               </TableCell>
