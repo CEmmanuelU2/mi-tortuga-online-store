@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/toaster";
-import { CartProvider } from "@/components/cart-provider";
 import { ClientLayout } from "@/components/client-layout";
+import { Providers } from "@/components/providers";
 
 export const metadata: Metadata = {
   title: "Mi Tortuga Online",
@@ -32,11 +32,9 @@ export default function RootLayout({
       <body
         className={cn("min-h-screen bg-background font-body antialiased")}
       >
-        <CartProvider>
-            <ClientLayout>
-                {children}
-            </ClientLayout>
-        </CartProvider>
+        <Providers>
+          <ClientLayout>{children}</ClientLayout>
+        </Providers>
         <Toaster />
       </body>
     </html>

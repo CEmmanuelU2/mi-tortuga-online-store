@@ -116,7 +116,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
 
   const value = { cart, addToCart, removeFromCart, updateQuantity, clearCart };
   
-  if (!isClient) return <div>{children}</div>;
+  if (!isClient) return null;
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 };
