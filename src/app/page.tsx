@@ -1,3 +1,6 @@
+
+'use client';
+
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
@@ -5,8 +8,17 @@ import { products } from "@/lib/data";
 import { ProductCard } from "@/components/product-card";
 import { Award, ShieldCheck, Truck } from "lucide-react";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-react";
 
-const heroImage = PlaceHolderImages.find(p => p.id === 'hero');
+const heroImages = [
+  PlaceHolderImages.find(p => p.id === 'hero'),
+  PlaceHolderImages.find(p => p.id === 'turtle2'),
+  PlaceHolderImages.find(p => p.id === 'turtle5'),
+  PlaceHolderImages.find(p => p.id === 'turtle12'),
+  PlaceHolderImages.find(p => p.id === 'turtle1'),
+].filter(Boolean);
+
 
 export default function Home() {
   const featuredProducts = products.slice(0, 4);
@@ -14,16 +26,35 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       <section className="relative w-full h-[60vh] md:h-[80vh] bg-muted/20">
-        {heroImage && (
-          <Image
-            src={heroImage.imageUrl}
-            alt={heroImage.description}
-            data-ai-hint={heroImage.imageHint}
-            fill
-            className="object-cover object-center"
-            priority
-          />
-        )}
+        <Carousel 
+          className="absolute inset-0 w-full h-full"
+          plugins={[
+            Autoplay({
+              delay: 5000,
+              stopOnInteraction: false,
+            }),
+          ]}
+          opts={{
+            loop: true,
+          }}
+        >
+          <CarouselContent>
+            {heroImages.map((img, index) => (
+              img && (
+                <CarouselItem key={index}>
+                  <Image
+                    src={img.imageUrl}
+                    alt={img.description}
+                    data-ai-hint={img.imageHint}
+                    fill
+                    className="object-cover object-center"
+                    priority={index === 0}
+                  />
+                </CarouselItem>
+              )
+            ))}
+          </CarouselContent>
+        </Carousel>
         <div className="absolute inset-0 bg-black/40" />
         <div className="relative container mx-auto h-full flex flex-col items-center justify-center text-center text-white p-4">
           <h1 className="text-4xl md:text-6xl font-headline font-bold !leading-tight tracking-tight drop-shadow-lg">
@@ -93,5 +124,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
