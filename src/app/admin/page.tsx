@@ -67,13 +67,13 @@ export default function AdminPage() {
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                         <Users className="text-primary" />
-                        <span>Administradores</span>
+                        <span>Gestión de Usuarios</span>
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-muted-foreground mb-4">Gestiona los roles y permisos de los administradores.</p>
-                     <Button asChild variant="outline" disabled>
-                        <Link href="#">Gestionar Admins</Link>
+                    <p className="text-muted-foreground mb-4">Gestiona los roles y permisos de los usuarios y administradores.</p>
+                     <Button asChild variant="outline">
+                        <Link href="/admin/users">Gestionar Usuarios</Link>
                     </Button>
                 </CardContent>
             </Card>
