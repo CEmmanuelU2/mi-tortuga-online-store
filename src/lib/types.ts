@@ -24,4 +24,17 @@ export type CartItem = {
   quantity: number;
 };
 
-    
+export type TrackingHistoryItem = {
+    status: string;
+    date: string;
+    time: string;
+    description: string;
+};
+
+export type Order = {
+    id: string;
+    date: string;
+    status: string;
+    total: number;
+    trackingHistory: TrackingHistoryItem[];
+};

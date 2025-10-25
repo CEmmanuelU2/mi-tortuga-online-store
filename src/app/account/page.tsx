@@ -18,39 +18,55 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
-import Link from "next/link";
 import { useUser, useAuth } from "@/firebase";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { OrderTrackingDialog } from "@/components/order-tracking-dialog";
+import type { Order } from "@/lib/types";
 
-const mockOrders = [
+const mockOrders: Order[] = [
   {
     id: "ORD-001",
-    date: "2023-10-26",
+    date: "2024-05-20",
     status: "Entregado",
     total: 950.0,
+    trackingHistory: [
+        { status: "Pedido Realizado", date: "2024-05-18", time: "08:15 am", description: "El pago fue aprobado y el pedido fue creado." },
+        { status: "Pedido Empacado", date: "2024-05-18", time: "02:30 pm", description: "Tus artículos han sido empacados y están listos para ser enviados." },
+        { status: "Enviado", date: "2024-05-19", time: "09:00 am", description: "El paquete fue recogido por Cargo Expreso." },
+        { status: "En Centro de Distribución", date: "2024-05-19", time: "06:45 pm", description: "El paquete ha llegado al centro de distribución de Guatemala." },
+        { status: "En Ruta de Entrega", date: "2024-05-20", time: "08:10 am", description: "El paquete está en camino a tu dirección." },
+        { status: "Entregado", date: "2024-05-20", time: "11:48 am", description: "Paquete entregado exitosamente." },
+    ]
   },
   {
     id: "ORD-002",
-    date: "2023-11-15",
+    date: "2024-06-10",
     status: "Enviado",
     total: 450.0,
+     trackingHistory: [
+        { status: "Pedido Realizado", date: "2024-06-09", time: "10:00 am", description: "El pago fue aprobado." },
+        { status: "Pedido Empacado", date: "2024-06-09", time: "04:00 pm", description: "Listo para envío." },
+        { status: "Enviado", date: "2024-06-10", time: "11:00 am", description: "Paquete en manos de Guatex." },
+    ]
   },
   {
     id: "ORD-003",
-    date: "2023-11-20",
+    date: "2024-06-12",
     status: "Procesando",
     total: 1650.00,
+    trackingHistory: [
+        { status: "Pedido Realizado", date: "2024-06-12", time: "01:20 pm", description: "El pedido se pagó correctamente. Estamos preparando todo." },
+    ]
   },
 ];
 
-const userAvatar = PlaceHolderImages.find(p => p.id === 'avatar1');
 
 export default function AccountPage() {
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
   const router = useRouter();
+  const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
 
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -116,7 +132,7 @@ export default function AccountPage() {
                   {mockOrders.map((order) => (
                     <TableRow key={order.id}>
                       <TableCell className="font-medium">{order.id}</TableCell>
-                      <TableCell>{order.date}</TableCell>
+                      <TableCell>{new Date(order.date).toLocaleDateString('es-GT', { year: 'numeric', month: 'long', day: 'numeric' })}</TableCell>
                       <TableCell>
                         <Badge
                           variant={
@@ -135,8 +151,8 @@ export default function AccountPage() {
                         Q{order.total.toFixed(2)}
                       </TableCell>
                        <TableCell className="text-right">
-                        <Button variant="ghost" size="sm" asChild>
-                            <Link href="#">Rastrear</Link>
+                        <Button variant="ghost" size="sm" onClick={() => setSelectedOrder(order)}>
+                            Rastrear
                         </Button>
                       </TableCell>
                     </TableRow>
@@ -147,6 +163,7 @@ export default function AccountPage() {
           </Card>
         </div>
       </div>
+      <OrderTrackingDialog order={selectedOrder} isOpen={!!selectedOrder} onClose={() => setSelectedOrder(null)} />
     </div>
   );
 }
