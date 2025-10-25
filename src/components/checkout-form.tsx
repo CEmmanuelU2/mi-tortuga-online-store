@@ -23,6 +23,10 @@ import {
 } from "./ui/card";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/lib/hooks";
+import { VisaIcon } from "./icons/visa";
+import { MastercardIcon } from "./icons/mastercard";
+import { AmexIcon } from "./icons/amex";
+import { PaypalIcon } from "./icons/paypal";
 
 const formSchema = z.object({
   email: z.string().email(),
@@ -169,6 +173,20 @@ export function CheckoutForm() {
             <CardDescription>Todas las transacciones son seguras y encriptadas.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
+            <div className="flex items-center gap-2">
+                <div className="border rounded-md px-3 py-2 flex items-center justify-center bg-muted/50">
+                    <VisaIcon className="h-6" />
+                </div>
+                 <div className="border rounded-md px-3 py-2 flex items-center justify-center bg-muted/50">
+                    <MastercardIcon className="h-6" />
+                </div>
+                 <div className="border rounded-md px-3 py-2 flex items-center justify-center bg-muted/50">
+                    <AmexIcon className="h-6" />
+                </div>
+                <div className="border rounded-md px-3 py-2 flex items-center justify-center bg-muted/50">
+                    <PaypalIcon className="h-6" />
+                </div>
+            </div>
             <FormField
               control={form.control}
               name="cardName"
@@ -232,5 +250,3 @@ export function CheckoutForm() {
     </Form>
   );
 }
-
-    
