@@ -28,8 +28,8 @@ export default function Home() {
   const [api, setApi] = React.useState<CarouselApi>()
   const plugin = React.useRef(
     Autoplay({ delay: 5000, stopOnInteraction: false })
-  )
-
+  );
+  
   React.useEffect(() => {
     if (!api) {
       return
