@@ -21,8 +21,10 @@ export default function Header() {
   const router = useRouter();
 
   const handleSignOut = async () => {
-    await auth.signOut();
-    router.push("/");
+    if (auth) {
+      await auth.signOut();
+      router.push("/");
+    }
   };
 
   return (

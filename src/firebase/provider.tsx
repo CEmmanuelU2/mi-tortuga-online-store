@@ -141,12 +141,12 @@ export const useFirebase = (): FirebaseServicesAndUser | { auth: null, user: nul
 };
 
 /** Hook to access Firebase Auth instance. */
-export const useAuth = (): Auth => {
-  const { auth } = useFirebase();
-  if (!auth) {
-      throw new Error('Firebase Auth not available. Check FirebaseProvider.');
-  }
-  return auth;
+export const useAuth = (): Auth | null => {
+  const context = useContext(FirebaseContext);
+    if (context === undefined) {
+        throw new Error('useAuth must be used within a FirebaseProvider.');
+    }
+    return context.auth;
 };
 
 /** Hook to access Firestore instance. */
@@ -184,6 +184,10 @@ export function useMemoFirebase<T>(factory: () => T, deps: DependencyList): T | 
  * @returns {UserHookResult} Object with user, isUserLoading, userError.
  */
 export const useUser = (): UserHookResult => { // Renamed from useAuthUser
-  const { user, isUserLoading, userError } = useFirebase(); // Leverages the main hook
+  const context = useContext(FirebaseContext);
+  if (context === undefined) {
+    throw new Error('useUser must be used within a FirebaseProvider.');
+  }
+  const { user, isUserLoading, userError } = context;
   return { user, isUserLoading, userError };
 };
