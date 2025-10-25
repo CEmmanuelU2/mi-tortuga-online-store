@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -27,7 +28,7 @@ export function ProductImages({ productName, imageUrl }: ProductImagesProps) {
       <div className="relative aspect-square w-full rounded-lg overflow-hidden border bg-muted">
         <Image
           src={mainImage}
-          alt={productName}
+          alt={productName || 'Imagen principal del producto'}
           fill
           className="object-contain"
         />
@@ -44,7 +45,7 @@ export function ProductImages({ productName, imageUrl }: ProductImagesProps) {
           >
             <Image
               src={image.url}
-              alt={`${productName} thumbnail ${image.id}`}
+              alt={`${productName} miniatura ${image.id}` || 'Miniatura de imagen del producto'}
               fill
               className="object-cover"
             />

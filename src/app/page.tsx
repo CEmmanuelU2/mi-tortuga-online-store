@@ -58,7 +58,7 @@ export default function Home() {
                 <CarouselItem key={index}>
                   <Image
                     src={img.imageUrl}
-                    alt={img.description}
+                    alt={img.description || 'Imagen de tortuga'}
                     data-ai-hint={img.imageHint}
                     fill
                     className="object-cover object-center"

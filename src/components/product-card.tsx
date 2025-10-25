@@ -1,3 +1,4 @@
+
 import type { Product } from "@/lib/types";
 import {
   Card,
@@ -24,7 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
           <div className="relative aspect-square w-full bg-muted overflow-hidden">
             <Image
               src={product.imageUrl}
-              alt={product.name}
+              alt={product.name || 'Imagen del producto'}
               data-ai-hint={product.imageHint}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useCart } from '@/lib/hooks';
@@ -59,7 +60,7 @@ export function CartView() {
             <div className="relative h-20 w-20 rounded-md overflow-hidden bg-muted">
               <Image
                 src={item.product.imageUrl}
-                alt={item.product.name}
+                alt={item.product.name || 'Imagen del producto'}
                 fill
                 sizes="80px"
                 className="object-cover"
