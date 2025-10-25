@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -9,7 +8,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import type { Order, TrackingHistoryItem } from "@/lib/types";
+import type { Order } from "@/lib/types";
 import { CheckCircle, Circle, Dot } from "lucide-react";
 
 interface OrderTrackingDialogProps {
@@ -39,14 +38,14 @@ export function OrderTrackingDialog({ order, isOpen, onClose }: OrderTrackingDia
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-xl">
         <DialogHeader>
           <DialogTitle className="font-headline">Seguimiento del Pedido: {order.id}</DialogTitle>
           <DialogDescription>
             Estado actual: <span className="font-semibold text-primary">{order.status}</span>
           </DialogDescription>
         </DialogHeader>
-        <ScrollArea className="h-[60vh] pr-4 -mr-4">
+        <ScrollArea className="max-h-[70vh] pr-4 -mr-4">
           <div className="relative pl-6">
             {/* Vertical line */}
             <div className="absolute left-[35px] top-0 h-full w-0.5 bg-border -translate-x-1/2" />
