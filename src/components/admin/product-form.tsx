@@ -1,4 +1,3 @@
-
 'use client';
 
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -27,10 +26,12 @@ import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
 import type { Product } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { Loader2 } from "lucide-react";
+import { Loader2, UploadCloud } from "lucide-react";
 import { products } from "@/lib/data"; // for categories
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useRef } from "react";
+import { useAuth } from "@/firebase";
+import { uploadProfilePicture } from "@/lib/storage";
 
 const formSchema = z.object({
   name: z.string().min(3, { message: "El nombre debe tener al menos 3 caracteres." }),
@@ -54,7 +55,11 @@ const categories = [...new Set(products.map(p => p.category))];
 export function ProductForm({ initialData }: ProductFormProps) {
   const { toast } = useToast();
   const router = useRouter();
+  const auth = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(formSchema),
@@ -72,6 +77,36 @@ export function ProductForm({ initialData }: ProductFormProps) {
   
   const imageUrl = form.watch("imageUrl");
   const isEditMode = !!initialData;
+
+  const handleImageUploadClick = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file && auth?.currentUser) {
+      setIsUploading(true);
+      try {
+        // We use the user's UID to create a unique folder for their uploads
+        const downloadURL = await uploadProfilePicture(file, auth.currentUser.uid);
+        form.setValue('imageUrl', downloadURL, { shouldValidate: true });
+        toast({
+          title: "Imagen Subida",
+          description: "La imagen ha sido subida y la URL ha sido actualizada.",
+        });
+      } catch (error) {
+        console.error("Error uploading product image:", error);
+        toast({
+          variant: "destructive",
+          title: "Error al subir la imagen",
+          description: "No se pudo subir la imagen. Inténtalo de nuevo.",
+        });
+      } finally {
+        setIsUploading(false);
+      }
+    }
+  };
+
 
   function onSubmit(data: ProductFormValues) {
     setIsSubmitting(true);
@@ -225,12 +260,32 @@ export function ProductForm({ initialData }: ProductFormProps) {
                                 <Input placeholder="https://images.unsplash.com/..." {...field} />
                             </FormControl>
                              <FormDescription>
-                                Pega la URL de una imagen de Unsplash o similar.
+                                Pega una URL o sube una imagen.
                             </FormDescription>
                             <FormMessage />
                             </FormItem>
                         )}
                         />
+                        <Input
+                            type="file"
+                            ref={fileInputRef}
+                            onChange={handleFileChange}
+                            className="hidden"
+                            accept="image/png, image/jpeg, image/webp"
+                        />
+                        <Button type="button" variant="outline" className="w-full" onClick={handleImageUploadClick} disabled={isUploading}>
+                            {isUploading ? (
+                                <>
+                                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                  Subiendo...
+                                </>
+                            ) : (
+                                <>
+                                 <UploadCloud className="mr-2 h-4 w-4" />
+                                 Subir desde dispositivo
+                                </>
+                            )}
+                        </Button>
                      <FormField
                         control={form.control}
                         name="imageHint"
@@ -254,7 +309,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
           </div>
         </div>
 
-        <Button type="submit" disabled={isSubmitting}>
+        <Button type="submit" disabled={isSubmitting || isUploading}>
           {isSubmitting ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
