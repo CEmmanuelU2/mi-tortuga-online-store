@@ -18,7 +18,7 @@ import { GoogleIcon } from "@/components/icons/google";
 import { FacebookIcon } from "@/components/icons/facebook";
 import { MicrosoftIcon } from "@/components/icons/microsoft";
 import { useAuth } from "@/firebase";
-import { signInWithEmailAndPassword, GoogleAuthProvider, FacebookAuthProvider, OAuthProvider, signInWithPopup } from "firebase/auth";
+import { signInWithEmailAndPassword, GoogleAuthProvider, FacebookAuthProvider, OAuthProvider, signInWithPopup, AuthErrorCodes } from "firebase/auth";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 
@@ -44,12 +44,19 @@ export default function LoginPage() {
       await signInWithEmailAndPassword(auth, email, password);
       router.push(redirectUrl);
     } catch (error: any) {
-      console.error(error);
-      setError("Credenciales inválidas. Por favor, inténtalo de nuevo.");
+      let errorMessage = "Ocurrió un error inesperado. Por favor, inténtalo de nuevo.";
+      if (error.code === AuthErrorCodes.INVALID_CREDENTIAL) {
+        errorMessage = "El correo electrónico o la contraseña no son correctos. Por favor, verifica tus credenciales.";
+      } else {
+        // Log other unexpected errors to the console for debugging
+        console.error("Login Error:", error);
+      }
+      
+      setError(errorMessage);
       toast({
         variant: "destructive",
         title: "Error al iniciar sesión",
-        description: "Credenciales inválidas. Por favor, inténtalo de nuevo.",
+        description: errorMessage,
       });
     } finally {
       setIsLoading(false);
