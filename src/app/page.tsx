@@ -10,7 +10,6 @@ import { Award, ShieldCheck, Truck } from "lucide-react";
 import placeholderData from "@/lib/placeholder-images.json";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import type { CarouselApi } from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-react";
 import React from "react";
 
 const heroImages = [
@@ -24,9 +23,8 @@ const heroImages = [
 
 export default function Home() {
   const featuredProducts = products.slice(0, 4);
-
   const [api, setApi] = React.useState<CarouselApi>()
-  
+ 
   React.useEffect(() => {
     if (!api) {
       return
@@ -43,7 +41,7 @@ export default function Home() {
       <section className="relative w-full h-[60vh] md:h-[80vh] bg-muted/20">
         <Carousel 
           className="absolute inset-0 w-full h-full"
-          opts={{
+           opts={{
             loop: true,
           }}
           setApi={setApi}
