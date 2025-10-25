@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from "react";
@@ -17,10 +18,11 @@ import { Separator } from "@/components/ui/separator";
 import { GoogleIcon } from "@/components/icons/google";
 import { FacebookIcon } from "@/components/icons/facebook";
 import { MicrosoftIcon } from "@/components/icons/microsoft";
-import { useAuth } from "@/firebase";
-import { createUserWithEmailAndPassword, updateProfile, GoogleAuthProvider, FacebookAuthProvider, OAuthProvider, signInWithPopup } from "firebase/auth";
+import { useAuth, useFirestore } from "@/firebase";
+import { createUserWithEmailAndPassword, updateProfile, GoogleAuthProvider, FacebookAuthProvider, OAuthProvider, signInWithPopup, UserCredential } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
+import { doc, setDoc } from "firebase/firestore";
 
 export default function RegisterPage() {
   const [name, setName] = useState('');
@@ -30,8 +32,24 @@ export default function RegisterPage() {
   const [isLoading, setIsLoading] = useState(false);
   
   const auth = useAuth();
+  const firestore = useFirestore();
   const router = useRouter();
   const { toast } = useToast();
+
+  const createUserProfileDocument = async (userCredential: UserCredential) => {
+    if (!firestore) return;
+    const user = userCredential.user;
+    const userRef = doc(firestore, "users", user.uid);
+    const userData = {
+      uid: user.uid,
+      displayName: user.displayName,
+      email: user.email,
+      photoURL: user.photoURL,
+      providerId: userCredential.providerId || 'password',
+      createdAt: new Date().toISOString(),
+    };
+    await setDoc(userRef, userData, { merge: true });
+  }
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -43,6 +61,7 @@ export default function RegisterPage() {
       await updateProfile(userCredential.user, {
         displayName: name,
       });
+      await createUserProfileDocument(userCredential);
       router.push('/');
     } catch (error: any) {
       console.error(error);
@@ -62,7 +81,8 @@ export default function RegisterPage() {
     setError(null);
     if (!auth) return;
     try {
-      await signInWithPopup(auth, provider);
+      const userCredential = await signInWithPopup(auth, provider);
+      await createUserProfileDocument(userCredential);
       router.push('/');
     } catch (error: any) {
       console.error(error);

@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useUser } from "@/firebase";
+import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -11,22 +11,60 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
+import { collection } from "firebase/firestore";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const adminEmail = "mitortugaadmin@gmail.com";
 
-// Mock data - in a real app, this would come from a secure backend function
-const mockUsers = [
-  { uid: '1', displayName: 'Ana G.', email: 'ana.g@example.com', role: 'user', photoURL: 'https://images.unsplash.com/photo-1526510747491-58f928ec870f?w=100&h=100&fit=crop' },
-  { uid: '2', displayName: 'Carlos V.', email: 'carlos.v@example.com', role: 'user', photoURL: 'https://images.unsplash.com/photo-1569292316763-0b667e9e960c?w=100&h=100&fit=crop' },
-  { uid: '3', displayName: 'Admin Tortuga', email: 'mitortugaadmin@gmail.com', role: 'admin', photoURL: '' },
-  { uid: '4', displayName: 'Sofia P.', email: 'sofia.p@example.com', role: 'user', photoURL: 'https://images.unsplash.com/photo-1712298682916-fa04c18156b6?w=100&h=100&fit=crop' },
-];
+type UserProfile = {
+  uid: string;
+  displayName: string;
+  email: string;
+  photoURL?: string;
+  role?: 'admin' | 'user';
+}
 
 export default function AdminUsersPage() {
   const { user, isUserLoading } = useUser();
   const router = useRouter();
+  const firestore = useFirestore();
   const { toast } = useToast();
-  const [users, setUsers] = useState(mockUsers);
+
+  const usersCollectionRef = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'users');
+  }, [firestore]);
+
+  const { data: usersData, isLoading: areUsersLoading } = useCollection<UserProfile>(usersCollectionRef);
+
+  const [users, setUsers] = useState<UserProfile[]>([]);
+
+  useEffect(() => {
+    if(usersData) {
+      // Add the current admin to the list if they aren't in the collection yet.
+      const adminInList = usersData.some(u => u.email === adminEmail);
+      let allUsers = [...usersData];
+
+      if (user && !adminInList && user.email === adminEmail) {
+        allUsers.push({
+          uid: user.uid,
+          displayName: user.displayName || 'Admin',
+          email: user.email,
+          photoURL: user.photoURL || '',
+          role: 'admin',
+        });
+      }
+
+      // We manually manage roles for now.
+      const usersWithRoles = allUsers.map(u => ({
+        ...u,
+        role: u.email === adminEmail ? 'admin' : 'user'
+      }));
+
+      setUsers(usersWithRoles);
+    }
+  }, [usersData, user]);
+
 
   useEffect(() => {
     if (!isUserLoading && (!user || user.email !== adminEmail)) {
@@ -39,7 +77,7 @@ export default function AdminUsersPage() {
     console.log(`Simulating role change for user ${uid} to ${newRole}`);
     
     setUsers(prevUsers => 
-      prevUsers.map(u => u.uid === uid ? { ...u, role: newRole } : u)
+      prevUsers.map(u => u.uid === uid ? { ...u, role: newRole as 'admin' | 'user' } : u)
     );
 
     toast({
@@ -48,15 +86,9 @@ export default function AdminUsersPage() {
     });
   };
 
-  if (isUserLoading || !user) {
-    return (
-      <div className="container mx-auto px-4 py-8 md:py-12 text-center">
-        <p>Cargando...</p>
-      </div>
-    );
-  }
+  const pageIsLoading = isUserLoading || areUsersLoading;
 
-  if (user.email !== adminEmail) {
+  if (!pageIsLoading && user?.email !== adminEmail) {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12 text-center">
         <h1 className="text-3xl font-bold">Acceso Denegado</h1>
@@ -88,40 +120,56 @@ export default function AdminUsersPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {users.map((u) => (
-              <TableRow key={u.uid}>
-                <TableCell>
-                  <div className="flex items-center gap-3">
-                    <Avatar>
-                      <AvatarImage src={u.photoURL || undefined} alt={u.displayName} />
-                      <AvatarFallback>{u.displayName?.charAt(0) || u.email.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <span className="font-medium">{u.displayName}</span>
-                  </div>
-                </TableCell>
-                <TableCell className="hidden md:table-cell">{u.email}</TableCell>
-                <TableCell>
-                  <Badge variant={u.role === 'admin' ? 'default' : 'secondary'}>
-                    {u.role === 'admin' ? 'Administrador' : 'Usuario'}
-                  </Badge>
-                </TableCell>
-                <TableCell className="text-right">
-                  <Select
-                    value={u.role}
-                    onValueChange={(newRole) => handleRoleChange(u.uid, newRole)}
-                    disabled={u.email === adminEmail}
-                  >
-                    <SelectTrigger className="w-full md:w-[140px] ml-auto">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="admin">Administrador</SelectItem>
-                      <SelectItem value="user">Usuario</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </TableCell>
-              </TableRow>
-            ))}
+            {pageIsLoading ? (
+              [...Array(3)].map((_, i) => (
+                <TableRow key={i}>
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      <Skeleton className="h-10 w-10 rounded-full" />
+                      <Skeleton className="h-4 w-24" />
+                    </div>
+                  </TableCell>
+                  <TableCell className="hidden md:table-cell"><Skeleton className="h-4 w-40" /></TableCell>
+                  <TableCell><Skeleton className="h-6 w-20 rounded-full" /></TableCell>
+                  <TableCell className="text-right"><Skeleton className="h-10 w-[140px] rounded-md ml-auto" /></TableCell>
+                </TableRow>
+              ))
+            ) : (
+              users.map((u) => (
+                <TableRow key={u.uid}>
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      <Avatar>
+                        <AvatarImage src={u.photoURL || undefined} alt={u.displayName} />
+                        <AvatarFallback>{u.displayName?.charAt(0) || u.email.charAt(0)}</AvatarFallback>
+                      </Avatar>
+                      <span className="font-medium">{u.displayName}</span>
+                    </div>
+                  </TableCell>
+                  <TableCell className="hidden md:table-cell">{u.email}</TableCell>
+                  <TableCell>
+                    <Badge variant={u.role === 'admin' ? 'default' : 'secondary'}>
+                      {u.role === 'admin' ? 'Administrador' : 'Usuario'}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Select
+                      value={u.role}
+                      onValueChange={(newRole) => handleRoleChange(u.uid, newRole)}
+                      disabled={u.email === adminEmail}
+                    >
+                      <SelectTrigger className="w-full md:w-[140px] ml-auto">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="admin">Administrador</SelectItem>
+                        <SelectItem value="user">Usuario</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </TableCell>
+                </TableRow>
+              ))
+            )}
           </TableBody>
         </Table>
       </div>
