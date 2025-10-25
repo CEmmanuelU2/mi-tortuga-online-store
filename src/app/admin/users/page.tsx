@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
@@ -29,15 +28,28 @@ export default function AdminUsersPage() {
   const router = useRouter();
   const firestore = useFirestore();
   const { toast } = useToast();
+  const [users, setUsers] = useState<UserProfile[]>([]);
 
+  const isAdmin = !isUserLoading && user?.email === adminEmail;
+
+  // IMPORTANT: Only create the collection reference if the user is a confirmed admin.
+  // This prevents non-admin users from even attempting to fetch the data, avoiding permission errors.
   const usersCollectionRef = useMemoFirebase(() => {
-    if (!firestore) return null;
-    return collection(firestore, 'users');
-  }, [firestore]);
+    if (isAdmin && firestore) {
+      return collection(firestore, 'users');
+    }
+    return null; // Return null if not admin or if firestore is not ready
+  }, [isAdmin, firestore]);
 
   const { data: usersData, isLoading: areUsersLoading } = useCollection<UserProfile>(usersCollectionRef);
 
-  const [users, setUsers] = useState<UserProfile[]>([]);
+
+  useEffect(() => {
+    // Redirect non-admins or logged-out users away.
+    if (!isUserLoading && !isAdmin) {
+      router.push('/login?redirect=/admin/users');
+    }
+  }, [user, isUserLoading, isAdmin, router]);
 
   useEffect(() => {
     if(usersData) {
@@ -65,13 +77,6 @@ export default function AdminUsersPage() {
     }
   }, [usersData, user]);
 
-
-  useEffect(() => {
-    if (!isUserLoading && (!user || user.email !== adminEmail)) {
-      router.push('/login?redirect=/admin/users');
-    }
-  }, [user, isUserLoading, router]);
-
   const handleRoleChange = (uid: string, newRole: string) => {
     // In a real app, you would call a serverless function here to set a custom claim.
     console.log(`Simulating role change for user ${uid} to ${newRole}`);
@@ -85,10 +90,12 @@ export default function AdminUsersPage() {
       description: `El rol del usuario ha sido cambiado a ${newRole}.`,
     });
   };
+  
+  // The page is considered loading if we are still checking the user OR if the user is an admin and we are fetching the user list.
+  const pageIsLoading = isUserLoading || (isAdmin && areUsersLoading);
 
-  const pageIsLoading = isUserLoading || areUsersLoading;
-
-  if (!pageIsLoading && user?.email !== adminEmail) {
+  // If the initial user check is done and the user is NOT an admin, show an access denied message while redirecting.
+  if (!isUserLoading && !isAdmin) {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12 text-center">
         <h1 className="text-3xl font-bold">Acceso Denegado</h1>
@@ -99,6 +106,48 @@ export default function AdminUsersPage() {
       </div>
     );
   }
+
+  // Show a loading skeleton if the page is loading.
+  if (pageIsLoading) {
+    return (
+      <div className="container mx-auto px-4 py-8 md:py-12">
+        <div className="flex items-center justify-between mb-8">
+            <div>
+                <Skeleton className="h-10 w-80" />
+                <Skeleton className="h-4 w-96 mt-2" />
+            </div>
+        </div>
+        <div className="rounded-md border">
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Usuario</TableHead>
+                <TableHead className="hidden md:table-cell">Email</TableHead>
+                <TableHead>Rol Actual</TableHead>
+                <TableHead className="text-right">Cambiar Rol</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {[...Array(3)].map((_, i) => (
+                <TableRow key={i}>
+                  <TableCell>
+                    <div className="flex items-center gap-3">
+                      <Skeleton className="h-10 w-10 rounded-full" />
+                      <Skeleton className="h-4 w-24" />
+                    </div>
+                  </TableCell>
+                  <TableCell className="hidden md:table-cell"><Skeleton className="h-4 w-40" /></TableCell>
+                  <TableCell><Skeleton className="h-6 w-20 rounded-full" /></TableCell>
+                  <TableCell className="text-right"><Skeleton className="h-10 w-[140px] rounded-md ml-auto" /></TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      </div>
+    );
+  }
+
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
@@ -120,22 +169,7 @@ export default function AdminUsersPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {pageIsLoading ? (
-              [...Array(3)].map((_, i) => (
-                <TableRow key={i}>
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      <Skeleton className="h-10 w-10 rounded-full" />
-                      <Skeleton className="h-4 w-24" />
-                    </div>
-                  </TableCell>
-                  <TableCell className="hidden md:table-cell"><Skeleton className="h-4 w-40" /></TableCell>
-                  <TableCell><Skeleton className="h-6 w-20 rounded-full" /></TableCell>
-                  <TableCell className="text-right"><Skeleton className="h-10 w-[140px] rounded-md ml-auto" /></TableCell>
-                </TableRow>
-              ))
-            ) : (
-              users.map((u) => (
+              {users.map((u) => (
                 <TableRow key={u.uid}>
                   <TableCell>
                     <div className="flex items-center gap-3">
@@ -169,11 +203,10 @@ export default function AdminUsersPage() {
                   </TableCell>
                 </TableRow>
               ))
-            )}
+            }
           </TableBody>
         </Table>
       </div>
     </div>
   );
 }
-
