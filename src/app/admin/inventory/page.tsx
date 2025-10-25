@@ -9,15 +9,12 @@ import Link from "next/link";
 import { products } from "@/lib/data";
 import { InventoryTable } from "@/components/admin/inventory-table";
 import { PlusCircle } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
-
 
 const adminEmail = "mitortugaadmin@gmail.com";
 
 export default function AdminInventoryPage() {
   const { user, isUserLoading } = useUser();
   const router = useRouter();
-  const { toast } = useToast();
 
   useEffect(() => {
     if (!isUserLoading && (!user || user.email !== adminEmail)) {
@@ -45,13 +42,6 @@ export default function AdminInventoryPage() {
     );
   }
 
-  const handleAddProduct = () => {
-    toast({
-        title: "Función no implementada",
-        description: "La capacidad de añadir productos se implementará próximamente.",
-    })
-  }
-
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="flex items-center justify-between mb-8">
@@ -59,9 +49,11 @@ export default function AdminInventoryPage() {
             <h1 className="text-4xl font-headline font-bold">Gestión de Inventario</h1>
             <p className="text-muted-foreground mt-2">Añade, edita o elimina productos y controla el stock.</p>
         </div>
-        <Button onClick={handleAddProduct}>
+        <Button asChild>
+          <Link href="/admin/inventory/new">
             <PlusCircle className="mr-2 h-4 w-4" />
             Añadir Producto
+          </Link>
         </Button>
       </div>
       
