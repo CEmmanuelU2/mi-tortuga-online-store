@@ -23,7 +23,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { OrderTrackingDialog } from "@/components/order-tracking-dialog";
 import type { Order } from "@/lib/types";
-import { EditProfileDialog } from "@/components/edit-profile-dialog";
+import Link from "next/link";
 
 const mockOrders: Order[] = [
   {
@@ -68,7 +68,6 @@ export default function AccountPage() {
   const auth = useAuth();
   const router = useRouter();
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
-  const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
 
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -106,7 +105,9 @@ export default function AccountPage() {
               <CardDescription>{user.email}</CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-2">
-                <Button variant="outline" onClick={() => setIsEditProfileOpen(true)}>Editar Perfil</Button>
+                <Button variant="outline" asChild>
+                  <Link href="/account/edit">Editar Perfil</Link>
+                </Button>
                 <Button variant="destructive" onClick={handleSignOut}>Cerrar Sesión</Button>
             </CardContent>
           </Card>
@@ -166,7 +167,6 @@ export default function AccountPage() {
         </div>
       </div>
       <OrderTrackingDialog order={selectedOrder} isOpen={!!selectedOrder} onClose={() => setSelectedOrder(null)} />
-      {user && <EditProfileDialog user={user} isOpen={isEditProfileOpen} onClose={() => setIsEditProfileOpen(false)} />}
     </div>
   );
 }

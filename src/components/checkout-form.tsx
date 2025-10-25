@@ -27,7 +27,7 @@ import { VisaIcon } from "./icons/visa";
 import { MastercardIcon } from "./icons/mastercard";
 import { AmexIcon } from "./icons/amex";
 import { PaypalIcon } from "./icons/paypal";
-import { useUser } from "@/firebase";
+import { useUser, useFirestore, useMemoFirebase } from "@/firebase";
 import { useEffect, useState } from "react";
 import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
 import { Calendar } from "./ui/calendar";
@@ -37,6 +37,8 @@ import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { Separator } from "./ui/separator";
+import { doc, getDoc } from "firebase/firestore";
+
 
 const formSchema = z.object({
   email: z.string().email({ message: "Correo electrónico inválido." }),
@@ -62,6 +64,7 @@ export function CheckoutForm() {
   const router = useRouter();
   const { cart, clearCart } = useCart();
   const { user } = useUser();
+  const firestore = useFirestore();
 
   const [shippingCost, setShippingCost] = useState(0);
 
@@ -104,12 +107,31 @@ export function CheckoutForm() {
     setShippingCost(cost);
   }, [selectedShippingMethod]);
 
+   const userDocRef = useMemoFirebase(() => {
+    if (!firestore || !user) return null;
+    return doc(firestore, "users", user.uid);
+  }, [firestore, user]);
+
   useEffect(() => {
-    if (user) {
-      form.setValue('email', user.email || '');
-      form.setValue('name', user.displayName || '');
+    if (user && firestore && userDocRef) {
+        const fetchUserData = async () => {
+            const docSnap = await getDoc(userDocRef);
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+                form.setValue('email', user.email || data.email || '');
+                form.setValue('name', user.displayName || data.displayName || '');
+                form.setValue('address', data.address || '');
+                form.setValue('city', data.city || '');
+                form.setValue('postalCode', data.postalCode || '');
+                form.setValue('country', data.country || 'Guatemala');
+            } else {
+                 form.setValue('email', user.email || '');
+                 form.setValue('name', user.displayName || '');
+            }
+        };
+        fetchUserData();
     }
-  }, [user, form]);
+  }, [user, firestore, form, userDocRef]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     const finalOrder = { ...values, subtotal, shippingCost: finalShippingCost, total };
@@ -430,5 +452,3 @@ export function CheckoutForm() {
     </Form>
   );
 }
-
-    
