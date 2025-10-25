@@ -17,8 +17,8 @@ interface OrderTrackingDialogProps {
   onClose: () => void;
 }
 
-const getStatusIcon = (status: string, isFirst: boolean) => {
-    if (isFirst) {
+const getStatusIcon = (status: string, isCurrent: boolean) => {
+    if (isCurrent) {
         if (status === "Entregado") {
             return <CheckCircle className="size-6 text-green-500 bg-background" />;
         }
@@ -46,17 +46,18 @@ export function OrderTrackingDialog({ order, isOpen, onClose }: OrderTrackingDia
           </DialogDescription>
         </DialogHeader>
         <ScrollArea className="max-h-[70vh] pr-4 -mr-4">
-          <div className="relative pl-6">
-            {/* Vertical line */}
-            <div className="absolute left-[35px] top-0 h-full w-0.5 bg-border -translate-x-1/2" />
-            
-            <div className="space-y-8">
+            <div className="space-y-8 relative">
+              {/* Vertical line */}
+              <div className="absolute left-3 top-2 bottom-2 w-0.5 bg-border -translate-x-1/2" />
+              
               {trackingHistory.map((item, index) => (
-                <div key={index} className="relative flex gap-4">
-                  <div className="absolute left-6 top-1 -translate-x-1/2 z-10">
+                <div key={index} className="flex gap-4 items-start">
+                  {/* Icon Column */}
+                  <div className="z-10 bg-background flex-shrink-0">
                     {getStatusIcon(item.status, index === 0)}
                   </div>
-                  <div className="flex-1">
+                  {/* Text Column */}
+                  <div className="flex-1 -mt-1.5">
                     <p className={`font-semibold ${index === 0 ? 'text-primary' : ''}`}>{item.status}</p>
                     <p className="text-sm text-muted-foreground">{item.description}</p>
                     <p className="text-xs text-muted-foreground mt-1">
@@ -66,7 +67,6 @@ export function OrderTrackingDialog({ order, isOpen, onClose }: OrderTrackingDia
                 </div>
               ))}
             </div>
-          </div>
         </ScrollArea>
       </DialogContent>
     </Dialog>
