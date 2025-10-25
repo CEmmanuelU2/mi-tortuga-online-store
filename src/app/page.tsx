@@ -11,7 +11,7 @@ import placeholderData from "@/lib/placeholder-images.json";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import type { CarouselApi } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-react";
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 const heroImages = [
   placeholderData.placeholderImages.find(p => p.id === 'hero'),
@@ -27,7 +27,7 @@ export default function Home() {
 
   const [api, setApi] = React.useState<CarouselApi>()
   const plugin = React.useRef(
-    Autoplay({ delay: 5000, stopOnInteraction: false })
+    Autoplay({ delay: 5000, stopOnInteraction: true })
   );
   
   React.useEffect(() => {
