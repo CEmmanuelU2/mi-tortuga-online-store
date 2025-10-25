@@ -6,45 +6,25 @@ export function Logo() {
       className="h-8 w-8"
       aria-label="Mi Tortuga Logo"
     >
-      {/* Shell */}
-      <path
-        d="M25,50 C25,30 75,30 75,50 C75,70 25,70 25,50 Z"
-        fill="hsl(var(--primary))"
-        stroke="hsl(var(--card-foreground))"
-        strokeWidth="4"
-      />
       {/* Head */}
       <path
-        d="M70,35 C75,30 85,30 90,35 C95,40 95,50 90,55 C85,60 75,60 70,55"
+        d="M20 50 C20 20, 80 20, 80 50 L 80 85 C 80 90, 75 95, 50 95 C 25 95, 20 90, 20 85 Z"
         fill="hsl(var(--primary))"
         stroke="hsl(var(--card-foreground))"
         strokeWidth="4"
+        strokeLinejoin="round"
       />
-      {/* Legs */}
+      
+      {/* Eyes */}
+      <circle cx="40" cy="55" r="5" fill="hsl(var(--card-foreground))" />
+      <circle cx="60" cy="55" r="5" fill="hsl(var(--card-foreground))" />
+
+      {/* Smile */}
       <path
-        d="M30,70 L20,80"
-        stroke="hsl(var(--card-foreground))"
-        strokeWidth="6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M70,70 L80,80"
-        stroke="hsl(var(--card-foreground))"
-        strokeWidth="6"
-        strokeLinecap="round"
-      />
-        <path
-        d="M30,30 L20,20"
-        stroke="hsl(var(--card-foreground))"
-        strokeWidth="6"
-        strokeLinecap="round"
-      />
-      {/* Shell Pattern */}
-       <path
-        d="M50,32 V68 M28,50 H72"
+        d="M35,75 Q50,85 65,75"
         fill="none"
         stroke="hsl(var(--card-foreground))"
-        strokeWidth="3"
+        strokeWidth="5"
         strokeLinecap="round"
       />
     </svg>
