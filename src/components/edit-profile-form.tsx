@@ -26,15 +26,26 @@ import { useFirebase, useUser, useFirestore, useMemoFirebase } from "@/firebase"
 import { useEffect, useState } from "react";
 import { updateEmail, updateProfile } from "firebase/auth";
 import { doc, getDoc, setDoc } from "firebase/firestore";
-import { Separator } from "./ui/separator";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./ui/select";
+import { guatemalaData } from "@/lib/guatemala-data";
+import { Textarea } from "./ui/textarea";
+
+const departments = Object.keys(guatemalaData);
 
 const profileFormSchema = z.object({
   displayName: z.string().min(2, { message: "El nombre debe tener al menos 2 caracteres." }),
   email: z.string().email({ message: "Por favor, introduce un correo electrónico válido." }),
   address: z.string().optional(),
-  city: z.string().optional(),
+  departamento: z.string().optional(),
+  municipio: z.string().optional(),
   postalCode: z.string().optional(),
-  country: z.string().optional(),
+  observaciones: z.string().optional(),
 });
 
 type ProfileFormValues = z.infer<typeof profileFormSchema>;
@@ -58,12 +69,16 @@ export function EditProfileForm() {
       displayName: user?.displayName || "",
       email: user?.email || "",
       address: "",
-      city: "",
+      departamento: "",
+      municipio: "",
       postalCode: "",
-      country: "",
+      observaciones: "",
     },
   });
-  
+
+  const selectedDepartamento = form.watch("departamento") as keyof typeof guatemalaData;
+  const municipios = selectedDepartamento ? guatemalaData[selectedDepartamento] : [];
+
   useEffect(() => {
     if (user && firestore && userDocRef) {
       setIsLoading(true);
@@ -75,15 +90,15 @@ export function EditProfileForm() {
             displayName: user.displayName || data.displayName || "",
             email: user.email || data.email || "",
             address: data.address || "",
-            city: data.city || "",
+            departamento: data.departamento || "",
+            municipio: data.municipio || "",
             postalCode: data.postalCode || "",
-            country: data.country || "Guatemala",
+            observaciones: data.observaciones || "",
           });
         } else {
              form.reset({
                 displayName: user.displayName || "",
                 email: user.email || "",
-                country: "Guatemala",
             });
         }
         setIsLoading(false);
@@ -91,6 +106,13 @@ export function EditProfileForm() {
       fetchUserData();
     }
   }, [user, firestore, form, userDocRef]);
+
+  // Reset municipio when department changes
+  useEffect(() => {
+    if(form.formState.isDirty) {
+        form.setValue('municipio', '');
+    }
+  }, [selectedDepartamento, form]);
 
 
   async function onSubmit(data: ProfileFormValues) {
@@ -113,15 +135,17 @@ export function EditProfileForm() {
             displayName: data.displayName,
             email: data.email,
             address: data.address,
-            city: data.city,
+            departamento: data.departamento,
+            municipio: data.municipio,
             postalCode: data.postalCode,
-            country: data.country
+            observaciones: data.observaciones,
         }, { merge: true });
 
       toast({
         title: "Perfil Actualizado",
         description: "Tu información ha sido guardada correctamente.",
       });
+      form.reset(data); // To reset dirty state
     } catch (error: any) {
       console.error("Error updating profile: ", error);
       toast({
@@ -134,7 +158,7 @@ export function EditProfileForm() {
     }
   }
 
-  if (isLoading) {
+  if (isLoading && !form.formState.isDirty) {
     return <p>Cargando información del perfil...</p>
   }
 
@@ -185,60 +209,91 @@ export function EditProfileForm() {
                 <CardDescription>Tu dirección de envío predeterminada para futuras compras.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-                 <FormField
-                    control={form.control}
-                    name="address"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>Dirección</FormLabel>
-                        <FormControl>
-                            <Input placeholder="123 Calle de las Tortugas" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                    />
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                      <FormField
                         control={form.control}
-                        name="city"
+                        name="departamento"
                         render={({ field }) => (
                             <FormItem>
-                            <FormLabel>Ciudad</FormLabel>
-                            <FormControl>
-                                <Input placeholder="Ciudad de Guatemala" {...field} />
-                            </FormControl>
+                            <FormLabel>Departamento</FormLabel>
+                            <Select onValueChange={field.onChange} value={field.value || ''}>
+                                <FormControl>
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Selecciona un departamento" />
+                                </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                {departments.map((dept) => (
+                                    <SelectItem key={dept} value={dept}>{dept}</SelectItem>
+                                ))}
+                                </SelectContent>
+                            </Select>
                             <FormMessage />
                             </FormItem>
                         )}
                         />
                     <FormField
                         control={form.control}
-                        name="postalCode"
+                        name="municipio"
                         render={({ field }) => (
                             <FormItem>
-                            <FormLabel>Código Postal</FormLabel>
-                            <FormControl>
-                                <Input placeholder="01001" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
-                    <FormField
-                        control={form.control}
-                        name="country"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>País</FormLabel>
-                            <FormControl>
-                                <Input placeholder="Guatemala" {...field} />
-                            </FormControl>
+                            <FormLabel>Municipio</FormLabel>
+                             <Select onValueChange={field.onChange} value={field.value || ''} disabled={!selectedDepartamento}>
+                                <FormControl>
+                                <SelectTrigger>
+                                    <SelectValue placeholder="Selecciona un municipio" />
+                                </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                {municipios.map((mun) => (
+                                    <SelectItem key={mun} value={mun}>{mun}</SelectItem>
+                                ))}
+                                </SelectContent>
+                            </Select>
                             <FormMessage />
                             </FormItem>
                         )}
                         />
                 </div>
+                 <FormField
+                    control={form.control}
+                    name="address"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Dirección (Calle, Avenida, No. de Casa)</FormLabel>
+                        <FormControl>
+                            <Input placeholder="Ej: 1ra Calle 2-34 Zona 5" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                <FormField
+                    control={form.control}
+                    name="postalCode"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Código Postal</FormLabel>
+                        <FormControl>
+                            <Input placeholder="01001" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                    />
+                <FormField
+                    control={form.control}
+                    name="observaciones"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Observaciones para el repartidor</FormLabel>
+                        <FormControl>
+                            <Textarea placeholder="Ej: Casa de color verde con portón negro, dejar en garita." {...field} />
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                />
             </CardContent>
         </Card>
 
