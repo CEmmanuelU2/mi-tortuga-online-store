@@ -80,14 +80,20 @@ export function InventoryTable({ products }: InventoryTableProps) {
             {products.map((product) => (
               <TableRow key={product.id}>
                 <TableCell className="hidden sm:table-cell">
-                  <Image
-                    alt={product.name}
-                    className="aspect-square rounded-md object-cover"
-                    height="64"
-                    src={product.imageUrl}
-                    width="64"
-                    data-ai-hint={product.imageHint}
-                  />
+                  {product.images && product.images.length > 0 ? (
+                    <Image
+                      alt={product.name}
+                      className="aspect-square rounded-md object-cover"
+                      height="64"
+                      src={product.images[0].url}
+                      width="64"
+                      data-ai-hint={product.images[0].hint}
+                    />
+                  ) : (
+                     <div className="aspect-square w-16 h-16 rounded-md bg-muted flex items-center justify-center text-xs text-muted-foreground">
+                        Sin img.
+                     </div>
+                  )}
                 </TableCell>
                 <TableCell className="font-medium">{product.name}</TableCell>
                 <TableCell className="hidden md:table-cell font-mono text-xs">{product.productCode}</TableCell>

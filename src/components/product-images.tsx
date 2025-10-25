@@ -4,24 +4,23 @@
 import Image from "next/image";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import type { ProductImage } from "@/lib/types";
 
 interface ProductImagesProps {
   productName: string;
-  imageUrl: string;
+  images: ProductImage[];
 }
 
-// We'll use the main image as a mock gallery
-const mockImageGallery = (url: string) => [
-  { id: 1, url: url.replace(/seed\/\d+/, 'seed/101') },
-  { id: 2, url: url.replace(/seed\/\d+/, 'seed/102') },
-  { id: 3, url: url.replace(/seed\/\d+/, 'seed/103') },
-  { id: 4, url: url.replace(/seed\/\d+/, 'seed/104') },
-];
+export function ProductImages({ productName, images }: ProductImagesProps) {
+  const [mainImage, setMainImage] = useState(images[0]?.url || '/placeholder.svg');
 
-
-export function ProductImages({ productName, imageUrl }: ProductImagesProps) {
-  const gallery = mockImageGallery(imageUrl);
-  const [mainImage, setMainImage] = useState(gallery[0].url);
+  if (images.length === 0) {
+      return (
+        <div className="relative aspect-square w-full rounded-lg overflow-hidden border bg-muted flex items-center justify-center">
+            <p className="text-muted-foreground">Sin imagen</p>
+        </div>
+      )
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -34,7 +33,7 @@ export function ProductImages({ productName, imageUrl }: ProductImagesProps) {
         />
       </div>
       <div className="grid grid-cols-4 gap-4">
-        {gallery.map((image) => (
+        {images.map((image) => (
           <button
             key={image.id}
             onClick={() => setMainImage(image.url)}

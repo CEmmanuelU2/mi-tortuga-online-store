@@ -58,14 +58,16 @@ export function CartView() {
         {cart.items.map((item) => (
           <div key={item.product.id} className="flex gap-4">
             <div className="relative h-20 w-20 rounded-md overflow-hidden bg-muted">
-              <Image
-                src={item.product.imageUrl}
-                alt={item.product.name || 'Imagen del producto'}
-                fill
-                sizes="80px"
-                className="object-cover"
-                data-ai-hint={item.product.imageHint}
-              />
+              {item.product.images && item.product.images.length > 0 && (
+                <Image
+                  src={item.product.images[0].url}
+                  alt={item.product.name || 'Imagen del producto'}
+                  fill
+                  sizes="80px"
+                  className="object-cover"
+                  data-ai-hint={item.product.images[0].hint}
+                />
+              )}
             </div>
             <div className="flex-1 flex flex-col">
               <div>

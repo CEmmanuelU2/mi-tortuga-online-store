@@ -59,7 +59,7 @@ export default function ProductDetailPage({
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
       <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
-        <ProductImages productName={product.name} imageUrl={product.imageUrl} />
+        <ProductImages productName={product.name} images={product.images || []} />
         
         <div className="flex flex-col">
           <h1 className="text-3xl lg:text-4xl font-headline font-bold">{product.name}</h1>

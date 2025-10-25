@@ -1,3 +1,9 @@
+export type ProductImage = {
+  id: string;
+  url: string;
+  hint: string;
+};
+
 export type Product = {
   id: string;
   productCode: string;
@@ -5,8 +11,7 @@ export type Product = {
   description: string;
   longDescription: string;
   price: number;
-  imageUrl: string;
-  imageHint: string;
+  images: ProductImage[];
   category: string;
   stock: number;
   rating: number;

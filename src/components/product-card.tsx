@@ -17,20 +17,28 @@ export function ProductCard({ product }: { product: Product }) {
   const averageRating = product.reviews && product.reviews.length > 0
     ? product.reviews.reduce((acc, review) => acc + review.rating, 0) / product.reviews.length
     : 0;
+    
+  const primaryImage = product.images?.[0];
 
   return (
     <Card className="flex flex-col overflow-hidden h-full transition-shadow duration-300 hover:shadow-lg">
       <CardHeader className="p-0">
         <Link href={`/products/${product.id}`} className="block">
           <div className="relative aspect-square w-full bg-muted overflow-hidden">
-            <Image
-              src={product.imageUrl}
-              alt={product.name || 'Imagen del producto'}
-              data-ai-hint={product.imageHint}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className="object-cover transition-transform duration-300 hover:scale-105"
-            />
+            {primaryImage ? (
+                <Image
+                    src={primaryImage.url}
+                    alt={product.name || 'Imagen del producto'}
+                    data-ai-hint={primaryImage.hint}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-300 hover:scale-105"
+                />
+            ) : (
+                <div className="w-full h-full flex items-center justify-center text-muted-foreground text-sm">
+                    Sin imagen
+                </div>
+            )}
           </div>
         </Link>
       </CardHeader>

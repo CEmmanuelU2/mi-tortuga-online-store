@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useFieldArray, useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,14 +24,20 @@ import {
 } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
-import type { Product } from "@/lib/types";
+import type { Product, ProductImage } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { Loader2, UploadCloud } from "lucide-react";
+import { Loader2, Trash2, UploadCloud } from "lucide-react";
 import { products } from "@/lib/data"; // for categories
 import Image from "next/image";
 import { useState, useRef } from "react";
 import { useAuth } from "@/firebase";
 import { uploadProfilePicture } from "@/lib/storage";
+
+const imageSchema = z.object({
+  id: z.string(),
+  url: z.string().url({ message: "Por favor, introduce una URL de imagen válida." }),
+  hint: z.string().min(2, { message: "La pista de IA debe tener al menos 2 caracteres." }),
+});
 
 const formSchema = z.object({
   name: z.string().min(3, { message: "El nombre debe tener al menos 3 caracteres." }),
@@ -40,8 +46,7 @@ const formSchema = z.object({
   price: z.coerce.number().positive({ message: "El precio debe ser un número positivo." }),
   stock: z.coerce.number().int().min(0, { message: "El stock no puede ser negativo." }),
   category: z.string({ required_error: "Debes seleccionar una categoría." }),
-  imageUrl: z.string().url({ message: "Por favor, introduce una URL de imagen válida." }),
-  imageHint: z.string().min(2, { message: "La pista de IA debe tener al menos 2 caracteres." }),
+  images: z.array(imageSchema).min(1, { message: "Debes añadir al menos una imagen." }),
 });
 
 type ProductFormValues = z.infer<typeof formSchema>;
@@ -60,22 +65,32 @@ export function ProductForm({ initialData }: ProductFormProps) {
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // States for the new image URL and hint fields
+  const [newImageUrl, setNewImageUrl] = useState("");
+  const [newImageHint, setNewImageHint] = useState("");
+
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(formSchema),
-    defaultValues: initialData || {
+    defaultValues: initialData ? {
+      ...initialData,
+      images: initialData.images || []
+    } : {
       name: "",
       description: "",
       longDescription: "",
       price: 0,
       stock: 0,
       category: "",
-      imageUrl: "",
-      imageHint: "",
+      images: [],
     },
   });
+
+  const { fields, append, remove } = useFieldArray({
+    control: form.control,
+    name: "images"
+  });
   
-  const imageUrl = form.watch("imageUrl");
   const isEditMode = !!initialData;
 
   const handleImageUploadClick = () => {
@@ -87,12 +102,12 @@ export function ProductForm({ initialData }: ProductFormProps) {
     if (file && auth?.currentUser) {
       setIsUploading(true);
       try {
-        // We use the user's UID to create a unique folder for their uploads
         const downloadURL = await uploadProfilePicture(file, auth.currentUser.uid);
-        form.setValue('imageUrl', downloadURL, { shouldValidate: true });
+        // Add the new image to the form state
+        append({ id: new Date().toISOString(), url: downloadURL, hint: 'imagen subida' });
         toast({
           title: "Imagen Subida",
-          description: "La imagen ha sido subida y la URL ha sido actualizada.",
+          description: "La imagen ha sido añadida a la galería.",
         });
       } catch (error) {
         console.error("Error uploading product image:", error);
@@ -104,6 +119,32 @@ export function ProductForm({ initialData }: ProductFormProps) {
       } finally {
         setIsUploading(false);
       }
+    }
+  };
+  
+  const handleAddImageUrl = () => {
+    // Basic validation
+    if (newImageUrl && newImageHint) {
+        try {
+            // Validate URL format
+            z.string().url().parse(newImageUrl);
+            append({ id: new Date().toISOString(), url: newImageUrl, hint: newImageHint });
+            // Clear the input fields
+            setNewImageUrl("");
+            setNewImageHint("");
+        } catch (error) {
+            toast({
+                variant: "destructive",
+                title: "URL Inválida",
+                description: "Por favor, introduce una URL de imagen válida."
+            });
+        }
+    } else {
+        toast({
+            variant: "destructive",
+            title: "Campos Incompletos",
+            description: "Por favor, introduce una URL y una pista para la IA."
+        });
     }
   };
 
@@ -247,70 +288,78 @@ export function ProductForm({ initialData }: ProductFormProps) {
 
             <Card>
                 <CardHeader>
-                    <CardTitle>Imagen del Producto</CardTitle>
+                    <CardTitle>Imágenes del Producto</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                     <FormField
-                        control={form.control}
-                        name="imageUrl"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>URL de la Imagen</FormLabel>
-                            <FormControl>
-                                <Input placeholder="https://images.unsplash.com/..." {...field} />
-                            </FormControl>
-                             <FormDescription>
-                                Pega una URL o sube una imagen.
-                            </FormDescription>
-                            <FormMessage />
-                            </FormItem>
-                        )}
+                    <div className="space-y-2">
+                        <Label>Añadir Nueva Imagen</Label>
+                        <Input 
+                            placeholder="URL de la imagen" 
+                            value={newImageUrl}
+                            onChange={(e) => setNewImageUrl(e.target.value)}
                         />
-                        <Input
-                            type="file"
-                            ref={fileInputRef}
-                            onChange={handleFileChange}
-                            className="hidden"
-                            accept="image/png, image/jpeg, image/webp"
+                        <Input 
+                            placeholder="Pista para IA (ej: tortuga de caja)"
+                            value={newImageHint}
+                            onChange={(e) => setNewImageHint(e.target.value)}
                         />
-                        <Button type="button" variant="outline" className="w-full" onClick={handleImageUploadClick} disabled={isUploading}>
-                            {isUploading ? (
-                                <>
-                                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                  Subiendo...
-                                </>
-                            ) : (
-                                <>
-                                 <UploadCloud className="mr-2 h-4 w-4" />
-                                 Subir desde dispositivo
-                                </>
-                            )}
+                         <Button type="button" variant="outline" size="sm" className="w-full" onClick={handleAddImageUrl}>
+                            Añadir desde URL
                         </Button>
-                     <FormField
-                        control={form.control}
-                        name="imageHint"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>Pista para IA</FormLabel>
-                            <FormControl>
-                                <Input placeholder="Ej: tortuga de caja" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
+                    </div>
+                     <Input
+                        type="file"
+                        ref={fileInputRef}
+                        onChange={handleFileChange}
+                        className="hidden"
+                        accept="image/png, image/jpeg, image/webp"
+                    />
+                    <Button type="button" variant="outline" className="w-full" onClick={handleImageUploadClick} disabled={isUploading}>
+                        {isUploading ? (
+                            <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Subiendo...</>
+                        ) : (
+                            <><UploadCloud className="mr-2 h-4 w-4" /> Subir desde dispositivo</>
                         )}
-                        />
-                    {imageUrl && (
-                        <div className="relative aspect-square w-full rounded-md overflow-hidden border bg-muted">
-                            <Image src={imageUrl} alt="Vista previa de la imagen del producto" fill className="object-cover" />
-                        </div>
-                    )}
+                    </Button>
+                    
+                    <FormField
+                        control={form.control}
+                        name="images"
+                        render={() => (
+                           <FormItem>
+                             {fields.length > 0 && <FormLabel>Galería Actual</FormLabel>}
+                             <FormControl>
+                                <div className="space-y-2">
+                                  {fields.map((image, index) => (
+                                      <div key={image.id} className="relative group">
+                                          <div className="relative aspect-video w-full rounded-md overflow-hidden border bg-muted">
+                                              <Image src={image.url} alt={`Vista previa ${index + 1}`} fill className="object-cover" />
+                                          </div>
+                                          <Button
+                                              type="button"
+                                              variant="destructive"
+                                              size="icon"
+                                              className="absolute top-2 right-2 h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity"
+                                              onClick={() => remove(index)}
+                                          >
+                                              <Trash2 className="h-4 w-4" />
+                                              <span className="sr-only">Eliminar imagen</span>
+                                          </Button>
+                                      </div>
+                                  ))}
+                                </div>
+                             </FormControl>
+                             <FormMessage />
+                           </FormItem>
+                        )}
+                    />
                 </CardContent>
             </Card>
           </div>
         </div>
 
         <Button type="submit" disabled={isSubmitting || isUploading}>
-          {isSubmitting ? (
+          {isSubmitting || isUploading ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               Guardando...
