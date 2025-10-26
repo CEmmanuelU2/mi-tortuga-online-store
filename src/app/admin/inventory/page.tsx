@@ -3,7 +3,7 @@
 
 import { useUser, useFirestore, commitBatchNonBlocking } from "@/firebase";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { InventoryTable } from "@/components/admin/inventory-table";

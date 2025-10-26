@@ -34,7 +34,7 @@ const getStatusIcon = (status: string, isCurrent: boolean) => {
 export function OrderTrackingDialog({ order, isOpen, onClose }: OrderTrackingDialogProps) {
   if (!order) return null;
 
-  const trackingHistory = [...order.trackingHistory].reverse();
+  const trackingHistory = [...(order.trackingHistory || [])].reverse();
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>

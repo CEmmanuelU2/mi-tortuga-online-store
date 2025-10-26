@@ -12,6 +12,7 @@ import { CheckoutForm } from "@/components/checkout-form";
 import { useUser } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { Loader2 } from "lucide-react";
 
 export default function CheckoutPage() {
   const { user, isUserLoading } = useUser();
@@ -28,6 +29,7 @@ export default function CheckoutPage() {
   if (isUserLoading || !user) {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12 text-center">
+        <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
         <p>Cargando...</p>
       </div>
     );

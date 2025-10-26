@@ -2,16 +2,10 @@
 'use client';
 
 import { ProductFilters } from "@/components/product-filters";
-import { Metadata } from "next";
 import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
 import { collection, query, where } from "firebase/firestore";
 import type { Product } from "@/lib/types";
 import { Loader2 } from "lucide-react";
-
-// export const metadata: Metadata = {
-//     title: "Nuestros Productos - Mi Tortuga Online",
-//     description: "Explora nuestra colección de tortugas y suministros de alta calidad.",
-// };
 
 export default function ProductsPage() {
     const firestore = useFirestore();
