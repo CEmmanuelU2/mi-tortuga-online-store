@@ -21,14 +21,14 @@ import { Button } from "@/components/ui/button";
 import { MoreHorizontal, ShieldOff } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { UserProfile } from "@/lib/types";
-import { useToast } from '@/hooks/use-toast';
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection } from 'firebase/firestore';
+import { collection, doc, updateDoc } from 'firebase/firestore';
 import { Loader2 } from 'lucide-react';
-
+import { useToast } from '@/hooks/use-toast';
 
 export function UsersTable() {
   const firestore = useFirestore();
+  const { toast } = useToast();
   
   const usersCollection = useMemoFirebase(() => {
     if (!firestore) return null;
@@ -37,6 +37,19 @@ export function UsersTable() {
 
   const { data: users, isLoading, error } = useCollection<UserProfile>(usersCollection);
 
+  const handleToggleBlock = async (user: UserProfile) => {
+    if (!firestore) return;
+    const userRef = doc(firestore, "users", user.uid);
+    const newStatus = user.status === 'active' ? 'blocked' : 'active';
+    
+    // This is a simulation. In a real app, this would be a server-side action.
+    await updateDoc(userRef, { status: newStatus });
+
+    toast({
+      title: `Usuario ${newStatus === 'blocked' ? 'Bloqueado' : 'Desbloqueado'}`,
+      description: `${user.displayName || user.email} ha sido ${newStatus === 'blocked' ? 'bloqueado' : 'desbloqueado'}.`,
+    });
+  };
 
   if (isLoading) {
     return <div className="flex justify-center items-center h-40"><Loader2 className="animate-spin h-8 w-8" /></div>
@@ -62,21 +75,25 @@ export function UsersTable() {
         </TableHeader>
         <TableBody>
           {(users || []).map((user) => (
-            <TableRow key={user.uid}>
+            <TableRow key={user.uid} className={user.status === 'blocked' ? 'bg-muted/50' : ''}>
               <TableCell className="font-medium">
                 <div className="flex items-center gap-3">
                   <Avatar>
                     <AvatarImage src={user.photoURL ?? undefined} alt={user.displayName ?? ''} />
                     <AvatarFallback>{user.displayName?.charAt(0) || user.email?.charAt(0)}</AvatarFallback>
                   </Avatar>
-                  <span className="font-semibold">{user.displayName || "Sin nombre"}</span>
+                  <span className={`font-semibold ${user.status === 'blocked' ? 'text-muted-foreground' : ''}`}>{user.displayName || "Sin nombre"}</span>
                 </div>
               </TableCell>
-              <TableCell className="hidden md:table-cell">{user.email}</TableCell>
+              <TableCell className={`hidden md:table-cell ${user.status === 'blocked' ? 'text-muted-foreground' : ''}`}>{user.email}</TableCell>
               <TableCell>
-                <Badge variant="secondary" className="bg-green-100 text-green-800">Activo</Badge>
+                {user.status === 'blocked' ? (
+                  <Badge variant="destructive">Bloqueado</Badge>
+                ) : (
+                  <Badge variant="secondary" className="bg-green-100 text-green-800">Activo</Badge>
+                )}
               </TableCell>
-              <TableCell className="hidden md:table-cell">
+              <TableCell className={`hidden md:table-cell ${user.status === 'blocked' ? 'text-muted-foreground' : ''}`}>
                 {user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A'}
               </TableCell>
               <TableCell>
@@ -89,9 +106,9 @@ export function UsersTable() {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <DropdownMenuLabel>Acciones</DropdownMenuLabel>
-                    <DropdownMenuItem disabled>
+                    <DropdownMenuItem onClick={() => handleToggleBlock(user)}>
                       <ShieldOff className="mr-2 h-4 w-4" />
-                      Bloquear (Próximamente)
+                      {user.status === 'blocked' ? 'Desbloquear' : 'Bloquear'}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
