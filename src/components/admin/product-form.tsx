@@ -28,12 +28,13 @@ import { useRouter } from "next/navigation";
 import type { Product, ProductImage } from "@/lib/types";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Loader2, Trash2, UploadCloud } from "lucide-react";
-import { products } from "@/lib/data"; // for categories
+import { products as mockProducts } from "@/lib/data"; // for categories
 import Image from "next/image";
 import { useState, useRef } from "react";
-import { useAuth } from "@/firebase";
+import { addDocumentNonBlocking, setDocumentNonBlocking, useFirestore } from "@/firebase";
 import { uploadProductImage } from "@/lib/storage";
 import { Label } from "@/components/ui/label";
+import { collection, doc } from "firebase/firestore";
 
 const imageSchema = z.object({
   id: z.string(),
@@ -50,6 +51,11 @@ const formSchema = z.object({
   category: z.string({ required_error: "Debes seleccionar una categoría." }),
   images: z.array(imageSchema).min(1, { message: "Debes añadir al menos una imagen." }),
   status: z.enum(['active', 'archived']),
+  // These fields are not part of the form but needed for the object
+  id: z.string().optional(),
+  productCode: z.string().optional(),
+  rating: z.number().optional(),
+  reviews: z.array(z.any()).optional(),
 });
 
 type ProductFormValues = z.infer<typeof formSchema>;
@@ -58,16 +64,16 @@ interface ProductFormProps {
   initialData?: Product;
 }
 
-const categories = [...new Set(products.map(p => p.category))];
+const categories = [...new Set(mockProducts.map(p => p.category))];
 
 export function ProductForm({ initialData }: ProductFormProps) {
   const { toast } = useToast();
   const router = useRouter();
+  const firestore = useFirestore();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // States for the new image URL and hint fields
   const [newImageUrl, setNewImageUrl] = useState("");
   const [newImageHint, setNewImageHint] = useState("");
 
@@ -94,7 +100,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
   });
   
   const isEditMode = !!initialData;
-  const productId = initialData?.id || new Date().getTime().toString();
+  const productId = initialData?.id || `prod_${new Date().getTime()}`;
 
 
   const handleImageUploadClick = () => {
@@ -106,7 +112,6 @@ export function ProductForm({ initialData }: ProductFormProps) {
     if (file) {
       setIsUploading(true);
       try {
-        // Use the new dedicated function for product images
         const downloadURL = await uploadProductImage(file, productId);
         append({ id: new Date().toISOString(), url: downloadURL, hint: 'imagen subida' });
         toast({
@@ -127,13 +132,10 @@ export function ProductForm({ initialData }: ProductFormProps) {
   };
   
   const handleAddImageUrl = () => {
-    // Basic validation
     if (newImageUrl && newImageHint) {
         try {
-            // Validate URL format
             z.string().url().parse(newImageUrl);
             append({ id: new Date().toISOString(), url: newImageUrl, hint: newImageHint });
-            // Clear the input fields
             setNewImageUrl("");
             setNewImageHint("");
         } catch (error) {
@@ -154,19 +156,37 @@ export function ProductForm({ initialData }: ProductFormProps) {
 
 
   function onSubmit(data: ProductFormValues) {
+    if (!firestore) return;
     setIsSubmitting(true);
-    console.log("Simulating product submission:", data);
+    
+    const productData: Omit<Product, 'reviews'> = {
+        id: productId,
+        productCode: initialData?.productCode || `ID${new Date().getTime()}`,
+        name: data.name,
+        description: data.description,
+        longDescription: data.longDescription,
+        price: data.price,
+        stock: data.stock,
+        category: data.category,
+        images: data.images,
+        status: data.status,
+        rating: initialData?.rating || 0,
+        reviews: initialData?.reviews || [],
+    };
+    
+    const productRef = doc(firestore, "products", productId);
+
+    setDocumentNonBlocking(productRef, productData, { merge: true });
 
     toast({
-      title: `Producto ${isEditMode ? 'Actualizado' : 'Creado'} (Simulación)`,
+      title: `Producto ${isEditMode ? 'Actualizado' : 'Creado'}`,
       description: `El producto "${data.name}" se ha guardado correctamente.`,
     });
 
-    // Simulate API call
     setTimeout(() => {
       setIsSubmitting(false);
       router.push("/admin/inventory");
-      router.refresh(); // To see changes if we were using a real DB
+      router.refresh();
     }, 1500);
   }
 
