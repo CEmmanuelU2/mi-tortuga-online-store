@@ -2,6 +2,13 @@
 
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import imageCompression from 'browser-image-compression';
+import { initializeFirebase } from '@/firebase';
+
+// Get storage instance once.
+// We get the firebaseApp instance to ensure we can initialize storage correctly.
+const { firebaseApp } = initializeFirebase();
+const storage = getStorage(firebaseApp);
+
 
 /**
  * Compresses and uploads a user's profile picture.
@@ -10,37 +17,51 @@ import imageCompression from 'browser-image-compression';
  * @returns The public download URL of the uploaded image.
  */
 export async function uploadProfilePicture(file: File, userId: string): Promise<string> {
-  // Get storage instance inside the function to ensure Firebase is initialized.
-  const storage = getStorage();
-
-  // 1. Define compression options
   const options = {
-    maxSizeMB: 0.5, // (max file size in MB)
-    maxWidthOrHeight: 1024, // (max width or height in pixels)
+    maxSizeMB: 0.5,
+    maxWidthOrHeight: 1024,
     useWebWorker: true,
   };
 
   try {
-    // 2. Compress the image
-    console.log(`Original file size: ${file.size / 1024 / 1024} MB`);
     const compressedFile = await imageCompression(file, options);
-    console.log(`Compressed file size: ${compressedFile.size / 1024 / 1024} MB`);
-
-    // 3. Create a storage reference
     const filePath = `profile-pictures/${userId}/${Date.now()}-${compressedFile.name}`;
     const storageRef = ref(storage, filePath);
-
-    // 4. Upload the compressed file
-    const snapshot = await uploadBytes(storageRef, compressedFile);
-    console.log('Uploaded a blob or file!', snapshot);
-
-    // 5. Get the download URL
-    const downloadURL = await getDownloadURL(snapshot.ref);
-    console.log('File available at', downloadURL);
+    
+    await uploadBytes(storageRef, compressedFile);
+    const downloadURL = await getDownloadURL(storageRef);
 
     return downloadURL;
   } catch (error) {
-    console.error('Error uploading product image:', error);
+    console.error('Error uploading profile picture:', error);
     throw new Error('Failed to upload image.');
   }
+}
+
+/**
+ * Compresses and uploads a product image.
+ * @param file The image file to upload.
+ * @param productId An identifier for the product.
+ * @returns The public download URL of the uploaded image.
+ */
+export async function uploadProductImage(file: File, productId: string): Promise<string> {
+    const options = {
+        maxSizeMB: 1, // Allow slightly larger images for products
+        maxWidthOrHeight: 1920,
+        useWebWorker: true,
+    };
+
+    try {
+        const compressedFile = await imageCompression(file, options);
+        const filePath = `product-images/${productId}/${Date.now()}-${compressedFile.name}`;
+        const storageRef = ref(storage, filePath);
+
+        await uploadBytes(storageRef, compressedFile);
+        const downloadURL = await getDownloadURL(storageRef);
+        
+        return downloadURL;
+    } catch (error) {
+        console.error('Error uploading product image:', error);
+        throw new Error('Failed to upload product image.');
+    }
 }

@@ -32,7 +32,7 @@ import { products } from "@/lib/data"; // for categories
 import Image from "next/image";
 import { useState, useRef } from "react";
 import { useAuth } from "@/firebase";
-import { uploadProfilePicture } from "@/lib/storage";
+import { uploadProductImage } from "@/lib/storage";
 import { Label } from "@/components/ui/label";
 
 const imageSchema = z.object({
@@ -63,7 +63,6 @@ const categories = [...new Set(products.map(p => p.category))];
 export function ProductForm({ initialData }: ProductFormProps) {
   const { toast } = useToast();
   const router = useRouter();
-  const auth = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -71,7 +70,6 @@ export function ProductForm({ initialData }: ProductFormProps) {
   // States for the new image URL and hint fields
   const [newImageUrl, setNewImageUrl] = useState("");
   const [newImageHint, setNewImageHint] = useState("");
-
 
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(formSchema),
@@ -96,6 +94,8 @@ export function ProductForm({ initialData }: ProductFormProps) {
   });
   
   const isEditMode = !!initialData;
+  const productId = initialData?.id || new Date().getTime().toString();
+
 
   const handleImageUploadClick = () => {
     fileInputRef.current?.click();
@@ -103,15 +103,15 @@ export function ProductForm({ initialData }: ProductFormProps) {
 
   const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
-    if (file && auth?.currentUser) {
+    if (file) {
       setIsUploading(true);
       try {
-        const downloadURL = await uploadProfilePicture(file, auth.currentUser.uid);
-        // Add the new image to the form state
+        // Use the new dedicated function for product images
+        const downloadURL = await uploadProductImage(file, productId);
         append({ id: new Date().toISOString(), url: downloadURL, hint: 'imagen subida' });
         toast({
           title: "Imagen Subida",
-          description: "La imagen ha sido añadida a la galería.",
+          description: "La imagen ha sido añadida a la galería del producto.",
         });
       } catch (error) {
         console.error("Error uploading product image:", error);
