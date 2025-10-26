@@ -4,13 +4,16 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
-import { products } from "@/lib/data";
 import { ProductCard } from "@/components/product-card";
 import { Award, ShieldCheck, Truck } from "lucide-react";
 import placeholderData from "@/lib/placeholder-images.json";
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import type { CarouselApi } from "@/components/ui/carousel";
 import React from "react";
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection, query, where, limit } from "firebase/firestore";
+import type { Product } from "@/lib/types";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const heroImages = [
   placeholderData.placeholderImages.find(p => p.id === 'hero'),
@@ -22,8 +25,19 @@ const heroImages = [
 
 
 export default function Home() {
-  const featuredProducts = products.slice(0, 4);
   const [api, setApi] = React.useState<CarouselApi>()
+  const firestore = useFirestore();
+
+  const featuredProductsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(
+      collection(firestore, 'products'), 
+      where('status', '==', 'active'), 
+      limit(4)
+    );
+  }, [firestore]);
+
+  const { data: featuredProducts, isLoading } = useCollection<Product>(featuredProductsQuery);
  
   React.useEffect(() => {
     if (!api) {
@@ -84,7 +98,14 @@ export default function Home() {
             Selecciones especiales que nuestras tortugas (y sus dueños) adoran.
           </p>
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {featuredProducts.map((product) => (
+            {isLoading && [...Array(4)].map((_, i) => (
+              <div key={i} className="space-y-2">
+                  <Skeleton className="aspect-square w-full" />
+                  <Skeleton className="h-6 w-3/4" />
+                  <Skeleton className="h-5 w-1/2" />
+              </div>
+            ))}
+            {featuredProducts && featuredProducts.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
           </div>

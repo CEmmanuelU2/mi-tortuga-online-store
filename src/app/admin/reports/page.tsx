@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useUser } from "@/firebase";
+import { useUser, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -9,20 +9,13 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import type { Order } from "@/lib/types";
-import { DollarSign, Package, BarChart3, Loader2 } from "lucide-react";
+import { DollarSign, Package, BarChart3, Loader2, AlertCircle } from "lucide-react";
 import { format, parseISO } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { collection } from "firebase/firestore";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const adminEmail = "mitortugaadmin@gmail.com";
-
-const mockOrders: Order[] = [
-  { id: "ORD-001", date: "2024-05-20", status: "Entregado", total: 950.0, trackingHistory: [] },
-  { id: "ORD-002", date: "2024-06-10", status: "Enviado", total: 450.0, trackingHistory: [] },
-  { id: "ORD-003", date: "2024-06-12", status: "Procesando", total: 1650.00, trackingHistory: [] },
-  { id: "ORD-004", date: "2024-04-05", status: "Entregado", total: 800.00, trackingHistory: [] },
-  { id: "ORD-005", date: "2024-05-15", status: "Entregado", total: 300.00, trackingHistory: [] },
-  { id: "ORD-006", date: "2024-06-01", status: "Enviado", total: 1200.00, trackingHistory: [] },
-];
 
 const processSalesData = (orders: Order[]) => {
   const monthlySales: { [key: string]: number } = {};
@@ -38,12 +31,24 @@ const processSalesData = (orders: Order[]) => {
   return Object.keys(monthlySales).map(month => ({
     name: format(parseISO(`${month}-01`), 'MMM yy', { locale: es }),
     Ventas: monthlySales[month],
-  })).sort((a, b) => a.name.localeCompare(b.name));
+  })).sort((a, b) => new Date(a.name).getTime() - new Date(b.name).getTime());
 };
 
 export default function AdminReportsPage() {
   const { user, isUserLoading } = useUser();
   const router = useRouter();
+  const firestore = useFirestore();
+
+  const ordersCollection = useMemoFirebase(() => {
+    if (!firestore) return null;
+    // This query is broad. For a real app, you might want to query a dedicated 'orders' collection
+    // and use security rules to protect it. For now, we assume orders are accessible.
+    // As per backend.json, orders are nested. This is a simplification for reporting.
+    // Let's assume a top-level 'orders' collection for reporting purposes.
+    return collection(firestore, 'orders');
+  }, [firestore]);
+
+  const { data: orders, isLoading: isLoadingOrders, error: ordersError } = useCollection<Order>(ordersCollection);
 
   useEffect(() => {
     if (!isUserLoading && (!user || user.email !== adminEmail)) {
@@ -51,11 +56,11 @@ export default function AdminReportsPage() {
     }
   }, [user, isUserLoading, router]);
 
-  if (isUserLoading || !user) {
+  if (isUserLoading || isLoadingOrders) {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12 text-center">
         <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
-        <p>Cargando...</p>
+        <p>Cargando reportes...</p>
       </div>
     );
   }
@@ -71,11 +76,26 @@ export default function AdminReportsPage() {
       </div>
     );
   }
+  
+  if (ordersError) {
+     return (
+       <div className="container mx-auto px-4 py-8 md:py-12">
+         <Alert variant="destructive">
+            <AlertCircle className="h-4 w-4" />
+            <AlertTitle>Error al Cargar Reportes</AlertTitle>
+            <AlertDescription>
+                No se pudieron cargar los datos de los pedidos. Revisa las reglas de seguridad de Firestore.
+            </AlertDescription>
+         </Alert>
+       </div>
+     )
+  }
 
-  const salesData = processSalesData(mockOrders);
-  const totalSales = mockOrders.reduce((sum, order) => sum + order.total, 0);
-  const totalOrders = mockOrders.length;
-  const averageOrderValue = totalSales / totalOrders;
+  const safeOrders = orders || [];
+  const salesData = processSalesData(safeOrders);
+  const totalSales = safeOrders.reduce((sum, order) => sum + order.total, 0);
+  const totalOrders = safeOrders.length;
+  const averageOrderValue = totalOrders > 0 ? totalSales / totalOrders : 0;
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
@@ -114,27 +134,37 @@ export default function AdminReportsPage() {
         </Card>
       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="font-headline">Ventas Mensuales</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={salesData}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="name" />
-              <YAxis tickFormatter={(value) => `Q${value}`} />
-              <Tooltip 
-                formatter={(value: number) => [`Q${value.toFixed(2)}`, 'Ventas']} 
-                labelClassName="font-bold"
-                wrapperClassName="rounded-md border bg-background p-2 shadow-sm"
-              />
-              <Legend />
-              <Bar dataKey="Ventas" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </CardContent>
-      </Card>
+       {safeOrders.length > 0 ? (
+        <Card>
+            <CardHeader>
+            <CardTitle className="font-headline">Ventas Mensuales</CardTitle>
+            </CardHeader>
+            <CardContent>
+            <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={salesData}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="name" />
+                <YAxis tickFormatter={(value) => `Q${value}`} />
+                <Tooltip 
+                    formatter={(value: number) => [`Q${value.toFixed(2)}`, 'Ventas']} 
+                    labelClassName="font-bold"
+                    wrapperClassName="rounded-md border bg-background p-2 shadow-sm"
+                />
+                <Legend />
+                <Bar dataKey="Ventas" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                </BarChart>
+            </ResponsiveContainer>
+            </CardContent>
+        </Card>
+       ) : (
+        <Card>
+            <CardContent className="p-10 text-center">
+                <BarChart3 className="h-12 w-12 mx-auto text-muted-foreground" />
+                <h3 className="mt-4 text-xl font-semibold">Sin datos de ventas</h3>
+                <p className="text-muted-foreground mt-1">Aún no se han registrado pedidos.</p>
+            </CardContent>
+        </Card>
+       )}
     </div>
   );
 }

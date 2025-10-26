@@ -1,63 +1,75 @@
+
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useState } from 'react';
 import { useCart } from '@/lib/hooks';
 import { productRecommendations } from '@/ai/flows/product-recommendations';
 import { ProductCard } from './product-card';
-import { products } from '@/lib/data';
 import type { Product } from '@/lib/types';
 import { Skeleton } from './ui/skeleton';
 import { Alert, AlertDescription, AlertTitle } from './ui/alert';
 import { Lightbulb } from 'lucide-react';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from './ui/carousel';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection, getDocs, query, where, limit } from 'firebase/firestore';
+
+async function getProductsByIds(firestore: any, ids: string[]): Promise<Product[]> {
+    if (!firestore || ids.length === 0) return [];
+    const productsRef = collection(firestore, 'products');
+    const q = query(productsRef, where('id', 'in', ids));
+    const querySnapshot = await getDocs(q);
+    return querySnapshot.docs.map(doc => doc.data() as Product);
+}
+
 
 export function ProductRecommendations({ currentProductId }: { currentProductId: string }) {
   const { cart } = useCart();
   const [recommendations, setRecommendations] = useState<Product[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const firestore = useFirestore();
 
   useEffect(() => {
     const fetchRecommendations = async () => {
-      setIsLoading(true);
-      setError(null);
-      try {
-        // Manage viewing history in localStorage
-        const viewedProductsRaw = localStorage.getItem('viewingHistory');
-        let viewedProducts: string[] = viewedProductsRaw ? JSON.parse(viewedProductsRaw) : [];
-        if (!viewedProducts.includes(currentProductId)) {
-          viewedProducts.push(currentProductId);
+        if (!firestore) return;
+        setIsLoading(true);
+        setError(null);
+        try {
+            // Manage viewing history in localStorage
+            const viewedProductsRaw = localStorage.getItem('viewingHistory');
+            let viewedProducts: string[] = viewedProductsRaw ? JSON.parse(viewedProductsRaw) : [];
+            if (!viewedProducts.includes(currentProductId)) {
+            viewedProducts.push(currentProductId);
+            }
+            // Keep history to a reasonable size
+            if (viewedProducts.length > 10) {
+                viewedProducts = viewedProducts.slice(viewedProducts.length - 10);
+            }
+            localStorage.setItem('viewingHistory', JSON.stringify(viewedProducts));
+
+            const cartProductIds = cart.items.map(item => item.product.id);
+
+            const aiResponse = await productRecommendations({
+            viewingHistory: viewedProducts,
+            cartContents: cartProductIds,
+            });
+            
+            const recommendedProductsData = (await getProductsByIds(firestore, aiResponse.recommendedProducts))
+            .filter((p): p is Product => p !== undefined && p.id !== currentProductId)
+            // Limit to 4 unique recommendations
+            .slice(0, 4);
+
+            setRecommendations(recommendedProductsData);
+        } catch (e) {
+            console.error("Failed to get AI recommendations:", e);
+            setError("No se pudieron cargar las recomendaciones en este momento.");
+        } finally {
+            setIsLoading(false);
         }
-        // Keep history to a reasonable size
-        if (viewedProducts.length > 10) {
-            viewedProducts = viewedProducts.slice(viewedProducts.length - 10);
-        }
-        localStorage.setItem('viewingHistory', JSON.stringify(viewedProducts));
-
-        const cartProductIds = cart.items.map(item => item.product.id);
-
-        const aiResponse = await productRecommendations({
-          viewingHistory: viewedProducts,
-          cartContents: cartProductIds,
-        });
-        
-        const recommendedProductsData = aiResponse.recommendedProducts
-          .map(id => products.find(p => p.id === id))
-          .filter((p): p is Product => p !== undefined && p.id !== currentProductId)
-          // Limit to 4 unique recommendations
-          .slice(0, 4);
-
-        setRecommendations(recommendedProductsData);
-      } catch (e) {
-        console.error("Failed to get AI recommendations:", e);
-        setError("No se pudieron cargar las recomendaciones en este momento.");
-      } finally {
-        setIsLoading(false);
-      }
     };
 
     fetchRecommendations();
-  }, [currentProductId, cart.items]);
+  }, [currentProductId, cart.items, firestore]);
 
   if (isLoading) {
     return (
@@ -116,5 +128,3 @@ export function ProductRecommendations({ currentProductId }: { currentProductId:
     </div>
   );
 }
-
-    

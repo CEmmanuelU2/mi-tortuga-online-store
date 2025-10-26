@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -18,58 +19,29 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useUser, useAuth } from "@/firebase";
+import { useUser, useAuth, useFirestore, useCollection, useMemoFirebase } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { OrderTrackingDialog } from "@/components/order-tracking-dialog";
 import type { Order } from "@/lib/types";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
-
-const mockOrders: Order[] = [
-  {
-    id: "ORD-001",
-    date: "2024-05-20",
-    status: "Entregado",
-    total: 950.0,
-    trackingHistory: [
-        { status: "Pedido Realizado", date: "2024-05-18", time: "08:15 am", description: "El pago fue aprobado y el pedido fue creado." },
-        { status: "Pedido Empacado", date: "2024-05-18", time: "02:30 pm", description: "Tus artículos han sido empacados y están listos para ser enviados." },
-        { status: "Enviado", date: "2024-05-19", time: "09:00 am", description: "El paquete fue recogido por Cargo Expreso." },
-        { status: "En Centro de Distribución", date: "2024-05-19", time: "06:45 pm", description: "El paquete ha llegado al centro de distribución de Guatemala." },
-        { status: "En Ruta de Entrega", date: "2024-05-20", time: "08:10 am", description: "El paquete está en camino a tu dirección." },
-        { status: "Entregado", date: "2024-05-20", time: "11:48 am", description: "Paquete entregado exitosamente." },
-    ]
-  },
-  {
-    id: "ORD-002",
-    date: "2024-06-10",
-    status: "Enviado",
-    total: 450.0,
-     trackingHistory: [
-        { status: "Pedido Realizado", date: "2024-06-09", time: "10:00 am", description: "El pago fue aprobado." },
-        { status: "Pedido Empacado", date: "2024-06-09", time: "04:00 pm", description: "Listo para envío." },
-        { status: "Enviado", date: "2024-06-10", time: "11:00 am", description: "Paquete en manos de Guatex." },
-    ]
-  },
-  {
-    id: "ORD-003",
-    date: "2024-06-12",
-    status: "Procesando",
-    total: 1650.00,
-    trackingHistory: [
-        { status: "Pedido Realizado", date: "2024-06-12", time: "01:20 pm", description: "El pedido se pagó correctamente. Estamos preparando todo." },
-    ]
-  },
-];
-
+import { collection, query, where } from "firebase/firestore";
 
 export default function AccountPage() {
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
+  const firestore = useFirestore();
   const router = useRouter();
 
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+
+  const userOrdersQuery = useMemoFirebase(() => {
+    if (!firestore || !user) return null;
+    return query(collection(firestore, 'users', user.uid, 'orders'));
+  }, [firestore, user]);
+
+  const { data: orders, isLoading: isLoadingOrders } = useCollection<Order>(userOrdersQuery);
 
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -84,14 +56,18 @@ export default function AccountPage() {
     }
   };
   
-  if (isUserLoading || !user) {
+  if (isUserLoading || isLoadingOrders) {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12 text-center">
+        <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
         <p>Cargando perfil...</p>
       </div>
     );
   }
 
+  if (!user) {
+    return null; // Redirect is handled by useEffect
+  }
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-12">
@@ -123,47 +99,56 @@ export default function AccountPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Pedido ID</TableHead>
-                    <TableHead>Fecha</TableHead>
-                    <TableHead>Estado</TableHead>
-                    <TableHead className="text-right">Total</TableHead>
-                    <TableHead className="text-right">Acciones</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {mockOrders.map((order) => (
-                    <TableRow key={order.id}>
-                      <TableCell className="font-medium">{order.id}</TableCell>
-                      <TableCell>{new Date(order.date).toLocaleDateString('es-GT', { year: 'numeric', month: 'long', day: 'numeric' })}</TableCell>
-                      <TableCell>
-                        <Badge
-                          variant={
-                            order.status === "Entregado"
-                              ? "default"
-                              : order.status === "Enviado"
-                              ? "secondary"
-                              : "outline"
-                          }
-                          className={order.status === 'Entregado' ? 'bg-green-100 text-green-800' : ''}
-                        >
-                          {order.status}
-                        </Badge>
-                      </TableCell>
-                      <TableCell className="text-right">
-                        Q{order.total.toFixed(2)}
-                      </TableCell>
-                       <TableCell className="text-right">
-                        <Button variant="ghost" size="sm" onClick={() => setSelectedOrder(order)}>
-                            Rastrear
-                        </Button>
-                      </TableCell>
+             {orders && orders.length > 0 ? (
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Pedido ID</TableHead>
+                      <TableHead>Fecha</TableHead>
+                      <TableHead>Estado</TableHead>
+                      <TableHead className="text-right">Total</TableHead>
+                      <TableHead className="text-right">Acciones</TableHead>
                     </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+                  </TableHeader>
+                  <TableBody>
+                    {orders.map((order) => (
+                      <TableRow key={order.id}>
+                        <TableCell className="font-medium">{order.id}</TableCell>
+                        <TableCell>{new Date(order.date).toLocaleDateString('es-GT', { year: 'numeric', month: 'long', day: 'numeric' })}</TableCell>
+                        <TableCell>
+                          <Badge
+                            variant={
+                              order.status === "Entregado"
+                                ? "default"
+                                : order.status === "Enviado"
+                                ? "secondary"
+                                : "outline"
+                            }
+                            className={order.status === 'Entregado' ? 'bg-green-100 text-green-800' : ''}
+                          >
+                            {order.status}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-right">
+                          Q{order.total.toFixed(2)}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <Button variant="ghost" size="sm" onClick={() => setSelectedOrder(order)}>
+                              Rastrear
+                          </Button>
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              ) : (
+                <div className="text-center py-10">
+                  <p className="text-muted-foreground">Aún no has realizado ningún pedido.</p>
+                  <Button asChild className="mt-4">
+                    <Link href="/products">Empezar a Comprar</Link>
+                  </Button>
+                </div>
+              )}
             </CardContent>
           </Card>
         </div>

@@ -1,50 +1,45 @@
-import { products } from "@/lib/data";
-import { notFound } from "next/navigation";
+
+'use client';
+
+import { notFound, useParams } from "next/navigation";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { ProductReviews } from "@/components/product-reviews";
 import { StarRating } from "@/components/star-rating";
 import { ProductImages } from "@/components/product-images";
 import { Separator } from "@/components/ui/separator";
 import { AddToCartButton } from "@/components/add-to-cart-button";
 import { ProductRecommendations } from "@/components/product-recommendations";
-import type { Metadata, ResolvingMetadata } from 'next'
- 
-type Props = {
-  params: { id: string }
-}
- 
-export async function generateMetadata(
-  { params }: Props,
-  parent: ResolvingMetadata
-): Promise<Metadata> {
-  const product = products.find((p) => p.id === params.id);
- 
-  if (!product) {
-    return {
-        title: "Producto No Encontrado",
-        description: "El producto solicitado no pudo ser encontrado.",
-    }
-  }
- 
-  return {
-    title: `${product.name} - Mi Tortuga Online`,
-    description: product.description,
-  }
-}
+import { useDoc, useFirestore, useMemoFirebase } from "@/firebase";
+import { doc } from "firebase/firestore";
+import type { Product } from "@/lib/types";
+import { Loader2 } from "lucide-react";
 
-export default function ProductDetailPage({
-  params,
-}: {
-  params: { id:string };
-}) {
-  const product = products.find((p) => p.id === params.id);
+
+export default function ProductDetailPage() {
+  const params = useParams();
+  const id = params.id as string;
+  const firestore = useFirestore();
+
+  const productRef = useMemoFirebase(() => {
+    if (!firestore || !id) return null;
+    return doc(firestore, 'products', id);
+  }, [firestore, id]);
+
+  const { data: product, isLoading } = useDoc<Product>(productRef);
+
+  if (isLoading) {
+    return (
+      <div className="container mx-auto px-4 py-8 md:py-12 text-center">
+        <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
+        <p>Cargando producto...</p>
+      </div>
+    );
+  }
 
   if (!product) {
     notFound();
