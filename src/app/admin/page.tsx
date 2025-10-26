@@ -72,8 +72,8 @@ export default function AdminPage() {
                 </CardHeader>
                 <CardContent>
                     <p className="text-muted-foreground mb-4">Gestiona los roles y permisos de los usuarios y administradores.</p>
-                     <Button asChild variant="outline" disabled>
-                        <Link href="#">Gestionar Usuarios</Link>
+                     <Button asChild variant="outline">
+                        <Link href="/admin/users">Gestionar Usuarios</Link>
                     </Button>
                 </CardContent>
             </Card>
