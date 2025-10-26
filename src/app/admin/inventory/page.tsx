@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useUser, useFirestore } from "@/firebase";
+import { useUser, useFirestore, addDocumentNonBlocking } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -30,22 +30,23 @@ export default function AdminInventoryPage() {
       if (!firestore) return;
 
       const productsCollectionRef = collection(firestore, 'products');
-      try {
-        const snapshot = await getDocs(productsCollectionRef);
+      const snapshot = await getDocs(productsCollectionRef);
+      
+      if (snapshot.empty) {
+        console.log('Seeding database with initial products...');
+        const batch = writeBatch(firestore);
+        mockProducts.forEach(product => {
+          const productRef = doc(productsCollectionRef, product.id);
+          batch.set(productRef, product);
+        });
         
-        if (snapshot.empty) {
-          console.log('Seeding database with initial products...');
-          const batch = writeBatch(firestore);
-          mockProducts.forEach(product => {
-            const productRef = doc(productsCollectionRef, product.id);
-            batch.set(productRef, product);
-          });
-          await batch.commit();
-          console.log('Seeding process completed successfully.');
-          // Optionally trigger a re-fetch or state update if needed, but useCollection should handle it.
-        }
-      } catch (error) {
-        console.error("Error checking or seeding database:", error);
+        // Use a non-blocking write with proper error handling
+        batch.commit().catch(error => {
+          console.error("Error seeding database:", error);
+          // The global error handler will catch permission errors
+        });
+
+        console.log('Seeding process initiated.');
       }
     };
 

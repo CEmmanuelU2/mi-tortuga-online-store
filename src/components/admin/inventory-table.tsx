@@ -35,7 +35,7 @@ import Image from "next/image";
 import type { Product } from "@/lib/types";
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { useCollection, useFirestore, useMemoFirebase, setDocumentNonBlocking, deleteDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase';
 import { collection, deleteDoc, doc, updateDoc } from 'firebase/firestore';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 
@@ -64,15 +64,14 @@ export function InventoryTable() {
     if (action === 'archive' || action === 'restore') {
         const newStatus = action === 'archive' ? 'archived' : 'active';
         const productRef = doc(firestore, "products", product.id);
-        try {
-            await updateDoc(productRef, { status: newStatus });
-            toast({
-                title: `Producto ${newStatus === 'archived' ? 'Archivado' : 'Restaurado'}`,
-                description: `El producto "${product.name}" ha sido ${newStatus === 'archived' ? 'archivado' : 'restaurado'}.`,
-            });
-        } catch (e) {
-             toast({ variant: 'destructive', title: 'Error', description: 'No se pudo actualizar el producto.'})
-        }
+        
+        updateDocumentNonBlocking(productRef, { status: newStatus });
+        
+        toast({
+            title: `Producto ${newStatus === 'archived' ? 'Archivado' : 'Restaurado'}`,
+            description: `El producto "${product.name}" ha sido ${newStatus === 'archived' ? 'archivado' : 'restaurado'}.`,
+        });
+
     } else {
         setActionToConfirm({ product, action });
     }
@@ -85,15 +84,11 @@ export function InventoryTable() {
 
     if (action === 'delete') {
       const productRef = doc(firestore, "products", product.id);
-      try {
-        await deleteDoc(productRef);
-        toast({
-            title: "Producto Eliminado",
-            description: `El producto "${product.name}" ha sido eliminado permanentemente.`,
-        });
-      } catch(e) {
-          toast({ variant: 'destructive', title: 'Error', description: 'No se pudo eliminar el producto.'})
-      }
+      deleteDocumentNonBlocking(productRef);
+      toast({
+          title: "Producto Eliminado",
+          description: `El producto "${product.name}" ha sido eliminado permanentemente.`,
+      });
     }
     
     setActionToConfirm(null);
