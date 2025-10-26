@@ -2,19 +2,48 @@
 
 'use client';
 
-import { useUser } from "@/firebase";
+import { useUser, useFirestore, setDocumentNonBlocking } from "@/firebase";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { InventoryTable } from "@/components/admin/inventory-table";
 import { PlusCircle } from "lucide-react";
+import { collection, doc, getDocs } from "firebase/firestore";
+import { products as mockProducts } from "@/lib/data";
 
 const adminEmail = "mitortugaadmin@gmail.com";
 
 export default function AdminInventoryPage() {
   const { user, isUserLoading } = useUser();
   const router = useRouter();
+  const firestore = useFirestore();
+  const [isSeeding, setIsSeeding] = useState(false);
+
+  useEffect(() => {
+    const seedDatabase = async () => {
+        if (!firestore) return;
+        setIsSeeding(true);
+        const productsCollection = collection(firestore, 'products');
+        const snapshot = await getDocs(productsCollection);
+        if (snapshot.empty) {
+            console.log('Seeding database with initial products...');
+            const seedPromises = mockProducts.map(product => {
+                const productRef = doc(productsCollection, product.id);
+                // Use a non-blocking set to avoid waiting for each doc
+                setDocumentNonBlocking(productRef, product, { merge: true });
+            });
+            // We don't need to await all promises here, as the useCollection hook will update the UI
+            console.log('Seeding process initiated.');
+        } else {
+             console.log('Database already contains products.');
+        }
+        setIsSeeding(false);
+    };
+
+    seedDatabase();
+  }, [firestore]);
+
 
   useEffect(() => {
     if (!isUserLoading && (!user || user.email !== adminEmail)) {
@@ -22,7 +51,7 @@ export default function AdminInventoryPage() {
     }
   }, [user, isUserLoading, router]);
 
-  if (isUserLoading || !user) {
+  if (isUserLoading || !user || isSeeding) {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12 text-center">
         <p>Cargando...</p>
