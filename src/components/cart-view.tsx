@@ -8,18 +8,13 @@ import Image from 'next/image';
 import { Separator } from './ui/separator';
 import { ScrollArea } from './ui/scroll-area';
 import { CartItemControls } from './cart-item-controls';
-import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { Loader2 } from 'lucide-react';
 
 export function CartView() {
-  const { cart } = useCart();
-  const [isClient, setIsClient] = useState(false);
+  const { cart, isCartReady } = useCart();
   const pathname = usePathname();
   
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
   const subtotal = cart.items.reduce(
     (acc, item) => acc + item.product.price * item.quantity,
     0
@@ -27,11 +22,12 @@ export function CartView() {
 
   const isCheckoutPage = pathname === '/checkout';
   
-  if (!isClient) {
+  if (!isCartReady) {
     return (
        <div className="flex flex-col h-full">
          <div className="flex-1 flex items-center justify-center">
-          <p className="text-muted-foreground">Cargando carrito...</p>
+            <Loader2 className="h-6 w-6 animate-spin mr-2" />
+            <p className="text-muted-foreground">Cargando carrito...</p>
         </div>
       </div>
     )

@@ -1,7 +1,7 @@
 'use client';
 
 import type { Product, CartItem } from '@/lib/types';
-import React, { createContext, useReducer, useEffect, ReactNode } from 'react';
+import React, { createContext, useReducer, useEffect, ReactNode, useState } from 'react';
 
 type CartState = {
   items: CartItem[];
@@ -67,6 +67,7 @@ const cartReducer = (state: CartState, action: CartAction): CartState => {
 
 type CartContextType = {
   cart: CartState;
+  isCartReady: boolean;
   addToCart: (product: Product, quantity: number) => void;
   removeFromCart: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
@@ -77,10 +78,9 @@ export const CartContext = createContext<CartContextType | undefined>(undefined)
 
 export const CartProvider = ({ children }: { children: ReactNode }) => {
   const [cart, dispatch] = useReducer(cartReducer, { items: [] });
-  const [isClient, setIsClient] = React.useState(false);
+  const [isCartReady, setIsCartReady] = useState(false);
 
   useEffect(() => {
-    setIsClient(true);
     try {
       const storedCart = localStorage.getItem('cart');
       if (storedCart) {
@@ -90,13 +90,14 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         console.error("Failed to parse cart from localStorage", error);
         localStorage.removeItem('cart');
     }
+    setIsCartReady(true);
   }, []);
 
   useEffect(() => {
-    if (isClient) {
+    if (isCartReady) {
       localStorage.setItem('cart', JSON.stringify(cart.items));
     }
-  }, [cart.items, isClient]);
+  }, [cart.items, isCartReady]);
 
   const addToCart = (product: Product, quantity: number) => {
     dispatch({ type: 'ADD_TO_CART', payload: { product, quantity } });
@@ -114,9 +115,7 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     dispatch({ type: 'CLEAR_CART' });
   };
 
-  const value = { cart, addToCart, removeFromCart, updateQuantity, clearCart };
-  
-  if (!isClient) return null;
+  const value = { cart, isCartReady, addToCart, removeFromCart, updateQuantity, clearCart };
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 };

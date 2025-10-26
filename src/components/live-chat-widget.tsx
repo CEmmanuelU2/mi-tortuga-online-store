@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Popover,
@@ -12,7 +12,6 @@ import { Input } from '@/components/ui/input';
 import { MessageSquare, Send, Bot } from 'lucide-react';
 import { ScrollArea } from './ui/scroll-area';
 import { Avatar, AvatarFallback } from './ui/avatar';
-import { AnimatePresence, motion } from 'framer-motion';
 
 type Message = {
   text: string;
@@ -21,6 +20,7 @@ type Message = {
 
 export function LiveChatWidget() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isClient, setIsClient] = useState(false);
   const [messages, setMessages] = useState<Message[]>([
     {
       text: '¡Hola! ¿Cómo podemos ayudarte hoy?',
@@ -28,6 +28,11 @@ export function LiveChatWidget() {
     },
   ]);
   const [inputValue, setInputValue] = useState('');
+
+  useEffect(() => {
+    // This ensures the component only renders on the client
+    setIsClient(true);
+  }, []);
 
   const handleSendMessage = (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,6 +50,11 @@ export function LiveChatWidget() {
       setMessages((prev) => [...prev, botResponse]);
     }, 1500);
   };
+  
+  // Do not render anything on the server
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
@@ -68,13 +78,9 @@ export function LiveChatWidget() {
         </div>
         <ScrollArea className="flex-1 p-4">
           <div className="space-y-4">
-            <AnimatePresence>
               {messages.map((message, index) => (
-                <motion.div
+                <div
                   key={index}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.3 }}
                   className={`flex items-end gap-2 ${
                     message.sender === 'user' ? 'justify-end' : 'justify-start'
                   }`}
@@ -95,9 +101,8 @@ export function LiveChatWidget() {
                   >
                     {message.text}
                   </div>
-                </motion.div>
+                </div>
               ))}
-            </AnimatePresence>
           </div>
         </ScrollArea>
         <form
@@ -118,4 +123,3 @@ export function LiveChatWidget() {
     </Popover>
   );
 }
-
