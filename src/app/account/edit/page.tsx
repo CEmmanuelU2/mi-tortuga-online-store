@@ -4,7 +4,6 @@ import { EditProfileForm } from "@/components/edit-profile-form";
 import { useUser } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { Metadata } from "next";
 
 export default function EditAccountPage() {
   const { user, isUserLoading } = useUser();
