@@ -11,6 +11,7 @@ import {
   SetOptions,
   Firestore,
   writeBatch,
+  WriteBatch,
 } from 'firebase/firestore';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
@@ -86,21 +87,20 @@ export function deleteDocumentNonBlocking(firestore: Firestore, docRef: Document
 /**
  * Initiates a batch write operation. It does not block and handles errors globally.
  */
-export function commitBatchNonBlocking(firestore: Firestore, batch: ReturnType<typeof writeBatch>) {
+export function commitBatchNonBlocking(firestore: Firestore, batch: WriteBatch) {
     batch.commit()
         .catch(error => {
-            // Note: Batch writes don't provide document-specific error details in the catch block.
-            // A generic permission error for batch operations might be the best we can do.
-            console.error("Batch write failed:", error);
-            // We can't create a specific FirestorePermissionError without knowing which operation failed.
-            // A more generic error or logging is appropriate here.
-             errorEmitter.emit(
-                'permission-error',
-                // This is a generic error as we don't know the exact path/operation
-                new FirestorePermissionError({
-                    path: `BATCH_OPERATION_ON_${firestore.app.options.projectId}`,
-                    operation: 'write'
-                })
-            );
+            // Batch writes fail transactionally. We don't know which specific document failed,
+            // but we can create a generic error for the batch operation itself.
+            // This is useful for debugging security rules for batch writes.
+            const permissionError = new FirestorePermissionError({
+                path: `BATCH_OPERATION_ON_${firestore.app.options.projectId}`,
+                operation: 'write'
+            });
+            
+            console.error("Batch write failed, likely due to security rules:", permissionError.message);
+            
+            // Emit the detailed error for the development overlay to catch.
+            errorEmitter.emit('permission-error', permissionError);
         });
 }
