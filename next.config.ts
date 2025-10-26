@@ -30,6 +30,13 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  experimental: {
+    // This is to allow the Next.js dev server to be accessible from the
+    // cloud workstation's proxy.
+    allowedDevOrigins: [
+      'https://*.cloudworkstations.dev',
+    ]
+  }
 };
 
 export default nextConfig;
