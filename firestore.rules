@@ -1,51 +1,13 @@
-/**
- * @file Firestore Security Rules for Mi Tortuga Online.
- *
- * @core_philosophy This ruleset enforces a strict user-ownership model for user-specific data
- * and allows public read access for product catalogs and categories.  Admin roles are not explicitly
- * defined in this version, so administrative actions are disallowed.
- *
- * @data_structure
- * - `/users/{userId}`: Stores individual user profiles, accessible only by the user themselves.
- * - `/products/{productId}`: Stores product details, publicly readable.
- * - `/users/{userId}/orders/{orderId}`: Stores order information for a specific user, accessible only by the user.
- * - `/orders/{orderId}/orderItems/{orderItemId}`: Stores order items within an order, accessible only by the user who owns the order.
- * - `/categories/{categoryId}`: Stores product categories, publicly readable.
- * - `/reviews/{reviewId}`: Stores product reviews, access not defined.
- * - `/shipments/{shipmentId}`: Stores shipment information for an order, access not defined.
- *
- * @key_security_decisions
- * - Users can only access their own profile data and orders.
- * - Product and category data is publicly readable.
- * - Listing of all users is disallowed.
- * - The rules default to the most secure posture for ambiguous relationships (owner-only).
- *
- * @denormalization_for_authorization
- * - Orders: Include `userId` directly on the order document to avoid needing to query user information.
- * - Reviews: Include `userId` and `productId` directly on the review document to simplify validation and avoid extra reads.
- *
- * @structural_segregation User-specific data is stored under the `/users/{userId}` path, clearly separating user information.
- */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Allows a user to read and write their own user profile.
+     * @description Protects user profiles, allowing only the user to read and write their own data.
      * @path /users/{userId}
-     * @allow (create) User with ID 'user123' can create their profile.
-     *   request.auth.uid == 'user123'
-     *   request.resource.data.id == 'user123'
-     * @allow (get, update, delete) User with ID 'user123' can read, update and delete their profile.
-     *   request.auth.uid == 'user123'
-     *   resource.data.id == 'user123'
-     * @deny (create) User with ID 'user456' cannot create a profile for 'user123'.
-     *   request.auth.uid == 'user456'
-     *   request.resource.data.id == 'user123'
-     * @deny (get, update, delete) User with ID 'user456' cannot read, update, or delete the profile of 'user123'.
-     *   request.auth.uid == 'user456'
-     *   resource.data.id == 'user123'
-     * @principle Enforces document ownership for writes.
+     * @allow (create, update, get, list, delete) User with ID 'user123' can create, update, get, and delete their own profile.
+     * @deny (create, update, get, list, delete) User with ID 'user456' cannot access 'user123' profile.
+     * @principle Enforces document ownership for all operations.
      */
     match /users/{userId} {
       function isSignedIn() {
@@ -56,22 +18,19 @@ service cloud.firestore {
         return request.auth.uid == userId;
       }
 
-      function isExistingOwner(userId) {
-        return isOwner(userId) && exists(resource);
-      }
-      allow get: if isOwner(userId);
+      allow get: if isSignedIn() && isOwner(userId);
       allow list: if false;
-      allow create: if isOwner(userId) && request.resource.data.id == request.auth.uid;
-      allow update: if isExistingOwner(userId) && request.resource.data.id == request.auth.uid;
-      allow delete: if isExistingOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isOwner(userId);
+      allow delete: if isSignedIn() && isOwner(userId);
     }
 
     /**
-     * @description Allows anyone to read product information.
+     * @description Allows public read access to product information.
      * @path /products/{productId}
-     * @allow (get, list) Any user can read product information.
-     * @deny (create, update, delete) No one can create, update, or delete product information.
-     * @principle Allows public read access to product data.
+     * @allow (get, list) Any user (authenticated or not) can read product information.
+     * @deny (create, update, delete) No user can create, update, or delete product information without additional checks.
+     * @principle Allows public read access while restricting write access.
      */
     match /products/{productId} {
       allow get: if true;
@@ -82,21 +41,11 @@ service cloud.firestore {
     }
 
     /**
-     * @description Allows a user to manage their own orders.
+     * @description Protects order information for a specific user, allowing only the user to access their own orders.
      * @path /users/{userId}/orders/{orderId}
-     * @allow (create) User 'user123' can create an order for themselves.
-     *   request.auth.uid == 'user123'
-     *   request.resource.data.userId == 'user123'
-     * @allow (get, update, delete) User 'user123' can read, update, or delete their own order.
-     *   request.auth.uid == 'user123'
-     *   resource.data.userId == 'user123'
-     * @deny (create) User 'user456' cannot create an order for 'user123'.
-     *   request.auth.uid == 'user456'
-     *   request.resource.data.userId == 'user123'
-     * @deny (get, update, delete) User 'user456' cannot read, update, or delete the order of 'user123'.
-     *   request.auth.uid == 'user456'
-     *   resource.data.userId == 'user123'
-     * @principle Enforces document ownership.
+     * @allow (create, update, get, list, delete) User with ID 'user123' can create, update, get, and delete their own order.
+     * @deny (create, update, get, list, delete) User with ID 'user456' cannot access 'user123' order.
+     * @principle Enforces document ownership for all operations.
      */
     match /users/{userId}/orders/{orderId} {
       function isSignedIn() {
@@ -107,49 +56,39 @@ service cloud.firestore {
         return request.auth.uid == userId;
       }
 
-      function isExistingOwner(userId) {
-        return isOwner(userId) && exists(resource);
-      }
-      allow get: if isOwner(userId);
-      allow list: if isOwner(userId);
-      allow create: if isOwner(userId) && request.resource.data.userId == request.auth.uid;
-      allow update: if isExistingOwner(userId) && request.resource.data.userId == request.auth.uid;
-      allow delete: if isExistingOwner(userId);
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isOwner(userId);
+      allow delete: if isSignedIn() && isOwner(userId);
     }
 
     /**
-     * @description Allows a user to access order items within their own order.
+     * @description Protects order items within a specific order, allowing only the user who owns the parent order to access them.
      * @path /orders/{orderId}/orderItems/{orderItemId}
-     * @allow (get, list) User can read order items if they own the parent order (check with get()).
-     * @allow (create, update, delete) User can create, update or delete order items if they own the parent order (check with get()).
-     * @deny (get, list, create, update, delete) User cannot access order items if they do not own the parent order.
-     * @principle Enforces that only the owner of an order can access the order items.
+     * @allow (get, list) User with ID 'user123' can read order items for their order.
+     * @deny (create, update, delete) No user can create, update, or delete order items.
+     * @principle Enforces document ownership based on the parent order.
      */
-    match /orders/{orderId}/orderItems/{orderItemId} {
-          function isSignedIn() {
-        return request.auth != null;
-      }
+    match /users/{userId}/orders/{orderId}/orderItems/{orderItemId} {
 
-      function isOrderOwner(orderId) {
-              return get(/databases/$(database)/documents/users/$(request.auth.uid)/orders/$(orderId)).data.userId == request.auth.uid;
-      }
-           function isExistingOrderOwner(orderId) {
-        return isOrderOwner(orderId) && exists(resource);
-      }
+        function isSignedIn() {
+          return request.auth != null;
+        }
 
-      allow get: if isOrderOwner(orderId);
-      allow list: if isOrderOwner(orderId);
-      allow create: if isOrderOwner(orderId);
-      allow update: if isExistingOrderOwner(orderId);
-      allow delete: if isExistingOrderOwner(orderId);
+      allow get: if isSignedIn() && request.auth.uid == userId;
+      allow list: if false; // Listing at this level not intended.
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows anyone to read category information.
+     * @description Allows public read access to category information.
      * @path /categories/{categoryId}
      * @allow (get, list) Any user can read category information.
-     * @deny (create, update, delete) No one can create, update, or delete category information.
-     * @principle Allows public read access to category data.
+     * @deny (create, update, delete) No user can create, update, or delete category information.
+     * @principle Allows public read access while restricting write access.
      */
     match /categories/{categoryId} {
       allow get: if true;
@@ -160,49 +99,59 @@ service cloud.firestore {
     }
 
     /**
-     * @description  Stores product reviews. Includes denormalized 'userId' and 'productId' fields.
+     * @description Protects product reviews, allowing only the user who created the review to update or delete it.
+     *              Allows anyone to read reviews.
      * @path /reviews/{reviewId}
-     * @allow (get) Any user can read a review.
-     * @allow (list) Any user can list the reviews.
-     * @allow (create) Any authenticated user can create a review.
-     * @allow (update) Only the owner can update a review.
-     * @allow (delete) Only the owner can delete a review.
-     * @principle Allow authenticated users to create reviews.
+     * @allow (get, list) Any user can read reviews.
+     * @allow (create) User with ID 'user123' can create a review.
+     * @deny (update, delete) User with ID 'user456' cannot update or delete 'user123' review.
+     * @principle Enforces document ownership for updates and deletes, allows public read access.
      */
     match /reviews/{reviewId} {
-        function isSignedIn() {
+      function isSignedIn() {
         return request.auth != null;
       }
 
-      function isOwner(reviewUserId) {
-        return request.auth.uid == reviewUserId;
+      function isOwner(userId) {
+        return request.auth.uid == userId;
       }
-     function isExistingOwner(reviewUserId) {
-        return isOwner(reviewUserId) && exists(resource);
+
+      function isReviewOwner() {
+        return request.auth.uid == resource.data.userId;
       }
+
+        function isExistingReviewOwner() {
+        return isReviewOwner() && resource != null;
+      }
+
       allow get: if true;
       allow list: if true;
-      allow create: if isSignedIn(); // any authenticated user can create a review
-      allow update: if isExistingOwner(resource.data.userId); // only the owner can update the review
-      allow delete: if isExistingOwner(resource.data.userId); // only the owner can delete the review
+      allow create: if isSignedIn();
+      allow update: if isSignedIn() && isReviewOwner();
+      allow delete: if isSignedIn() && isReviewOwner();
     }
 
-        /**
-     * @description Stores shipment information for an order.
-     * @path /shipments/{shipmentId}
-     * @allow (get) Anyone can get shipment information.
-     * @allow (list) Anyone can list shipment information.
-     * @allow (create) No one can create shipment information.
-     * @allow (update) No one can update shipment information.
-     * @allow (delete) No one can delete shipment information.
-     * @principle No one can create or edit shipment information.
-     */
-     match /shipments/{shipmentId} {
-      allow get: if true;
-      allow list: if true;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+     /**
+      * @description Protects shipment information for an order. Only accessible to administrators.
+      * @path /shipments/{shipmentId}
+      * @allow (get, list) Administrators can read shipment information.
+      * @deny (create, update, delete) Regular users cannot create, update, or delete shipment information.
+      * @principle Restricts access to shipment data to authorized personnel only.
+      */
+    match /shipments/{shipmentId} {
+        function isSignedIn() {
+          return request.auth != null;
+        }
+
+        function isAdmin() {
+          return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+        }
+
+      allow get: if isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
     }
   }
 }

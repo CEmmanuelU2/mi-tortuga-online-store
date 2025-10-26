@@ -3,7 +3,7 @@
 
 import { useUser, useFirestore, commitBatchNonBlocking } from "@/firebase";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { InventoryTable } from "@/components/admin/inventory-table";
@@ -33,7 +33,7 @@ export default function AdminInventoryPage() {
       const snapshot = await getDocs(productsCollectionRef);
       
       if (snapshot.empty) {
-        console.log('Seeding database with initial products...');
+        console.log('La base de datos está vacía. Cargando productos iniciales...');
         const batch = writeBatch(firestore);
         mockProducts.forEach(product => {
           const productRef = doc(productsCollectionRef, product.id);
@@ -41,15 +41,17 @@ export default function AdminInventoryPage() {
         });
         
         commitBatchNonBlocking(firestore, batch);
-        console.log('Seeding process initiated in the background.');
+        console.log('Proceso de carga iniciado en segundo plano.');
+      } else {
+        console.log('La base de datos ya contiene productos. No se requiere carga inicial.');
       }
     };
 
-    seedDatabase();
+    seedDatabase().catch(console.error);
   }, [firestore]);
 
 
-  if (isUserLoading || !user) {
+  if (isUserLoading) {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12 text-center">
         <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
@@ -58,7 +60,7 @@ export default function AdminInventoryPage() {
     );
   }
 
-  if (user.email !== adminEmail) {
+  if (!user || user.email !== adminEmail) {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12 text-center">
         <h1 className="text-3xl font-bold">Acceso Denegado</h1>

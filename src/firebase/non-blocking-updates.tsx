@@ -92,13 +92,10 @@ export function commitBatchNonBlocking(firestore: Firestore, batch: WriteBatch) 
         .catch(error => {
             // Batch writes fail transactionally. We don't know which specific document failed,
             // but we can create a generic error for the batch operation itself.
-            // This is useful for debugging security rules for batch writes.
             const permissionError = new FirestorePermissionError({
                 path: `BATCH_OPERATION_ON_${firestore.app.options.projectId}`,
                 operation: 'write'
             });
-            
-            console.error("Batch write failed, likely due to security rules:", permissionError.message);
             
             // Emit the detailed error for the development overlay to catch.
             errorEmitter.emit('permission-error', permissionError);
