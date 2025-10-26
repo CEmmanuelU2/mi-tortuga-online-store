@@ -25,6 +25,16 @@ export type Product = {
   }[];
 };
 
+export type UserProfile = {
+  uid: string;
+  displayName: string | null;
+  email: string | null;
+  photoURL: string | null;
+  providerId: string;
+  createdAt: string;
+  status: 'active' | 'archived';
+}
+
 export type CartItem = {
   product: Product;
   quantity: number;
