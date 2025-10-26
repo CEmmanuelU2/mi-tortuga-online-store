@@ -102,8 +102,8 @@ export default function AdminPage() {
                 </CardHeader>
                 <CardContent>
                     <p className="text-muted-foreground mb-4">Visualiza las estadísticas de ventas y rendimiento.</p>
-                     <Button asChild variant="outline" disabled>
-                        <Link href="#">Ver Reportes</Link>
+                     <Button asChild variant="outline">
+                        <Link href="/admin/reports">Ver Reportes</Link>
                     </Button>
                 </CardContent>
             </Card>
