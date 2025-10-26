@@ -12,7 +12,7 @@ import type { Order } from "@/lib/types";
 import { DollarSign, Package, BarChart3, Loader2, AlertCircle } from "lucide-react";
 import { format, parseISO } from 'date-fns';
 import { es } from 'date-fns/locale';
-import { collection } from "firebase/firestore";
+import { collection, query, orderBy } from "firebase/firestore";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const adminEmail = "mitortugaadmin@gmail.com";
@@ -41,11 +41,7 @@ export default function AdminReportsPage() {
 
   const ordersCollection = useMemoFirebase(() => {
     if (!firestore) return null;
-    // This query is broad. For a real app, you might want to query a dedicated 'orders' collection
-    // and use security rules to protect it. For now, we assume orders are accessible.
-    // As per backend.json, orders are nested. This is a simplification for reporting.
-    // Let's assume a top-level 'orders' collection for reporting purposes.
-    return collection(firestore, 'orders');
+    return query(collection(firestore, 'orders'), orderBy('date', 'desc'));
   }, [firestore]);
 
   const { data: orders, isLoading: isLoadingOrders, error: ordersError } = useCollection<Order>(ordersCollection);
@@ -65,7 +61,7 @@ export default function AdminReportsPage() {
     );
   }
 
-  if (user.email !== adminEmail) {
+  if (user?.email !== adminEmail) {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12 text-center">
         <h1 className="text-3xl font-bold">Acceso Denegado</h1>
@@ -84,7 +80,7 @@ export default function AdminReportsPage() {
             <AlertCircle className="h-4 w-4" />
             <AlertTitle>Error al Cargar Reportes</AlertTitle>
             <AlertDescription>
-                No se pudieron cargar los datos de los pedidos. Revisa las reglas de seguridad de Firestore.
+                No se pudieron cargar los datos de los pedidos. Es posible que no tengas permisos para leer la colección 'orders'. Revisa las reglas de seguridad de Firestore.
             </AlertDescription>
          </Alert>
        </div>
@@ -161,7 +157,7 @@ export default function AdminReportsPage() {
             <CardContent className="p-10 text-center">
                 <BarChart3 className="h-12 w-12 mx-auto text-muted-foreground" />
                 <h3 className="mt-4 text-xl font-semibold">Sin datos de ventas</h3>
-                <p className="text-muted-foreground mt-1">Aún no se han registrado pedidos.</p>
+                <p className="text-muted-foreground mt-1">Aún no se han registrado pedidos. ¡Realiza una compra de prueba!</p>
             </CardContent>
         </Card>
        )}

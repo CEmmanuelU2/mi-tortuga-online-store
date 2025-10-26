@@ -27,17 +27,17 @@ import { VisaIcon } from "./icons/visa";
 import { MastercardIcon } from "./icons/mastercard";
 import { AmexIcon } from "./icons/amex";
 import { PaypalIcon } from "./icons/paypal";
-import { useUser, useFirestore, useMemoFirebase } from "@/firebase";
+import { useUser, useFirestore, useMemoFirebase, setDocumentNonBlocking, addDocumentNonBlocking } from "@/firebase";
 import { useEffect, useState } from "react";
 import { RadioGroup, RadioGroupItem } from "./ui/radio-group";
 import { Calendar } from "./ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { es } from "date-fns/locale";
 import { Separator } from "./ui/separator";
-import { doc, getDoc } from "firebase/firestore";
+import { doc, getDoc, collection } from "firebase/firestore";
 import {
   Select,
   SelectContent,
@@ -153,15 +153,53 @@ export function CheckoutForm() {
 
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    const finalOrder = { ...values, subtotal, shippingCost: finalShippingCost, total };
-    console.log("Simulando pago con valores:", finalOrder);
-    toast({
-      title: "Procesando Pago...",
-      description: "Por favor espera mientras procesamos tu pago.",
-    });
+    if (!firestore || !user) return;
     
-    // Simulate API call
+    toast({
+      title: "Procesando Pedido...",
+      description: "Por favor espera mientras confirmamos tu orden.",
+    });
+
+    // Simulate payment processing
     setTimeout(() => {
+        const orderId = `ORD-${Date.now()}`;
+        const orderData = {
+          id: orderId,
+          userId: user.uid,
+          date: new Date().toISOString(),
+          status: 'Procesando',
+          total: total,
+          items: cart.items.map(item => ({
+            productId: item.product.id,
+            name: item.product.name,
+            quantity: item.quantity,
+            price: item.product.price,
+          })),
+          shippingInfo: {
+            name: values.name,
+            address: values.address,
+            departamento: values.departamento,
+            municipio: values.municipio,
+            postalCode: values.postalCode,
+          },
+          trackingHistory: [
+              {
+                status: 'Procesando',
+                date: new Date().toISOString(),
+                time: new Date().toLocaleTimeString('es-GT'),
+                description: 'Tu pedido ha sido recibido y está siendo procesado.',
+              },
+          ],
+        };
+
+        // Save order to the user's subcollection
+        const userOrderRef = doc(firestore, 'users', user.uid, 'orders', orderId);
+        setDocumentNonBlocking(firestore, userOrderRef, orderData);
+
+        // Save a copy to the top-level orders collection for reporting
+        const reportOrderRef = doc(firestore, 'orders', orderId);
+        setDocumentNonBlocking(firestore, reportOrderRef, orderData);
+
         clearCart();
         router.push("/checkout/success");
     }, 2000);
@@ -234,7 +272,7 @@ export function CheckoutForm() {
                       <FormControl>
                         <SelectTrigger>
                           <SelectValue placeholder="Selecciona un municipio" />
-                        </SelectTrigger>
+                        </Trigger>
                       </FormControl>
                       <SelectContent>
                         {municipios.map((mun) => (
@@ -496,7 +534,7 @@ export function CheckoutForm() {
         </Card>
 
         <Button type="submit" size="lg" className="w-full bg-accent text-accent-foreground hover:bg-accent/90" disabled={form.formState.isSubmitting}>
-            {form.formState.isSubmitting ? 'Procesando...' : `Pagar Q${total.toFixed(2)}`}
+            {form.formState.isSubmitting ? <><Loader2 className="animate-spin" /> Procesando...</> : `Pagar Q${total.toFixed(2)}`}
         </Button>
       </form>
     </Form>
