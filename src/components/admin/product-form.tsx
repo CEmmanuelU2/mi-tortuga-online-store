@@ -178,7 +178,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
     
     const productRef = doc(firestore, "products", productId);
 
-    setDocumentNonBlocking(productRef, productData, { merge: true });
+    setDocumentNonBlocking(firestore, productRef, productData, { merge: true });
 
     toast({
       title: `Producto ${isEditMode ? 'Actualizado' : 'Creado'}`,

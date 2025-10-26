@@ -18,8 +18,8 @@ import { Switch } from '../ui/switch';
 import { Label } from '../ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '../ui/badge';
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
-import { collection, doc, updateDoc } from 'firebase/firestore';
+import { useCollection, useFirestore, useMemoFirebase, updateDocumentNonBlocking } from '@/firebase';
+import { collection, doc } from 'firebase/firestore';
 
 export function UsersTable() {
   const { toast } = useToast();
@@ -32,23 +32,16 @@ export function UsersTable() {
 
   const { data: users, isLoading, error } = useCollection<UserProfile>(usersCollection);
   
-  const handleRoleChange = async (userToUpdate: UserProfile, newRole: 'admin' | 'user') => {
+  const handleRoleChange = (userToUpdate: UserProfile, newRole: 'admin' | 'user') => {
     if (!firestore) return;
     const userRef = doc(firestore, 'users', userToUpdate.uid);
     
-    try {
-        await updateDoc(userRef, { role: newRole });
-        toast({
-            title: "Rol Actualizado",
-            description: `El rol de ${userToUpdate.displayName || userToUpdate.email} ha sido cambiado a ${newRole}.`,
-        });
-    } catch (e) {
-        toast({
-            variant: "destructive",
-            title: "Error",
-            description: "No se pudo actualizar el rol. Revisa las reglas de seguridad.",
-        });
-    }
+    updateDocumentNonBlocking(firestore, userRef, { role: newRole });
+
+    toast({
+        title: "Rol Actualizado",
+        description: `El rol de ${userToUpdate.displayName || userToUpdate.email} ha sido cambiado a ${newRole}.`,
+    });
   };
 
   if (isLoading) {
@@ -66,7 +59,7 @@ export function UsersTable() {
         <AlertCircle className="h-4 w-4" />
         <AlertTitle>Error de Permisos</AlertTitle>
         <AlertDescription>
-            No se pudieron cargar los usuarios. Revisa las reglas de seguridad de Firestore e inténtalo de nuevo.
+            {error.message || "No se pudieron cargar los usuarios. Revisa las reglas de seguridad de Firestore e inténtalo de nuevo."}
         </AlertDescription>
       </Alert>
     );

@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useUser, useFirestore, addDocumentNonBlocking } from "@/firebase";
+import { useUser, useFirestore, commitBatchNonBlocking } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
@@ -40,13 +40,9 @@ export default function AdminInventoryPage() {
           batch.set(productRef, product);
         });
         
-        // Use a non-blocking write with proper error handling
-        batch.commit().catch(error => {
-          console.error("Error seeding database:", error);
-          // The global error handler will catch permission errors
-        });
-
-        console.log('Seeding process initiated.');
+        // Use a non-blocking commit with proper error handling
+        commitBatchNonBlocking(firestore, batch);
+        console.log('Seeding process initiated in the background.');
       }
     };
 

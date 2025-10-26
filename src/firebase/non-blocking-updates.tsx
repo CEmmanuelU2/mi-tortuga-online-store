@@ -1,3 +1,4 @@
+
 'use client';
     
 import {
@@ -8,36 +9,35 @@ import {
   CollectionReference,
   DocumentReference,
   SetOptions,
+  Firestore,
+  writeBatch,
 } from 'firebase/firestore';
 import { errorEmitter } from '@/firebase/error-emitter';
-import {FirestorePermissionError} from '@/firebase/errors';
+import { FirestorePermissionError } from '@/firebase/errors';
 
 /**
- * Initiates a setDoc operation for a document reference.
- * Does NOT await the write operation internally.
+ * Initiates a setDoc operation. It does not block and handles errors globally.
  */
-export function setDocumentNonBlocking(docRef: DocumentReference, data: any, options: SetOptions) {
-  setDoc(docRef, data, options).catch(error => {
-    errorEmitter.emit(
-      'permission-error',
-      new FirestorePermissionError({
-        path: docRef.path,
-        operation: 'write', // or 'create'/'update' based on options
-        requestResourceData: data,
-      })
-    )
-  })
-  // Execution continues immediately
+export function setDocumentNonBlocking(firestore: Firestore, docRef: DocumentReference, data: any, options?: SetOptions) {
+  const operation = options && 'merge' in options ? 'update' : 'create';
+  setDoc(docRef, data, options || {})
+    .catch(error => {
+      errorEmitter.emit(
+        'permission-error',
+        new FirestorePermissionError({
+          path: docRef.path,
+          operation: operation,
+          requestResourceData: data,
+        })
+      )
+    });
 }
 
-
 /**
- * Initiates an addDoc operation for a collection reference.
- * Does NOT await the write operation internally.
- * Returns the Promise for the new doc ref, but typically not awaited by caller.
+ * Initiates an addDoc operation. It does not block and handles errors globally.
  */
-export function addDocumentNonBlocking(colRef: CollectionReference, data: any) {
-  const promise = addDoc(colRef, data)
+export function addDocumentNonBlocking(firestore: Firestore, colRef: CollectionReference, data: any) {
+  addDoc(colRef, data)
     .catch(error => {
       errorEmitter.emit(
         'permission-error',
@@ -48,15 +48,12 @@ export function addDocumentNonBlocking(colRef: CollectionReference, data: any) {
         })
       )
     });
-  return promise;
 }
 
-
 /**
- * Initiates an updateDoc operation for a document reference.
- * Does NOT await the write operation internally.
+ * Initiates an updateDoc operation. It does not block and handles errors globally.
  */
-export function updateDocumentNonBlocking(docRef: DocumentReference, data: any) {
+export function updateDocumentNonBlocking(firestore: Firestore, docRef: DocumentReference, data: any) {
   updateDoc(docRef, data)
     .catch(error => {
       errorEmitter.emit(
@@ -70,12 +67,10 @@ export function updateDocumentNonBlocking(docRef: DocumentReference, data: any) 
     });
 }
 
-
 /**
- * Initiates a deleteDoc operation for a document reference.
- * Does NOT await the write operation internally.
+ * Initiates a deleteDoc operation. It does not block and handles errors globally.
  */
-export function deleteDocumentNonBlocking(docRef: DocumentReference) {
+export function deleteDocumentNonBlocking(firestore: Firestore, docRef: DocumentReference) {
   deleteDoc(docRef)
     .catch(error => {
       errorEmitter.emit(
@@ -86,4 +81,26 @@ export function deleteDocumentNonBlocking(docRef: DocumentReference) {
         })
       )
     });
+}
+
+/**
+ * Initiates a batch write operation. It does not block and handles errors globally.
+ */
+export function commitBatchNonBlocking(firestore: Firestore, batch: ReturnType<typeof writeBatch>) {
+    batch.commit()
+        .catch(error => {
+            // Note: Batch writes don't provide document-specific error details in the catch block.
+            // A generic permission error for batch operations might be the best we can do.
+            console.error("Batch write failed:", error);
+            // We can't create a specific FirestorePermissionError without knowing which operation failed.
+            // A more generic error or logging is appropriate here.
+             errorEmitter.emit(
+                'permission-error',
+                // This is a generic error as we don't know the exact path/operation
+                new FirestorePermissionError({
+                    path: `BATCH_OPERATION_ON_${firestore.app.options.projectId}`,
+                    operation: 'write'
+                })
+            );
+        });
 }

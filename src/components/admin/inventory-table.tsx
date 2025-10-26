@@ -35,8 +35,8 @@ import Image from "next/image";
 import type { Product } from "@/lib/types";
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
-import { useCollection, useFirestore, useMemoFirebase, setDocumentNonBlocking, deleteDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase';
-import { collection, deleteDoc, doc, updateDoc } from 'firebase/firestore';
+import { useCollection, useFirestore, useMemoFirebase, updateDocumentNonBlocking, deleteDocumentNonBlocking } from '@/firebase';
+import { collection, doc } from 'firebase/firestore';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 
 type ActionType = 'archive' | 'delete' | 'restore';
@@ -58,33 +58,33 @@ export function InventoryTable() {
 
   const { data: products, isLoading, error } = useCollection<Product>(productsCollection);
 
-  const handleAction = async (product: Product, action: ActionType) => {
+  const handleAction = (product: Product, action: ActionType) => {
     if (!firestore) return;
+
+    const productRef = doc(firestore, "products", product.id);
 
     if (action === 'archive' || action === 'restore') {
         const newStatus = action === 'archive' ? 'archived' : 'active';
-        const productRef = doc(firestore, "products", product.id);
-        
-        updateDocumentNonBlocking(productRef, { status: newStatus });
+        updateDocumentNonBlocking(firestore, productRef, { status: newStatus });
         
         toast({
             title: `Producto ${newStatus === 'archived' ? 'Archivado' : 'Restaurado'}`,
             description: `El producto "${product.name}" ha sido ${newStatus === 'archived' ? 'archivado' : 'restaurado'}.`,
         });
 
-    } else {
+    } else if (action === 'delete') {
         setActionToConfirm({ product, action });
     }
   };
 
-  const handleConfirmAction = async () => {
+  const handleConfirmAction = () => {
     if (!actionToConfirm || !firestore) return;
     
     const { product, action } = actionToConfirm;
 
     if (action === 'delete') {
       const productRef = doc(firestore, "products", product.id);
-      deleteDocumentNonBlocking(productRef);
+      deleteDocumentNonBlocking(firestore, productRef);
       toast({
           title: "Producto Eliminado",
           description: `El producto "${product.name}" ha sido eliminado permanentemente.`,
@@ -104,7 +104,7 @@ export function InventoryTable() {
         <AlertCircle className="h-4 w-4" />
         <AlertTitle>Error de Permisos</AlertTitle>
         <AlertDescription>
-            No se pudieron cargar los productos. Revisa las reglas de seguridad de Firestore e inténtalo de nuevo.
+           {error.message || "No se pudieron cargar los productos. Revisa las reglas de seguridad de Firestore e inténtalo de nuevo."}
         </AlertDescription>
       </Alert>
     );
