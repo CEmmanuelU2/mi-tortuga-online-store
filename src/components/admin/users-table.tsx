@@ -72,13 +72,15 @@ export function UsersTable({ users: initialUsers }: UsersTableProps) {
     const newStatus = action === 'block' ? 'blocked' : 'active';
     const userRef = doc(firestore, 'users', user.uid);
     try {
+        // This is a simulation. In a real app, you'd have a Cloud Function
+        // to disable the user in Firebase Auth. Here we only update Firestore.
         await setDoc(userRef, { status: newStatus }, { merge: true });
         setUsers(prevUsers => 
             prevUsers.map(u => u.uid === user.uid ? { ...u, status: newStatus } : u)
         );
         toast({
             title: `Usuario ${newStatus === 'blocked' ? 'Bloqueado' : 'Desbloqueado'}`,
-            description: `El usuario "${user.displayName || user.email}" ha sido ${newStatus === 'blocked' ? 'bloqueado' : 'desbloqueado'}.`,
+            description: `El usuario "${user.displayName || user.email}" ha sido ${newStatus === 'blocked' ? 'bloqueado' : 'desbloqueado'} (simulación).`,
         });
     } catch (error) {
         console.error("Error updating user status:", error);
