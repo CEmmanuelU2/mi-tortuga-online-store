@@ -21,50 +21,23 @@ import { useToast } from '@/hooks/use-toast';
 import { Badge } from '../ui/badge';
 import type { User as AuthUser } from 'firebase/auth';
 
-interface AdminUserView extends UserProfile {
-    // This extends the existing UserProfile with any auth-specific fields if needed
-}
-
 export function UsersTable() {
   const firestore = useFirestore();
   const { toast } = useToast();
-  const [users, setUsers] = React.useState<AdminUserView[]>([]);
-  const [isLoading, setIsLoading] = React.useState(true);
-  const [error, setError] = React.useState<string | null>(null);
 
-  React.useEffect(() => {
-    const fetchUsers = async () => {
-      setIsLoading(true);
-      setError(null);
-      try {
-        const response = await fetch('/api/list-users');
-        if (!response.ok) {
-          const errorData = await response.json();
-          throw new Error(errorData.error || 'Failed to fetch users');
-        }
-        const data: { users: AdminUserView[] } = await response.json();
-        setUsers(data.users);
-      } catch (e: any) {
-        console.error(e);
-        setError(e.message || "No se pudieron cargar los usuarios.");
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    fetchUsers();
-  }, []);
+  const usersCollection = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'users');
+  }, [firestore]);
 
-  const handleRoleChange = async (user: AdminUserView, newRole: 'admin' | 'user') => {
+  const { data: users, isLoading, error } = useCollection<UserProfile>(usersCollection);
+
+  const handleRoleChange = async (user: UserProfile, newRole: 'admin' | 'user') => {
     if (!firestore) return;
     const userRef = doc(firestore, 'users', user.uid);
     try {
       await updateDoc(userRef, { role: newRole });
       
-      // Update local state to reflect the change immediately
-      setUsers(currentUsers => 
-        currentUsers.map(u => u.uid === user.uid ? { ...u, role: newRole } : u)
-      );
-
       toast({
         title: "Rol Actualizado",
         description: `El rol de ${user.displayName || user.email} ha sido cambiado a ${newRole}.`,
@@ -93,9 +66,9 @@ export function UsersTable() {
     return (
         <Alert variant="destructive">
             <AlertCircle className="h-4 w-4" />
-            <AlertTitle>Error</AlertTitle>
+            <AlertTitle>Error de Permisos</AlertTitle>
             <AlertDescription>
-                {error}
+                No se pudieron cargar los usuarios. Por favor, revisa las reglas de seguridad de Firestore e inténtalo de nuevo. El administrador debe tener permiso para listar la colección 'users'.
             </AlertDescription>
         </Alert>
     );
