@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -9,7 +10,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { UserProfile } from "@/lib/types";
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
@@ -28,7 +28,12 @@ export function UsersTable() {
   const { data: users, isLoading, error } = useCollection<UserProfile>(usersCollection);
 
   if (isLoading) {
-    return <div className="flex justify-center items-center h-40"><Loader2 className="animate-spin h-8 w-8" /> <span className="ml-2">Cargando usuarios...</span></div>
+    return (
+      <div className="flex justify-center items-center h-40">
+        <Loader2 className="animate-spin h-8 w-8" />
+        <span className="ml-2">Cargando usuarios...</span>
+      </div>
+    );
   }
 
   if (error) {
@@ -40,7 +45,7 @@ export function UsersTable() {
                 No se pudieron cargar los usuarios. Las reglas de seguridad de Firestore están bloqueando el acceso. Por favor, revisa las reglas e inténtalo de nuevo.
             </AlertDescription>
         </Alert>
-    )
+    );
   }
 
   if (!users || users.length === 0) {

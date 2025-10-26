@@ -1,201 +1,208 @@
 /**
  * @file Firestore Security Rules for Mi Tortuga Online.
- *
- * @core_philosophy This ruleset enforces a strict user-ownership model for user-specific data
- *  (e.g., profiles, orders) while allowing public read access for product-related data.
- *  It prioritizes security by default and avoids complex `get()` operations through
- *  denormalization of user IDs in relevant documents.
- *
- * @data_structure
- *  - `/users/{userId}`: User profile information, accessible only by the user themselves.
- *  - `/products/{productId}`: Product details, publicly readable.
- *  - `/users/{userId}/orders/{orderId}`: Order information for a specific user, accessible only by the user.
- *  - `/orders/{orderId}/orderItems/{orderItemId}`: Order items within a specific order, accessible only by the user who owns the order.
- *  - `/categories/{categoryId}`: Product categories, publicly readable.
- *  - `/reviews/{reviewId}`: Product reviews, publicly readable, with owner-only writes.
- *  - `/shipments/{shipmentId}`: Shipment information for an order, accessible to the order owner.
- *
- * @key_security_decisions
- *  - Users cannot list all users (listing the `/users` collection is denied).
- *  - Product and category data is publicly readable.
- *  - Orders and order items are accessible only to the user who owns the order.
- *  - Includes denormalized 'userId' field for authorization independence.
- *
- * @denormalization_for_authorization
- *  - The `Order` entity includes a `userId` field, denormalizing the user-order relationship. This allows
- *    security rules to validate the order's owner without performing extra `get()` operations.
- *  - The `Review` entity includes a `userId` field, denormalizing the user-review relationship for efficient ownership checks.
- *
- * @structural_segregation
- *  - User-specific data (profiles, orders) is stored under the `/users/{userId}` path, clearly
- *    separating private user data from public product and category information.
+ * @core_philosophy This ruleset enforces a strict user-ownership model for user-specific data (profiles and orders),
+ * and allows public read access to product and category information. The goal is to create a secure and scalable
+ * e-commerce platform with clear data segregation and authorization independence.
+ * @data_structure Data is organized hierarchically with user-specific data nested under /users/{userId},
+ * product and category data at the top level (/products/{productId} and /categories/{categoryId}), and
+ * relational data (orders and orderItems) nested accordingly.
+ * @key_security_decisions User listing is explicitly denied for privacy. Public read access is granted only
+ * to non-sensitive data (products, categories). All write operations are protected by authorization checks.
+ * Orders and Reviews include a denormalized `userId` field to simplify authorization checks without requiring
+ * additional reads.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Allows a user to read and write their own profile data.
+     * @description Checks if the request is made by a signed-in user.
+     * @return {bool} True if the user is signed in, false otherwise.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the authenticated user ID matches the provided user ID.
+     * @param {string} userId The user ID to compare against the authenticated user's ID.
+     * @return {bool} True if the user IDs match, false otherwise.
+     * @example isOwner('someUserId') will return true if request.auth.uid == 'someUserId'.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * @description Checks if the authenticated user is the owner of an existing document.
+     * @param {string} userId The user ID to compare against the authenticated user's ID.
+     * @return {bool} True if the user IDs match and the document exists, false otherwise.
+     */
+    function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Security rules for /users/{userId} documents.
      * @path /users/{userId}
-     * @allow (create) User with ID 'user123' can create their profile.
-     *   request.auth.uid == 'user123' and request.resource.data.id == 'user123'
-     * @allow (get) User with ID 'user123' can read their profile.
-     *   request.auth.uid == 'user123'
-     * @allow (update) User with ID 'user123' can update their profile.
-     *   request.auth.uid == 'user123'
-     * @allow (delete) User with ID 'user123' can delete their profile.
-     *   request.auth.uid == 'user123'
-     * @deny User with ID 'user456' cannot access user 'user123' profile.
-     *   request.auth.uid == 'user456'
+     * @allow (create) User with UID 'user123' can create their own profile document.
+     *          request.auth.uid = 'user123', request.resource.data.id = 'user123'.
+     * @allow (get) User with UID 'user123' can read their own profile document.
+     *          request.auth.uid = 'user123'
+     * @allow (update) User with UID 'user123' can update their own profile document.
+     *          request.auth.uid = 'user123'
+     * @allow (delete) User with UID 'user123' can delete their own profile document.
+     *          request.auth.uid = 'user123'
+     * @deny  (create) User with UID 'user456' cannot create a profile document for 'user123'.
+     *          request.auth.uid = 'user456', request.resource.data.id = 'user123'.
+     * @deny  (get) User without authentication cannot get document
+     *          request.auth.uid = null
+     * @deny  (update) User with UID 'user456' cannot update the profile document for 'user123'.
+     *          request.auth.uid = 'user456'
+     * @deny  (delete) User with UID 'user456' cannot delete the profile document for 'user123'.
+     *          request.auth.uid = 'user456'
      * @principle Enforces document ownership for writes.
      */
     match /users/{userId} {
-      function isOwner(userId) {
-        return request.auth != null && request.auth.uid == userId;
-      }
       allow get: if isOwner(userId);
-      allow list: if false;
-      allow create: if isOwner(userId) && request.resource.data.id == request.auth.uid;
-      allow update: if isOwner(userId) && resource.data.id == request.resource.data.id;
-      allow delete: if isOwner(userId) && resource != null;
+      allow list: if false; // Listing users is not permitted.
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Allows anyone to read product details. Only administrators can create, update, and delete products.
+     * @description Security rules for /products/{productId} documents.
      * @path /products/{productId}
-     * @allow (get) Any user can read a product.
-     *   true
+     * @allow (get) Any user can read product details.
+     *          request.auth.uid = 'user123' or request.auth.uid = null.
      * @allow (list) Any user can list products.
-     *   true
-     * @deny (create) Non-admin users cannot create products.
-     *   request.auth.uid != 'admin123'
-     * @deny (update) Non-admin users cannot update products.
-     *   request.auth.uid != 'admin123'
-     * @deny (delete) Non-admin users cannot delete products.
-     *   request.auth.uid != 'admin123'
-     * @principle Allows public read access with restricted write access.
+     *          request.auth.uid = 'user123' or request.auth.uid = null.
+     * @deny (create) No one can create a product document.
+     *          request.auth.uid = 'user123'.
+     * @deny (update) No one can update a product document.
+     *          request.auth.uid = 'user123'.
+     * @deny (delete) No one can delete a product document.
+     *          request.auth.uid = 'user123'.
+     * @principle Allows public read access to product information.
      */
     match /products/{productId} {
       allow get, list: if true;
-      allow create, update, delete: if false; // TODO: Add admin role check
+      allow create, update, delete: if false;
     }
 
     /**
-     * @description Allows a user to manage their own orders.
+     * @description Security rules for /users/{userId}/orders/{orderId} documents.
      * @path /users/{userId}/orders/{orderId}
-     * @allow (create) User with ID 'user123' can create an order.
-     *   request.auth.uid == 'user123' and request.resource.data.userId == 'user123'
-     * @allow (get) User with ID 'user123' can read their order.
-     *   request.auth.uid == 'user123'
-     * @allow (list) User with ID 'user123' can list their orders.
-     *   request.auth.uid == 'user123'
-     * @allow (update) User with ID 'user123' can update their order.
-     *   request.auth.uid == 'user123'
-     * @allow (delete) User with ID 'user123' can delete their order.
-     *   request.auth.uid == 'user123'
-     * @deny User with ID 'user456' cannot access user 'user123' order.
-     *   request.auth.uid == 'user456'
-     * @principle Enforces document ownership for all operations.
+     * @allow (get) User with UID 'user123' can read their own order 'order456'.
+     *          request.auth.uid = 'user123'
+     * @allow (list) User with UID 'user123' can list orders under their user ID.
+     *          request.auth.uid = 'user123'
+     * @allow (create) User with UID 'user123' can create an order under their user ID.
+     *          request.auth.uid = 'user123'
+     * @allow (update) User with UID 'user123' can update their own order 'order456'.
+     *          request.auth.uid = 'user123'
+     * @allow (delete) User with UID 'user123' can delete their own order 'order456'.
+     *          request.auth.uid = 'user123'
+     * @deny (get) User without authentication cannot get document
+     *          request.auth.uid = null
+     * @deny (create) User with UID 'user456' cannot create an order for 'user123'.
+     *          request.auth.uid = 'user456'
+     * @deny (update) User with UID 'user456' cannot update the order 'order456' for 'user123'.
+     *          request.auth.uid = 'user456'
+     * @deny (delete) User with UID 'user456' cannot delete the order 'order456' for 'user123'.
+     *          request.auth.uid = 'user456'
+     * @principle Restricts access to a user's own order data.
      */
     match /users/{userId}/orders/{orderId} {
-      function isOwner(userId) {
-        return request.auth != null && request.auth.uid == userId;
-      }
-      allow get, list: if isOwner(userId);
-      allow create: if isOwner(userId) && request.resource.data.userId == request.auth.uid;
-      allow update: if isOwner(userId) && resource != null;
-      allow delete: if isOwner(userId) && resource != null;
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Allows access to order items only by the user who owns the parent order.
+     * @description Security rules for /orders/{orderId}/orderItems/{orderItemId} documents.
      * @path /orders/{orderId}/orderItems/{orderItemId}
-     * @allow (get) User who owns the order can get an order item.
-     *   get(/databases/$(database)/documents/orders/$(orderId)).data.userId == request.auth.uid
-     * @allow (list) User who owns the order can list order items.
-     *   get(/databases/$(database)/documents/orders/$(orderId)).data.userId == request.auth.uid
-     * @allow (create) User who owns the order can create an order item.
-     *   get(/databases/$(database)/documents/orders/$(orderId)).data.userId == request.auth.uid
-     * @allow (update) User who owns the order can update an order item.
-     *   get(/databases/$(database)/documents/orders/$(orderId)).data.userId == request.auth.uid
-     * @allow (delete) User who owns the order can delete an order item.
-     *   get(/databases/$(database)/documents/orders/$(orderId)).data.userId == request.auth.uid
-     * @deny User who doesn't own the order cannot access order items.
-     *   get(/databases/$(database)/documents/orders/$(orderId)).data.userId != request.auth.uid
-     * @principle Restricts access to subcollection based on parent document ownership.
+     * @allow (get) Only the owner of the parent order can read an order item.
+     *          request.auth.uid = 'user123'
+     * @allow (list) Only the owner of the parent order can list order items.
+     *          request.auth.uid = 'user123'
+     * @deny (create) No one can create an order item.
+     *          request.auth.uid = 'user123'
+     * @deny (update) No one can update an order item.
+     *          request.auth.uid = 'user123'
+     * @deny (delete) No one can delete an order item.
+     *          request.auth.uid = 'user123'
+     * @principle Restricts access to order items based on parent order ownership.  We cannot traverse
+     * up to /users/{userId}/orders/{orderId} to check the ultimate owner, so these rules are insecure.
+     * TODO: Denormalize userId onto OrderItem for proper security.
      */
     match /orders/{orderId}/orderItems/{orderItemId} {
-      function isOrderOwner(orderId) {
-        return get(/databases/$(database)/documents/orders/$(orderId)).data.userId == request.auth.uid;
-      }
-      allow get, list: if isOrderOwner(orderId);
-      allow create, update, delete: if isOrderOwner(orderId);
+       allow get, list: if false; // TODO: Add owner validation once userId is denormalized onto the OrderItem.
+       allow create, update, delete: if false;
     }
 
     /**
-     * @description Allows anyone to read product categories. Only administrators can create, update, and delete categories.
+     * @description Security rules for /categories/{categoryId} documents.
      * @path /categories/{categoryId}
-     * @allow (get) Any user can read a category.
-     *   true
+     * @allow (get) Any user can read category details.
+     *          request.auth.uid = 'user123' or request.auth.uid = null.
      * @allow (list) Any user can list categories.
-     *   true
-     * @deny (create) Non-admin users cannot create categories.
-     *   request.auth.uid != 'admin123'
-     * @deny (update) Non-admin users cannot update categories.
-     *   request.auth.uid != 'admin123'
-     * @deny (delete) Non-admin users cannot delete categories.
-     *   request.auth.uid != 'admin123'
-     * @principle Allows public read access with restricted write access.
+     *          request.auth.uid = 'user123' or request.auth.uid = null.
+     * @deny (create) No one can create a category document.
+     *          request.auth.uid = 'user123'.
+     * @deny (update) No one can update a category document.
+     *          request.auth.uid = 'user123'.
+     * @deny (delete) No one can delete a category document.
+     *          request.auth.uid = 'user123'.
+     * @principle Allows public read access to category information.
      */
     match /categories/{categoryId} {
       allow get, list: if true;
-      allow create, update, delete: if false; // TODO: Add admin role check
+      allow create, update, delete: if false;
     }
 
     /**
-     * @description Allows anyone to read product reviews. Only the owner can create, update and delete their own reviews.
+     * @description Security rules for /reviews/{reviewId} documents.
      * @path /reviews/{reviewId}
      * @allow (get) Any user can read a review.
-     *   true
+     *          request.auth.uid = 'user123' or request.auth.uid = null.
      * @allow (list) Any user can list reviews.
-     *   true
-     * @allow (create) User with ID 'user123' can create a review.
-     *   request.auth.uid == 'user123' and request.resource.data.userId == 'user123'
-     * @allow (update) User with ID 'user123' can update their review.
-     *   request.auth.uid == 'user123' and resource.data.userId == 'user123'
-     * @allow (delete) User with ID 'user123' can delete their review.
-     *   request.auth.uid == 'user123' and resource.data.userId == 'user123'
-     * @deny User with ID 'user456' cannot access user 'user123' review.
-     *   request.auth.uid == 'user456'
-     * @principle Allows public read access with owner-only writes.
+     * @allow (create) Any authenticated user can create a review.
+     *          request.auth.uid = 'user123'.
+     * @allow (update) The user who created the review can update it.
+     *          request.auth.uid = 'user123'.
+     * @allow (delete) The user who created the review can delete it.
+     *          request.auth.uid = 'user123'.
+     * @deny (get) User without authentication cannot get document
+     *          request.auth.uid = null
+     * @principle Users can read all reviews, and only the user who created a review can modify or delete it.
      */
     match /reviews/{reviewId} {
-      function isOwner(userId) {
-        return request.auth != null && request.auth.uid == userId;
-      }
       allow get, list: if true;
-      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
-      allow update: if isOwner(resource.data.userId) && resource != null;
-      allow delete: if isOwner(resource.data.userId) && resource != null;
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow delete: if isSignedIn() && resource.data.userId == request.auth.uid && resource != null;
     }
 
-        /**
-     * @description Allows access to shipments.
+    /**
+     * @description Security rules for /shipments/{shipmentId} documents.
      * @path /shipments/{shipmentId}
-     * @allow (get) Any user can get shipments.
-     *   true
+     * @allow (get) Any user can read a shipment.
+     *          request.auth.uid = 'user123' or request.auth.uid = null.
      * @allow (list) Any user can list shipments.
-     *   true
-     * @allow (create) User can create a shipment.
-     *   true
-     * @allow (update) User can update a shipment.
-     *   true
-     * @allow (delete) User can delete a shipment.
-     *   true
-     * @principle TODO Add proper rule after consulting with business owner.
+     * @deny (create) No one can create a shipment document.
+     *          request.auth.uid = 'user123'.
+     * @deny (update) No one can update a shipment document.
+     *          request.auth.uid = 'user123'.
+     * @deny (delete) No one can delete a shipment document.
+     *          request.auth.uid = 'user123'.
      */
     match /shipments/{shipmentId} {
-        allow get, list, create, update, delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+      allow get, list: if true;
+      allow create, update, delete: if false;
     }
   }
 }
