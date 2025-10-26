@@ -1,4 +1,5 @@
 
+
 export type ProductImage = {
   id: string;
   url: string;
@@ -55,3 +56,13 @@ export type Order = {
     total: number;
     trackingHistory: TrackingHistoryItem[];
 };
+
+export type Notification = {
+    id: string;
+    type: 'low_stock' | 'new_order' | 'system';
+    title: string;
+    message: string;
+    date: string;
+    isRead: boolean;
+    productId?: string;
+}

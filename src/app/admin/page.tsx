@@ -86,9 +86,9 @@ export default function AdminPage() {
                     </CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-muted-foreground mb-4">Configura las alertas de stock bajo y otras notificaciones.</p>
-                     <Button asChild variant="outline" disabled>
-                        <Link href="#">Configurar Alertas</Link>
+                    <p className="text-muted-foreground mb-4">Revisa las alertas de stock bajo y otras notificaciones del sistema.</p>
+                     <Button asChild variant="outline">
+                        <Link href="/admin/notifications">Ver Notificaciones</Link>
                     </Button>
                 </CardContent>
             </Card>
