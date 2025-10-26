@@ -24,18 +24,12 @@
           "type": "string",
           "description": "URL of the user's profile image.",
           "format": "uri"
-        },
-        "status": {
-            "type": "string",
-            "description": "The status of the user's account.",
-            "enum": ["active", "blocked"]
         }
       },
       "required": [
         "id",
         "name",
-        "email",
-        "status"
+        "email"
       ]
     },
     "Product": {

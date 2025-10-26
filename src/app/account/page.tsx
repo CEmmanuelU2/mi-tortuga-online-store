@@ -18,15 +18,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useUser, useAuth, useFirestore } from "@/firebase";
+import { useUser, useAuth } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { OrderTrackingDialog } from "@/components/order-tracking-dialog";
 import type { Order } from "@/lib/types";
 import Link from "next/link";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
-import { doc, setDoc } from "firebase/firestore";
-import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
 const mockOrders: Order[] = [
@@ -70,12 +67,9 @@ const mockOrders: Order[] = [
 export default function AccountPage() {
   const { user, isUserLoading } = useUser();
   const auth = useAuth();
-  const firestore = useFirestore();
   const router = useRouter();
-  const { toast } = useToast();
 
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
-  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
     if (!isUserLoading && !user) {
@@ -90,46 +84,6 @@ export default function AccountPage() {
     }
   };
   
-  const handleDeleteAccount = async () => {
-    if (!user || !firestore) {
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "No se pudo encontrar la información del usuario.",
-      });
-      return;
-    }
-    setIsDeleting(true);
-    try {
-      const userRef = doc(firestore, "users", user.uid);
-      // This is a "soft delete". We mark the user as blocked.
-      await setDoc(userRef, { status: 'blocked' }, { merge: true });
-      
-      toast({
-        title: "Cuenta Desactivada",
-        description: "Tu cuenta ha sido desactivada y tu sesión se cerrará.",
-      });
-
-      // Sign out after a short delay to allow the toast to be seen
-      setTimeout(async () => {
-        if (auth) {
-          await auth.signOut();
-          router.push('/');
-        }
-      }, 3000);
-
-    } catch (error) {
-      console.error("Error deleting account:", error);
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "No se pudo desactivar tu cuenta. Inténtalo de nuevo.",
-      });
-      setIsDeleting(false);
-    }
-  };
-
-
   if (isUserLoading || !user) {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12 text-center">
@@ -157,29 +111,6 @@ export default function AccountPage() {
                   <Link href="/account/edit">Editar Perfil</Link>
                 </Button>
                 <Button variant="secondary" onClick={handleSignOut}>Cerrar Sesión</Button>
-                 <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <Button variant="destructive" disabled={isDeleting}>
-                      {isDeleting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                      {isDeleting ? "Eliminando..." : "Eliminar Cuenta"}
-                      </Button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>¿Estás absolutamente seguro?</AlertDialogTitle>
-                      <AlertDialogDescription>
-                        Esta acción no se puede deshacer. Tu cuenta será desactivada y ya no podrás iniciar sesión. 
-                        Tus datos de pedidos se conservarán pero no serán accesibles para ti.
-                      </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                      <AlertDialogAction onClick={handleDeleteAccount} className="bg-destructive hover:bg-destructive/90">
-                        Sí, eliminar mi cuenta
-                      </AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
             </CardContent>
           </Card>
         </div>
