@@ -40,7 +40,6 @@ export default function AdminInventoryPage() {
           batch.set(productRef, product);
         });
         
-        // Use a non-blocking commit with proper error handling
         commitBatchNonBlocking(firestore, batch);
         console.log('Seeding process initiated in the background.');
       }
