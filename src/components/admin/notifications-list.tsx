@@ -8,7 +8,7 @@ import { Button } from "../ui/button";
 import { Bell, Check, Trash2, AlertTriangle, ShoppingCart, Settings, Archive } from 'lucide-react';
 import { cn } from "@/lib/utils";
 import Link from "next/link";
-import { formatDistanceToNow } from 'date-fns';
+import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import {
   AlertDialog,
@@ -91,7 +91,7 @@ export function NotificationsList({ initialNotifications }: NotificationsListPro
                                     <p className="text-sm text-muted-foreground">{notification.message}</p>
                                     <div className="text-xs text-muted-foreground mt-2 flex items-center gap-4">
                                         <span>
-                                            {formatDistanceToNow(new Date(notification.date), { addSuffix: true, locale: es })}
+                                            {format(new Date(notification.date), 'dd/MM/yyyy, hh:mm a', { locale: es })}
                                         </span>
                                          {notification.productId && (
                                             <Button variant="link" asChild className="p-0 h-auto">
