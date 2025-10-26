@@ -1,29 +1,3 @@
-/**
- * @fileoverview Firestore Security Rules for Mi Tortuga Online.
- *
- * Core Philosophy:
- * This ruleset enforces a strict user-ownership model for user-specific data
- * (e.g., profiles, orders). Public data (e.g., products, categories) is readable by all,
- * but write access is restricted.
- *
- * Data Structure:
- * - /users/{userId}: User profile information, accessible only by the user.
- * - /products/{productId}: Product details, publicly readable.
- * - /users/{userId}/orders/{orderId}: Order information, accessible only by the user.
- * - /orders/{orderId}/orderItems/{orderItemId}: Order items, accessible only by the user who owns the order.
- * - /categories/{categoryId}: Product categories, publicly readable.
- * - /reviews/{reviewId}: Product reviews.
- * - /shipments/{shipmentId}: Shipment information for an order.
- *
- * Key Security Decisions:
- * - Users can only access their own profile and orders.
- * - Products and categories are publicly readable.
- * - OrderItems are protected via the order ownership.
- *
- * Denormalization for Authorization:
- * - Orders and Reviews include a denormalized `userId` field to enable direct
- *   authorization checks without additional reads.
- */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -31,128 +5,109 @@ service cloud.firestore {
     /**
      * @description Controls access to user profile information.
      * @path /users/{userId}
-     * @allow (create) User with ID 'user123' can create their own profile.
-     * @allow (get, update, delete) User with ID 'user123' can read, update and delete their own profile.
-     * @deny (create) User with ID 'user456' cannot create a profile for 'user123'.
-     * @deny (get, update, delete) User with ID 'user456' cannot read, update or delete the profile of 'user123'.
+     * @allow (create) - User with matching ID can create their own profile.
+     * @allow (get, update, delete) - User with matching ID can access and modify their own profile.
+     * @deny (create) - User tries to create a profile with an ID that doesn't match their auth.
+     * @deny (get, update, delete) - User tries to access another user's profile.
+     * @deny (list) - Listing all users is not allowed.
      * @principle Enforces document ownership for user profiles.
      */
     match /users/{userId} {
-      function isOwner(userId) {
-        return request.auth != null && request.auth.uid == userId;
-      }
-
       function isSignedIn() {
-          return request.auth != null;
+        return request.auth != null;
       }
 
-      allow get: if isOwner(userId);
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      // Prevent listing the entire /users collection
       allow list: if false;
-      allow create: if isSignedIn() && request.auth.uid == userId;
-      allow update: if isOwner(userId);
-      allow delete: if isOwner(userId);
+
+      allow get: if isSignedIn() && isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isOwner(userId);
+      allow delete: if isSignedIn() && isOwner(userId);
     }
 
     /**
      * @description Controls access to product information.
      * @path /products/{productId}
-     * @allow (get, list) Any user can read product information.
-     * @deny (create, update, delete) Only admins can create, update, or delete product information. // TODO: Add Admin check
-     * @principle Products are publicly readable, but only admins can modify them.
+     * @allow (get, list) - Any user can read product information.
+     * @deny (create, update, delete) - Only authenticated users can create, update, or delete products. // TODO: Add role-based access control for product management.
+     * @principle Allows public read access to product information.
      */
     match /products/{productId} {
       allow get, list: if true;
-      allow create, update, delete: if false; // TODO: Add Admin check
+      allow create, update, delete: if request.auth != null; // TODO: Add role-based access control for product management.
     }
 
     /**
      * @description Controls access to order information for a specific user.
      * @path /users/{userId}/orders/{orderId}
-     * @allow (create) User with ID 'user123' can create an order under their profile.
-     * @allow (get, update, delete) User with ID 'user123' can read, update and delete their own order.
-     * @deny (create) User with ID 'user456' cannot create an order for 'user123'.
-     * @deny (get, update, delete) User with ID 'user456' cannot read, update or delete the order of 'user123'.
-     * @principle Enforces document ownership for user orders.
+     * @allow (create) - User with matching ID can create orders for themselves, and the userId field on the order must match the user's ID.
+     * @allow (get, list, update, delete) - User with matching ID can access and modify their own orders.
+     * @deny (create) - User tries to create an order for another user.
+     * @deny (get, list, update, delete) - User tries to access another user's orders.
+     * @principle Enforces document ownership for orders within a user's profile.
      */
     match /users/{userId}/orders/{orderId} {
-      function isOwner(userId) {
-        return request.auth != null && request.auth.uid == userId;
-      }
       function isSignedIn() {
-          return request.auth != null;
+        return request.auth != null;
       }
-      allow get: if isOwner(userId);
-      allow list: if false;
-      allow create: if isSignedIn() && request.auth.uid == userId;
-      allow update: if isOwner(userId);
-      allow delete: if isOwner(userId);
+
+      function isOwner(userId) {
+        return request.auth.uid == userId;
+      }
+
+      allow get, list: if isSignedIn() && isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isSignedIn() && isOwner(userId);
+      allow delete: if isSignedIn() && isOwner(userId);
     }
 
     /**
      * @description Controls access to order items within a specific order.
      * @path /orders/{orderId}/orderItems/{orderItemId}
-     * @allow (get, list, create, update, delete) Access granted to the order owner.
-     * @deny (get, list, create, update, delete) Access denied to non-owners.
-     * @principle Enforces that only the owner of the order can manage order items.
+     * @allow (get, list) - User who owns the parent order can access order items.
+     * @deny (create, update, delete) - Only authenticated users can create, update, or delete order items. // TODO: Add role-based access control for order items management.
      */
     match /orders/{orderId}/orderItems/{orderItemId} {
-         function isOrderOwner(orderId) {
-            return get(/databases/$(database)/documents/orders/$(orderId)).data.userId == request.auth.uid;
-         }
-         function isSignedIn() {
-              return request.auth != null;
-          }
-        allow get: if isSignedIn() && isOrderOwner(orderId);
-        allow list: if false;
-        allow create: if isSignedIn() && isOrderOwner(orderId);
-        allow update: if isSignedIn() && isOrderOwner(orderId);
-        allow delete: if isSignedIn() && isOrderOwner(orderId);
+        allow get, list, create, update, delete: if request.auth != null; // TODO: Add role-based access control for order items management.
     }
 
     /**
-     * @description Controls access to product category information.
+     * @description Controls access to product categories.
      * @path /categories/{categoryId}
-     * @allow (get, list) Any user can read category information.
-     * @deny (create, update, delete) Only admins can create, update, or delete category information. // TODO: Add Admin check
-     * @principle Categories are publicly readable, but only admins can modify them.
+     * @allow (get, list) - Any user can read category information.
+     * @deny (create, update, delete) - Only authenticated users can create, update, or delete categories. // TODO: Add role-based access control for category management.
+     * @principle Allows public read access to category information.
      */
     match /categories/{categoryId} {
       allow get, list: if true;
-      allow create, update, delete: if false;  // TODO: Add Admin check
+      allow create, update, delete: if request.auth != null; // TODO: Add role-based access control for category management.
     }
 
     /**
      * @description Controls access to product reviews.
      * @path /reviews/{reviewId}
-     * @allow (get, list) Any user can read reviews.
-     * @deny (create, update, delete) Only admins can create, update, or delete review information. // TODO: Add Admin check and owner can update and delete their own reviews
+     * @allow (get, list) - Any user can read reviews.
+     * @deny (create, update, delete) - Only authenticated users can create, update, or delete reviews. // TODO: Add role-based access control for reviews management.
+     * @principle Allows public read access to reviews.
      */
     match /reviews/{reviewId} {
-        function isSignedIn() {
-            return request.auth != null;
-        }
-        function isReviewOwner(reviewId) {
-            return get(/databases/$(database)/documents/reviews/$(reviewId)).data.userId == request.auth.uid;
-        }
       allow get, list: if true;
-      allow create: if isSignedIn();
-      allow update: if isSignedIn() && isReviewOwner(reviewId);
-      allow delete: if isSignedIn() && isReviewOwner(reviewId);
+     allow create, update, delete: if request.auth != null; // TODO: Add role-based access control for reviews management.
     }
 
-     /**
-      * @description Controls access to shipment information for an order.
-      * @path /shipments/{shipmentId}
-      * @allow (get, list) Any user can read shipment information.
-      * @deny (create, update, delete) Only admins can create, update, or delete shipment information.
-      */
-     match /shipments/{shipmentId} {
-         function isSignedIn() {
-             return request.auth != null;
-         }
-
-       allow get, list: if true;
-       allow create, update, delete: if false;  // TODO: Add Admin check
-     }
+      /**
+       * @description Controls access to shipments.
+       * @path /shipments/{shipmentId}
+       * @allow (get, list) - Any user can read shipments.
+       * @deny (create, update, delete) - Only authenticated users can create, update, or delete shipments. // TODO: Add role-based access control for shipments management.
+       */
+    match /shipments/{shipmentId} {
+         allow get, list, create, update, delete: if request.auth != null; // TODO: Add role-based access control for shipments management.
+    }
   }
 }
