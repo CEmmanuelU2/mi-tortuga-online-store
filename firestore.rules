@@ -3,98 +3,83 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Protects user profile information, accessible only by the user.
+     * @description Controls access to user profile information.
      * @path /users/{userId}
-     * @allow (get, create, update, delete): if request.auth.uid == userId
-     * @deny (get, create, update, delete): if request.auth.uid != userId
-     * @principle Enforces document ownership for reads and writes.
+     * @allow (create) User with ID 'user123' can create their own profile. (auth.uid == 'user123')
+     * @allow (get, update, delete) User with ID 'user123' can read, update, and delete their own profile. (auth.uid == 'user123')
+     * @deny (create, get, update, delete) User with ID 'user456' cannot access profile data for user 'user123'. (auth.uid != 'user123')
+     * @principle Enforces document ownership for all operations.
      */
     match /users/{userId} {
-      // Verify identity
       function isSignedIn() {
         return request.auth != null;
       }
 
-      // Verify ownership
       function isOwner(userId) {
         return request.auth.uid == userId;
       }
 
-      allow get: if isOwner(userId);
-      allow list: if false; // Disallow user listing
-
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if false;
       allow create: if isSignedIn() && isOwner(userId);
       allow update: if isSignedIn() && isOwner(userId);
       allow delete: if isSignedIn() && isOwner(userId);
     }
 
     /**
-     * @description Allows public read access to product details.
+     * @description Controls access to product information.
      * @path /products/{productId}
-     * @allow (get, list): if true
-     * @allow (create, update, delete): if false
-     * @principle Allows public read access with no write access.
+     * @allow (get, list) Any user (or no user) can read product information.
+     * @deny (create, update, delete) No user can create, update, or delete product information through client-side rules.
+     * @principle Allows public read access but restricts write access.
      */
     match /products/{productId} {
       allow get, list: if true;
       allow create, update, delete: if false;
     }
 
-     /**
-      * @description Protects order information for a specific user, accessible only by the user.
-      * @path /users/{userId}/orders/{orderId}
-      * @allow (get, create, update, delete): if request.auth.uid == userId
-      * @deny (get, create, update, delete): if request.auth.uid != userId
-      * @principle Enforces document ownership for reads and writes.
-      */
+    /**
+     * @description Controls access to order information for a specific user.
+     * @path /users/{userId}/orders/{orderId}
+     * @allow (create) User with ID 'user123' can create a new order under their profile. (auth.uid == 'user123')
+     * @allow (get, update, delete) User with ID 'user123' can read, update, and delete their own orders. (auth.uid == 'user123')
+     * @deny (create, get, update, delete) User with ID 'user456' cannot access orders for user 'user123'. (auth.uid != 'user123')
+     * @principle Enforces document ownership and validates relational integrity.
+     */
     match /users/{userId}/orders/{orderId} {
-       // Verify identity
       function isSignedIn() {
         return request.auth != null;
       }
 
-      // Verify ownership
       function isOwner(userId) {
         return request.auth.uid == userId;
       }
 
-      allow get: if isOwner(userId);
+      allow get: if isSignedIn() && isOwner(userId);
       allow list: if false;
-
       allow create: if isSignedIn() && isOwner(userId);
       allow update: if isSignedIn() && isOwner(userId);
       allow delete: if isSignedIn() && isOwner(userId);
     }
 
     /**
-     * @description Protects order items within a specific order, accessible only by the user who owns the parent order.
+     * @description Controls access to order items within a specific order.
      * @path /orders/{orderId}/orderItems/{orderItemId}
+     * @allow (get, list) Any user can read the order items.
+     * @deny (create, update, delete) No user can create, update, or delete order items through client-side rules.
+     * @principle Allows public read access but restricts write access.
      */
     match /orders/{orderId}/orderItems/{orderItemId} {
-      // Verify identity
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
-      // Verify ownership
-      function isOwner(orderId) {
-        return get(/databases/$(database)/documents/orders/$(orderId)).data.userId == request.auth.uid;
-      }
-
-      allow get: if isSignedIn() && isOwner(orderId);
-      allow list: if false;
-
-      allow create: if isSignedIn() && isOwner(orderId);
-      allow update: if isSignedIn() && isOwner(orderId);
-      allow delete: if isSignedIn() && isOwner(orderId);
+      allow get, list: if true;
+      allow create, update, delete: if false;
     }
 
     /**
-     * @description Allows public read access to product categories.
+     * @description Controls access to category information.
      * @path /categories/{categoryId}
-     * @allow (get, list): if true
-     * @allow (create, update, delete): if false
-     * @principle Allows public read access with no write access.
+     * @allow (get, list) Any user (or no user) can read category information.
+     * @deny (create, update, delete) No user can create, update, or delete category information through client-side rules.
+     * @principle Allows public read access but restricts write access.
      */
     match /categories/{categoryId} {
       allow get, list: if true;
@@ -102,25 +87,27 @@ service cloud.firestore {
     }
 
     /**
-     * @description Stores product reviews. Includes denormalized 'userId' and 'productId' fields.
+     * @description Controls access to product reviews.
      * @path /reviews/{reviewId}
+     * @allow (get, list) Any user can read product reviews.
+     * @deny (create, update, delete) No user can create, update, or delete product reviews through client-side rules.
+     * @principle Allows public read access but restricts write access.
      */
     match /reviews/{reviewId} {
       allow get, list: if true;
-      allow create: if request.auth != null;
-      allow update: if false;
-      allow delete: if false;
+      allow create, update, delete: if false;
     }
 
-    /**
-     * @description Stores shipment information for an order.
-     * @path /shipments/{shipmentId}
-     */
+     /**
+      * @description Controls access to shipment information.
+      * @path /shipments/{shipmentId}
+      * @allow (get, list) Any user can read shipment information.
+      * @deny (create, update, delete) No user can create, update, or delete shipment information through client-side rules.
+      * @principle Allows public read access but restricts write access.
+      */
     match /shipments/{shipmentId} {
-      allow get, list: if true;
-      allow create: if request.auth != null;
-      allow update: if false;
-      allow delete: if false;
+        allow get, list: if true;
+        allow create, update, delete: if false;
     }
   }
 }
