@@ -49,19 +49,13 @@ export function LiveChatWidget() {
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger asChild>
-        <motion.div
-          initial={{ scale: 0, y: 100 }}
-          animate={{ scale: 1, y: 0 }}
-          transition={{ delay: 0.5, type: 'spring', stiffness: 260, damping: 20 }}
+        <Button
+          size="lg"
+          className="fixed bottom-6 right-6 rounded-full w-16 h-16 shadow-lg bg-accent text-accent-foreground hover:bg-accent/90"
+          aria-label="Abrir chat de soporte"
         >
-          <Button
-            size="lg"
-            className="fixed bottom-6 right-6 rounded-full w-16 h-16 shadow-lg bg-accent text-accent-foreground hover:bg-accent/90"
-            aria-label="Abrir chat de soporte"
-          >
-            <MessageSquare className="h-6 w-6" />
-          </Button>
-        </motion.div>
+          <MessageSquare className="h-6 w-6" />
+        </Button>
       </PopoverTrigger>
       <PopoverContent
         side="top"
@@ -124,3 +118,4 @@ export function LiveChatWidget() {
     </Popover>
   );
 }
+
