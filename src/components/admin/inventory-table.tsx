@@ -65,7 +65,6 @@ export function InventoryTable() {
         const newStatus = action === 'archive' ? 'archived' : 'active';
         const productRef = doc(firestore, "products", product.id);
         try {
-            // Using await here is fine for a single user action, it gives immediate feedback.
             await updateDoc(productRef, { status: newStatus });
             toast({
                 title: `Producto ${newStatus === 'archived' ? 'Archivado' : 'Restaurado'}`,
@@ -137,6 +136,7 @@ export function InventoryTable() {
                 <span className="sr-only">Imagen</span>
               </TableHead>
               <TableHead>Nombre</TableHead>
+              <TableHead>Código</TableHead>
               <TableHead>Estado</TableHead>
               <TableHead className="hidden md:table-cell">Stock</TableHead>
               <TableHead>Precio</TableHead>
@@ -165,6 +165,7 @@ export function InventoryTable() {
                   )}
                 </TableCell>
                 <TableCell className="font-medium">{product.name}</TableCell>
+                <TableCell className="text-muted-foreground">{product.productCode}</TableCell>
                  <TableCell>
                   <Badge variant="secondary" className="bg-green-100 text-green-800">Activo</Badge>
                 </TableCell>
@@ -205,7 +206,7 @@ export function InventoryTable() {
 
             {archivedProducts.length > 0 && (
                 <TableRow>
-                    <TableCell colSpan={6} className="p-0">
+                    <TableCell colSpan={7} className="p-0">
                        <div className="flex items-center gap-4 p-4 bg-muted/50">
                         <Archive className="h-5 w-5 text-muted-foreground" />
                          <h3 className="font-semibold text-muted-foreground">Productos Archivados</h3>
@@ -233,6 +234,7 @@ export function InventoryTable() {
                   )}
                 </TableCell>
                 <TableCell className="font-medium text-muted-foreground line-through">{product.name}</TableCell>
+                <TableCell className="text-muted-foreground">{product.productCode}</TableCell>
                  <TableCell>
                   <Badge variant="outline">Archivado</Badge>
                 </TableCell>

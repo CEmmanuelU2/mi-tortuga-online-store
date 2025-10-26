@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { InventoryTable } from "@/components/admin/inventory-table";
 import { PlusCircle } from "lucide-react";
-import { collection, doc, getDocs, writeBatch } from "firebase/firestore";
+import { collection, getDocs, writeBatch, doc } from "firebase/firestore";
 import { products as mockProducts } from "@/lib/data";
 import { Loader2 } from "lucide-react";
 
@@ -27,38 +27,37 @@ export default function AdminInventoryPage() {
 
   useEffect(() => {
     const seedDatabase = async () => {
-        if (!firestore) return;
+      if (!firestore) return;
 
-        const productsCollection = collection(firestore, 'products');
-        const snapshot = await getDocs(productsCollection);
+      const productsCollectionRef = collection(firestore, 'products');
+      try {
+        const snapshot = await getDocs(productsCollectionRef);
         
         if (snapshot.empty) {
-            console.log('Seeding database with initial products...');
-            const batch = writeBatch(firestore);
-            mockProducts.forEach(product => {
-                const productRef = doc(productsCollection, product.id);
-                batch.set(productRef, product);
-            });
-            
-            try {
-              await batch.commit();
-              console.log('Seeding process completed successfully.');
-            } catch (error) {
-              console.error("Error seeding database:", error);
-            }
+          console.log('Seeding database with initial products...');
+          const batch = writeBatch(firestore);
+          mockProducts.forEach(product => {
+            const productRef = doc(productsCollectionRef, product.id);
+            batch.set(productRef, product);
+          });
+          await batch.commit();
+          console.log('Seeding process completed successfully.');
+          // Optionally trigger a re-fetch or state update if needed, but useCollection should handle it.
         }
+      } catch (error) {
+        console.error("Error checking or seeding database:", error);
+      }
     };
 
-    if(firestore) {
-      seedDatabase();
-    }
+    seedDatabase();
   }, [firestore]);
+
 
   if (isUserLoading || !user) {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12 text-center">
         <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
-        <p>Cargando inventario...</p>
+        <p>Cargando...</p>
       </div>
     );
   }
