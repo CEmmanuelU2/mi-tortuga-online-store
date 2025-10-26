@@ -1,16 +1,16 @@
 
-
 'use client';
 
 import { useUser, useFirestore, setDocumentNonBlocking } from "@/firebase";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { InventoryTable } from "@/components/admin/inventory-table";
 import { PlusCircle } from "lucide-react";
-import { collection, doc, getDocs } from "firebase/firestore";
+import { collection, doc, getDocs, writeBatch } from "firebase/firestore";
 import { products as mockProducts } from "@/lib/data";
+import { Loader2 } from "lucide-react";
 
 const adminEmail = "mitortugaadmin@gmail.com";
 
@@ -18,30 +18,46 @@ export default function AdminInventoryPage() {
   const { user, isUserLoading } = useUser();
   const router = useRouter();
   const firestore = useFirestore();
-  const [isSeeding, setIsSeeding] = useState(false);
+  const [isSeeding, setIsSeeding] = useState(true);
 
   useEffect(() => {
     const seedDatabase = async () => {
-        if (!firestore) return;
-        setIsSeeding(true);
+        if (!firestore) {
+          // Firestore is not ready yet, wait for the next render.
+          // Don't set seeding to false here.
+          return;
+        }
+
         const productsCollection = collection(firestore, 'products');
         const snapshot = await getDocs(productsCollection);
+        
         if (snapshot.empty) {
             console.log('Seeding database with initial products...');
-            const seedPromises = mockProducts.map(product => {
+            
+            // Use a batch to write all products at once for efficiency
+            const batch = writeBatch(firestore);
+            mockProducts.forEach(product => {
                 const productRef = doc(productsCollection, product.id);
-                // Use a non-blocking set to avoid waiting for each doc
-                setDocumentNonBlocking(productRef, product, { merge: true });
+                batch.set(productRef, product);
             });
-            // We don't need to await all promises here, as the useCollection hook will update the UI
-            console.log('Seeding process initiated.');
+            
+            try {
+              await batch.commit();
+              console.log('Seeding process completed successfully.');
+            } catch (error) {
+              console.error("Error seeding database:", error);
+            }
+
         } else {
-             console.log('Database already contains products.');
+             console.log('Database already contains products. Skipping seed.');
         }
         setIsSeeding(false);
     };
 
-    seedDatabase();
+    // Only run the seed process if firestore is available.
+    if(firestore) {
+      seedDatabase();
+    }
   }, [firestore]);
 
 
@@ -54,7 +70,8 @@ export default function AdminInventoryPage() {
   if (isUserLoading || !user || isSeeding) {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12 text-center">
-        <p>Cargando...</p>
+        <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
+        <p>Cargando inventario...</p>
       </div>
     );
   }

@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -17,34 +18,37 @@ import { Switch } from '../ui/switch';
 import { Label } from '../ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '../ui/badge';
-import { mockUsers } from '@/lib/mock-data';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection, doc, updateDoc } from 'firebase/firestore';
 
 export function UsersTable() {
   const { toast } = useToast();
-  const [users, setUsers] = React.useState<UserProfile[]>(mockUsers);
-  const [isLoading, setIsLoading] = React.useState(true);
+  const firestore = useFirestore();
 
-  // Simulate loading
-  React.useEffect(() => {
-    const timer = setTimeout(() => {
-      setUsers(mockUsers);
-      setIsLoading(false);
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, []);
+  const usersCollection = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'users');
+  }, [firestore]);
+
+  const { data: users, isLoading, error } = useCollection<UserProfile>(usersCollection);
   
   const handleRoleChange = async (userToUpdate: UserProfile, newRole: 'admin' | 'user') => {
-    // Simulate updating the role in the local state
-    setUsers(currentUsers =>
-      currentUsers.map(user =>
-        user.uid === userToUpdate.uid ? { ...user, role: newRole } : user
-      )
-    );
+    if (!firestore) return;
+    const userRef = doc(firestore, 'users', userToUpdate.uid);
     
-    toast({
-      title: "Rol Actualizado (Simulación)",
-      description: `El rol de ${userToUpdate.displayName || userToUpdate.email} ha sido cambiado a ${newRole}.`,
-    });
+    try {
+        await updateDoc(userRef, { role: newRole });
+        toast({
+            title: "Rol Actualizado",
+            description: `El rol de ${userToUpdate.displayName || userToUpdate.email} ha sido cambiado a ${newRole}.`,
+        });
+    } catch (e) {
+        toast({
+            variant: "destructive",
+            title: "Error",
+            description: "No se pudo actualizar el rol. Revisa las reglas de seguridad.",
+        });
+    }
   };
 
   if (isLoading) {
@@ -53,6 +57,18 @@ export function UsersTable() {
         <Loader2 className="animate-spin h-8 w-8" />
         <span className="ml-2">Cargando usuarios...</span>
       </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <Alert variant="destructive">
+        <AlertCircle className="h-4 w-4" />
+        <AlertTitle>Error de Permisos</AlertTitle>
+        <AlertDescription>
+            No se pudieron cargar los usuarios. Revisa las reglas de seguridad de Firestore e inténtalo de nuevo.
+        </AlertDescription>
+      </Alert>
     );
   }
 

@@ -65,6 +65,7 @@ export function InventoryTable() {
         const newStatus = action === 'archive' ? 'archived' : 'active';
         const productRef = doc(firestore, "products", product.id);
         try {
+            // Using await here is fine for a single user action, it gives immediate feedback.
             await updateDoc(productRef, { status: newStatus });
             toast({
                 title: `Producto ${newStatus === 'archived' ? 'Archivado' : 'Restaurado'}`,

@@ -31,7 +31,7 @@ import { Loader2, Trash2, UploadCloud } from "lucide-react";
 import { products as mockProducts } from "@/lib/data"; // for categories
 import Image from "next/image";
 import { useState, useRef } from "react";
-import { addDocumentNonBlocking, setDocumentNonBlocking, useFirestore } from "@/firebase";
+import { setDocumentNonBlocking, useFirestore } from "@/firebase";
 import { uploadProductImage } from "@/lib/storage";
 import { Label } from "@/components/ui/label";
 import { collection, doc } from "firebase/firestore";
@@ -113,6 +113,8 @@ export function ProductForm({ initialData }: ProductFormProps) {
       setIsUploading(true);
       try {
         const downloadURL = await uploadProductImage(file, productId);
+        // When appending, make sure the ID is unique. `field.id` is managed by react-hook-form,
+        // but the content needs a unique ID if you use it as a key.
         append({ id: new Date().toISOString(), url: downloadURL, hint: 'imagen subida' });
         toast({
           title: "Imagen Subida",
@@ -159,7 +161,7 @@ export function ProductForm({ initialData }: ProductFormProps) {
     if (!firestore) return;
     setIsSubmitting(true);
     
-    const productData: Omit<Product, 'reviews'> = {
+    const productData: Product = {
         id: productId,
         productCode: initialData?.productCode || `ID${new Date().getTime()}`,
         name: data.name,
