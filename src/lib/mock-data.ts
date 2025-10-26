@@ -42,25 +42,3 @@ export const mockUsers: UserProfile[] = [
     role: 'user',
   },
 ];
-
-
-const generateLowStockNotifications = (): Notification[] => {
-    const lowStockProducts = products.filter(p => p.stock <= 4 && p.status === 'active');
-    
-    return lowStockProducts.map((product, index) => {
-        const minutesAgo = (index + 1) * 15;
-        const date = new Date(Date.now() - minutesAgo * 60 * 1000).toISOString();
-
-        return {
-            id: `notif_low_stock_${product.id}`,
-            type: 'low_stock',
-            title: 'Alerta de Stock Bajo',
-            message: `El producto "${product.name}" tiene solo ${product.stock} unidades restantes. Considera reabastecer.`,
-            date: date,
-            isRead: index > 2, // Mark some as read for demonstration
-            productId: product.id,
-        };
-    });
-};
-
-export const mockNotifications: Notification[] = generateLowStockNotifications().sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());

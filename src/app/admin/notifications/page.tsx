@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useUser } from "@/firebase";
@@ -6,9 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { Bell } from "lucide-react";
 import { NotificationsList } from "@/components/admin/notifications-list";
-import { mockNotifications } from "@/lib/mock-data";
 
 
 const adminEmail = "mitortugaadmin@gmail.com";
@@ -48,12 +45,11 @@ export default function AdminNotificationsPage() {
       <div className="flex items-center justify-between mb-8">
         <div>
             <h1 className="text-4xl font-headline font-bold">Centro de Notificaciones</h1>
-            <p className="text-muted-foreground mt-2">Revisa y gestiona las alertas del sistema.</p>
+            <p className="text-muted-foreground mt-2">Revisa y gestiona las alertas del sistema generadas en tiempo real.</p>
         </div>
       </div>
       
-      <NotificationsList initialNotifications={mockNotifications} />
+      <NotificationsList />
     </div>
   );
 }
-

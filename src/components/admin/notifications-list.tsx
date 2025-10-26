@@ -1,11 +1,10 @@
-
 'use client';
 
-import { useState } from "react";
-import type { Notification } from "@/lib/types";
+import { useState, useEffect } from "react";
+import type { Notification, Product } from "@/lib/types";
 import { Card, CardContent } from "../ui/card";
 import { Button } from "../ui/button";
-import { Bell, Check, Trash2, AlertTriangle, ShoppingCart, Settings, Archive } from 'lucide-react';
+import { Bell, Check, Trash2, AlertTriangle, ShoppingCart, Settings, Loader2, AlertCircle } from 'lucide-react';
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { format } from 'date-fns';
@@ -20,10 +19,9 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-
-interface NotificationsListProps {
-    initialNotifications: Notification[];
-}
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
+import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 
 const notificationIcons = {
     low_stock: <AlertTriangle className="h-5 w-5 text-destructive" />,
@@ -31,9 +29,37 @@ const notificationIcons = {
     system: <Settings className="h-5 w-5 text-gray-500" />
 }
 
-export function NotificationsList({ initialNotifications }: NotificationsListProps) {
-    const [notifications, setNotifications] = useState(initialNotifications);
+const generateLowStockNotifications = (products: Product[]): Notification[] => {
+    return products
+        .filter(p => p.stock <= 4 && p.status === 'active')
+        .map((product) => ({
+            id: `low_stock_${product.id}`,
+            type: 'low_stock',
+            title: 'Alerta de Stock Bajo',
+            message: `El producto "${product.name}" tiene solo ${product.stock} unidades restantes. Considera reabastecer.`,
+            date: new Date().toISOString(), // This will be the same for all for now, but could be based on a product field
+            isRead: false,
+            productId: product.id,
+        }));
+};
+
+
+export function NotificationsList() {
+    const firestore = useFirestore();
+    const productsCollection = useMemoFirebase(() => firestore ? collection(firestore, 'products') : null, [firestore]);
+    const { data: products, isLoading, error: productsError } = useCollection<Product>(productsCollection);
+
+    const [notifications, setNotifications] = useState<Notification[]>([]);
     const [notificationToDelete, setNotificationToDelete] = useState<string | null>(null);
+
+    useEffect(() => {
+        if (products) {
+            const lowStockNotifications = generateLowStockNotifications(products);
+            // Here you could merge with other types of notifications if they existed
+            const allNotifications = lowStockNotifications.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+            setNotifications(allNotifications);
+        }
+    }, [products]);
 
     const unreadCount = notifications.filter(n => !n.isRead).length;
 
@@ -50,6 +76,26 @@ export function NotificationsList({ initialNotifications }: NotificationsListPro
         setNotificationToDelete(null);
     }
     
+    if (isLoading) {
+         return (
+            <div className="flex items-center justify-center h-40">
+                <Loader2 className="animate-spin h-8 w-8 mr-2" /> Cargando notificaciones...
+            </div>
+        );
+    }
+    
+    if (productsError) {
+        return (
+             <Alert variant="destructive">
+                <AlertCircle className="h-4 w-4" />
+                <AlertTitle>Error de Permisos</AlertTitle>
+                <AlertDescription>
+                    No se pudieron cargar las notificaciones. Revisa las reglas de seguridad de Firestore e inténtalo de nuevo.
+                </AlertDescription>
+            </Alert>
+        )
+    }
+
     if (notifications.length === 0) {
         return (
             <Card>
@@ -91,7 +137,7 @@ export function NotificationsList({ initialNotifications }: NotificationsListPro
                                     <p className="text-sm text-muted-foreground">{notification.message}</p>
                                     <div className="text-xs text-muted-foreground mt-2 flex items-center gap-4">
                                         <span>
-                                            {format(new Date(notification.date), 'dd/MM/yyyy, hh:mm a', { locale: es })}
+                                            {format(new Date(notification.date), "dd/MM/yyyy, hh:mm a", { locale: es })}
                                         </span>
                                          {notification.productId && (
                                             <Button variant="link" asChild className="p-0 h-auto">
