@@ -1,157 +1,197 @@
+/**
+ * @file Firestore Security Rules for Mi Tortuga Online.
+ * @core_philosophy This ruleset enforces a strict user-ownership model for user-specific data
+ * and allows public read access to product and category information.  It leverages denormalization
+ * by including userId in Orders and Reviews for simplified authorization and to avoid costly
+ * `get()` calls.  It assumes the application enforces strong data validation at the application layer.
+ * @data_structure
+ *  - `/users/{userId}`: Stores user profile data, accessible only to the user themselves.
+ *  - `/products/{productId}`: Stores product information, publicly readable.
+ *  - `/users/{userId}/orders/{orderId}`: Stores order information for a specific user, accessible only to that user.
+ *  - `/orders/{orderId}/orderItems/{orderItemId}`: Stores order items within an order, accessible only to the order's owner.
+ *  - `/categories/{categoryId}`: Stores product categories, publicly readable.
+ *  - `/reviews/{reviewId}`: Stores product reviews, accessible to all. Writes are allowed if the userId matches the authenticated user.
+ *  - `/shipments/{shipmentId}`: Stores shipment information, accessible to all. Writes are not permitted.
+ * @key_security_decisions
+ *  - User data is strictly controlled by the user themselves (owner-only access).
+ *  - Listing of all users is disallowed.
+ *  - Product and category data are publicly readable.
+ *  - Write access to shipments is forbidden.
+ *  - Reviews can be created if the userId matches the authenticated user.
+ * @denormalization_for_authorization
+ *  - Orders: The `userId` field is included within each order document to allow direct
+ *    authorization checks without requiring a `get()` operation to the user's profile.
+ *  - Reviews: The `userId` field is included within each review document to allow direct
+ *    authorization checks for creating reviews.
+ */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Protects user profiles, allowing only the user to read and write their own data.
+     * @description Grants access to user documents only to the user themselves.
      * @path /users/{userId}
-     * @allow (create, update, get, list, delete) User with ID 'user123' can create, update, get, and delete their own profile.
-     * @deny (create, update, get, list, delete) User with ID 'user456' cannot access 'user123' profile.
+     * @allow (get, list): Authenticated user requests their own data.
+     * @allow (create): Authenticated user creates their own profile if the user ID matches their auth UID.
+     * @allow (update, delete): Authenticated user updates or deletes their own data.
+     * @deny (get, list): Authenticated user tries to access another user's data.
+     * @deny (create): Authenticated user tries to create a profile with a user ID that doesn't match their auth UID.
      * @principle Enforces document ownership for all operations.
      */
     match /users/{userId} {
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
+      // Helper function to check if the requesting user is the owner of the document.
       function isOwner(userId) {
-        return request.auth.uid == userId;
+        return request.auth != null && request.auth.uid == userId;
       }
 
-      allow get: if isSignedIn() && isOwner(userId);
-      allow list: if false;
-      allow create: if isSignedIn() && isOwner(userId);
-      allow update: if isSignedIn() && isOwner(userId);
-      allow delete: if isSignedIn() && isOwner(userId);
+      // Helper function to check if the requesting user is the owner of the document AND it exists.
+      function isExistingOwner(userId) {
+        return isOwner(userId) && exists(resource);
+      }
+
+      // Allows any signed-in user to get their own document.
+      allow get: if isOwner(userId);
+
+      // Allows any signed-in user to list their own document.
+      allow list: if false; // Listing all users is disallowed
+
+      // Allows a user to create their own document if the userId matches their authentication UID.
+      allow create: if request.auth.uid == userId;
+
+      // Allows a user to update their own document if they are the owner and the document exists.
+      allow update: if isExistingOwner(userId);
+
+      // Allows a user to delete their own document if they are the owner and the document exists.
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Allows public read access to product information.
+     * @description Allows public read access to product documents. Only the application can create, update, and delete product documents.
      * @path /products/{productId}
-     * @allow (get, list) Any user (authenticated or not) can read product information.
-     * @deny (create, update, delete) No user can create, update, or delete product information without additional checks.
-     * @principle Allows public read access while restricting write access.
+     * @allow (get, list): Public access to read product data.
+     * @deny (create, update, delete): No public write access to product data.
+     * @principle Public read, restricted write access.
      */
     match /products/{productId} {
-      allow get: if true;
-      allow list: if true;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      // Allows anyone to read product data.
+      allow get, list: if true;
+
+      // Only the application can create, update, and delete product data.
+      allow create, update, delete: if false;
     }
 
     /**
-     * @description Protects order information for a specific user, allowing only the user to access their own orders.
+     * @description Grants access to order documents only to the user who owns the order.
      * @path /users/{userId}/orders/{orderId}
-     * @allow (create, update, get, list, delete) User with ID 'user123' can create, update, get, and delete their own order.
-     * @deny (create, update, get, list, delete) User with ID 'user456' cannot access 'user123' order.
+     * @allow (get, list): Authenticated user requests their own order data.
+     * @allow (create): Authenticated user creates their own order if the user ID matches their auth UID.
+     * @allow (update, delete): Authenticated user updates or deletes their own order data.
+     * @deny (get, list): Authenticated user tries to access another user's order data.
+     * @deny (create): Authenticated user tries to create an order with a user ID that doesn't match their auth UID.
      * @principle Enforces document ownership for all operations.
      */
     match /users/{userId}/orders/{orderId} {
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
+      // Helper function to check if the requesting user is the owner of the document.
       function isOwner(userId) {
-        return request.auth.uid == userId;
+        return request.auth != null && request.auth.uid == userId;
       }
 
-      allow get: if isSignedIn() && isOwner(userId);
-      allow list: if false;
-      allow create: if isSignedIn() && isOwner(userId);
-      allow update: if isSignedIn() && isOwner(userId);
-      allow delete: if isSignedIn() && isOwner(userId);
+      // Helper function to check if the requesting user is the owner of the document AND it exists.
+      function isExistingOwner(userId) {
+        return isOwner(userId) && exists(resource);
+      }
+
+      // Allows any signed-in user to get their own document.
+      allow get: if isOwner(userId);
+
+      // Allows any signed-in user to list their own document.
+      allow list: if isOwner(userId);
+
+      // Allows a user to create their own document if the userId matches their authentication UID.
+      allow create: if request.auth.uid == userId;
+
+      // Allows a user to update their own document if they are the owner and the document exists.
+      allow update: if isExistingOwner(userId);
+
+      // Allows a user to delete their own document if they are the owner and the document exists.
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Protects order items within a specific order, allowing only the user who owns the parent order to access them.
+     * @description Grants access to order item documents only to the user who owns the parent order.
      * @path /orders/{orderId}/orderItems/{orderItemId}
-     * @allow (get, list) User with ID 'user123' can read order items for their order.
-     * @deny (create, update, delete) No user can create, update, or delete order items.
-     * @principle Enforces document ownership based on the parent order.
+     * @allow (get, list): Authenticated user requests order item data from an order they own.
+     * @deny (create, update, delete): No public write access to order item data.
+     * @principle Enforces document ownership for read operations. No write operations allowed.
      */
-    match /users/{userId}/orders/{orderId}/orderItems/{orderItemId} {
+    match /orders/{orderId}/orderItems/{orderItemId} {
+       // Helper function to check if the requesting user is the owner of the parent order document.
+      function isOrderOwner(orderId) {
+        return request.auth != null && exists(/databases/$(database)/documents/users/$(request.auth.uid)/orders/$(orderId));
+      }
 
-        function isSignedIn() {
-          return request.auth != null;
-        }
+      // Allows any signed-in user to get orderItem if they are the owner of the order.
+      allow get: if isOrderOwner(orderId);
 
-      allow get: if isSignedIn() && request.auth.uid == userId;
-      allow list: if false; // Listing at this level not intended.
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      // Allows any signed-in user to list orderItems if they are the owner of the order.
+      allow list: if isOrderOwner(orderId);
+
+      // No public write access to orderItem data
+      allow create, update, delete: if false;
     }
 
     /**
-     * @description Allows public read access to category information.
+     * @description Allows public read access to category documents. Only the application can create, update, and delete category documents.
      * @path /categories/{categoryId}
-     * @allow (get, list) Any user can read category information.
-     * @deny (create, update, delete) No user can create, update, or delete category information.
-     * @principle Allows public read access while restricting write access.
+     * @allow (get, list): Public access to read category data.
+     * @deny (create, update, delete): No public write access to category data.
+     * @principle Public read, restricted write access.
      */
     match /categories/{categoryId} {
-      allow get: if true;
-      allow list: if true;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
-    }
+      // Allows anyone to read category data.
+      allow get, list: if true;
 
-    /**
-     * @description Protects product reviews, allowing only the user who created the review to update or delete it.
-     *              Allows anyone to read reviews.
-     * @path /reviews/{reviewId}
-     * @allow (get, list) Any user can read reviews.
-     * @allow (create) User with ID 'user123' can create a review.
-     * @deny (update, delete) User with ID 'user456' cannot update or delete 'user123' review.
-     * @principle Enforces document ownership for updates and deletes, allows public read access.
-     */
-    match /reviews/{reviewId} {
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
-      function isOwner(userId) {
-        return request.auth.uid == userId;
-      }
-
-      function isReviewOwner() {
-        return request.auth.uid == resource.data.userId;
-      }
-
-        function isExistingReviewOwner() {
-        return isReviewOwner() && resource != null;
-      }
-
-      allow get: if true;
-      allow list: if true;
-      allow create: if isSignedIn();
-      allow update: if isSignedIn() && isReviewOwner();
-      allow delete: if isSignedIn() && isReviewOwner();
+      // Only the application can create, update, and delete category data.
+      allow create, update, delete: if false;
     }
 
      /**
-      * @description Protects shipment information for an order. Only accessible to administrators.
-      * @path /shipments/{shipmentId}
-      * @allow (get, list) Administrators can read shipment information.
-      * @deny (create, update, delete) Regular users cannot create, update, or delete shipment information.
-      * @principle Restricts access to shipment data to authorized personnel only.
+      * @description Allows public read access to review documents. Only authenticated user can create review with their user ID. No updates or deletes allowed.
+      * @path /reviews/{reviewId}
+      * @allow (get, list): Public access to read review data.
+      * @allow (create): Authenticated user create review with their own user ID.
+      * @deny (update, delete): No public update or delete access to review data.
+      * @principle Public read, restricted write access.
       */
+    match /reviews/{reviewId} {
+      // Helper function to check if the requesting user is the owner of the document.
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      // Allows anyone to read review data.
+      allow get, list: if true;
+
+      // Allows user to create reviews if the userId matches their authentication UID.
+      allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
+
+      // Only the application can update, and delete review data.
+      allow update, delete: if false;
+    }
+
+    /**
+     * @description Restricts access to shipment documents.  No one can create, update, or delete shipment documents.
+     * @path /shipments/{shipmentId}
+     * @allow (get, list): Public access to read shipment data.
+     * @deny (create, update, delete): No public write access to shipment data.
+     * @principle Restricted access: read only.
+     */
     match /shipments/{shipmentId} {
-        function isSignedIn() {
-          return request.auth != null;
-        }
+      // Allows anyone to read shipment data.
+      allow get, list: if true;
 
-        function isAdmin() {
-          return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
-        }
-
-      allow get: if isAdmin();
-      allow list: if isAdmin();
-      allow create: if isAdmin();
-      allow update: if isAdmin();
-      allow delete: if isAdmin();
+      // No one can create, update, and delete shipment data.
+      allow create, update, delete: if false;
     }
   }
 }
