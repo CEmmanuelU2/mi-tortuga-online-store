@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MoreHorizontal, Trash2, Ban, Unplug, UserCheck } from "lucide-react";
+import { MoreHorizontal, Trash2, Ban, UserCheck } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import type { UserProfile } from "@/lib/types";
 import { useToast } from '@/hooks/use-toast';
