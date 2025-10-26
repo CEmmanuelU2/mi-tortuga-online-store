@@ -11,47 +11,41 @@ import {
 } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { UserProfile } from "@/lib/types";
-import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, doc, updateDoc } from 'firebase/firestore';
 import { Loader2, AlertCircle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import { Switch } from '../ui/switch';
 import { Label } from '../ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '../ui/badge';
-import type { User as AuthUser } from 'firebase/auth';
+import { mockUsers } from '@/lib/mock-data';
 
 export function UsersTable() {
-  const firestore = useFirestore();
   const { toast } = useToast();
+  const [users, setUsers] = React.useState<UserProfile[]>(mockUsers);
+  const [isLoading, setIsLoading] = React.useState(true);
 
-  const usersCollection = useMemoFirebase(() => {
-    if (!firestore) return null;
-    return collection(firestore, 'users');
-  }, [firestore]);
-
-  const { data: users, isLoading, error } = useCollection<UserProfile>(usersCollection);
-
-  const handleRoleChange = async (user: UserProfile, newRole: 'admin' | 'user') => {
-    if (!firestore) return;
-    const userRef = doc(firestore, 'users', user.uid);
-    try {
-      await updateDoc(userRef, { role: newRole });
-      
-      toast({
-        title: "Rol Actualizado",
-        description: `El rol de ${user.displayName || user.email} ha sido cambiado a ${newRole}.`,
-      });
-    } catch (e) {
-      console.error("Error updating role:", e);
-      toast({
-        variant: "destructive",
-        title: "Error",
-        description: "No se pudo actualizar el rol del usuario.",
-      });
-    }
+  // Simulate loading
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      setUsers(mockUsers);
+      setIsLoading(false);
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, []);
+  
+  const handleRoleChange = async (userToUpdate: UserProfile, newRole: 'admin' | 'user') => {
+    // Simulate updating the role in the local state
+    setUsers(currentUsers =>
+      currentUsers.map(user =>
+        user.uid === userToUpdate.uid ? { ...user, role: newRole } : user
+      )
+    );
+    
+    toast({
+      title: "Rol Actualizado (Simulación)",
+      description: `El rol de ${userToUpdate.displayName || userToUpdate.email} ha sido cambiado a ${newRole}.`,
+    });
   };
-
 
   if (isLoading) {
     return (
@@ -59,18 +53,6 @@ export function UsersTable() {
         <Loader2 className="animate-spin h-8 w-8" />
         <span className="ml-2">Cargando usuarios...</span>
       </div>
-    );
-  }
-
-  if (error) {
-    return (
-        <Alert variant="destructive">
-            <AlertCircle className="h-4 w-4" />
-            <AlertTitle>Error de Permisos</AlertTitle>
-            <AlertDescription>
-                No se pudieron cargar los usuarios. Por favor, revisa las reglas de seguridad de Firestore e inténtalo de nuevo. El administrador debe tener permiso para listar la colección 'users'.
-            </AlertDescription>
-        </Alert>
     );
   }
 
