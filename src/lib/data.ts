@@ -1,3 +1,4 @@
+
 import type { Product, ProductImage } from './types';
 import placeholderData from './placeholder-images.json';
 
@@ -1437,3 +1438,5 @@ export const products: Product[] = [
     reviews: [],
   }
 ];
+
+    
