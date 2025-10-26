@@ -32,7 +32,7 @@ export type UserProfile = {
   photoURL: string | null;
   providerId: string;
   createdAt: string;
-  status: 'active' | 'archived';
+  status: 'active' | 'blocked';
 }
 
 export type CartItem = {

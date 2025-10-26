@@ -47,6 +47,7 @@ export default function RegisterPage() {
       photoURL: user.photoURL,
       providerId: userCredential.providerId || 'password',
       createdAt: new Date().toISOString(),
+      status: 'active', // Set initial status to active
     };
     await setDoc(userRef, userData, { merge: true });
   }

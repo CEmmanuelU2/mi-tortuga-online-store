@@ -30,7 +30,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MoreHorizontal, Archive, ArchiveRestore, Trash2 } from "lucide-react";
+import { MoreHorizontal, Trash2, Ban, Unplug, UserCheck } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import type { UserProfile } from "@/lib/types";
 import { useToast } from '@/hooks/use-toast';
@@ -41,7 +41,7 @@ interface UsersTableProps {
   users: UserProfile[];
 }
 
-type ActionType = 'archive' | 'delete' | 'restore';
+type ActionType = 'block' | 'unblock' | 'delete';
 
 interface UserAction {
   user: UserProfile;
@@ -59,29 +59,30 @@ export function UsersTable({ users: initialUsers }: UsersTableProps) {
   }, [initialUsers]);
 
   const handleAction = async (user: UserProfile, action: ActionType) => {
+    if (action === 'delete') {
+      setActionToConfirm({ user, action });
+      return;
+    }
+
     if (!firestore) {
         toast({ variant: "destructive", title: "Error", description: "No se pudo conectar a la base de datos."});
         return;
     }
 
-    if (action === 'archive' || action === 'restore') {
-        const newStatus = action === 'archive' ? 'archived' : 'active';
-        const userRef = doc(firestore, 'users', user.uid);
-        try {
-            await setDoc(userRef, { status: newStatus }, { merge: true });
-            setUsers(prevUsers => 
-                prevUsers.map(u => u.uid === user.uid ? { ...u, status: newStatus } : u)
-            );
-            toast({
-                title: `Usuario ${newStatus === 'archived' ? 'Archivado' : 'Restaurado'}`,
-                description: `El usuario "${user.displayName || user.email}" ha sido ${newStatus === 'archived' ? 'archivado' : 'restaurado'}.`,
-            });
-        } catch (error) {
-            console.error("Error updating user status:", error);
-            toast({ variant: "destructive", title: "Error", description: "No se pudo actualizar el estado del usuario."});
-        }
-    } else {
-        setActionToConfirm({ user, action });
+    const newStatus = action === 'block' ? 'blocked' : 'active';
+    const userRef = doc(firestore, 'users', user.uid);
+    try {
+        await setDoc(userRef, { status: newStatus }, { merge: true });
+        setUsers(prevUsers => 
+            prevUsers.map(u => u.uid === user.uid ? { ...u, status: newStatus } : u)
+        );
+        toast({
+            title: `Usuario ${newStatus === 'blocked' ? 'Bloqueado' : 'Desbloqueado'}`,
+            description: `El usuario "${user.displayName || user.email}" ha sido ${newStatus === 'blocked' ? 'bloqueado' : 'desbloqueado'}.`,
+        });
+    } catch (error) {
+        console.error("Error updating user status:", error);
+        toast({ variant: "destructive", title: "Error", description: "No se pudo actualizar el estado del usuario."});
     }
   };
 
@@ -93,13 +94,12 @@ export function UsersTable({ users: initialUsers }: UsersTableProps) {
     if (action === 'delete') {
       const userRef = doc(firestore, 'users', user.uid);
       try {
+        // This does not delete the user from Firebase Auth, only Firestore.
         await deleteDoc(userRef);
-        // Note: This does not delete the user from Firebase Auth, only Firestore.
-        // A full user deletion would require a server-side function.
         setUsers(prevUsers => prevUsers.filter(u => u.uid !== user.uid));
         toast({
-          title: "Usuario Eliminado de la Base de Datos",
-          description: `El perfil de "${user.displayName || user.email}" ha sido eliminado.`,
+          title: "Perfil de Usuario Eliminado",
+          description: `El perfil de "${user.displayName || user.email}" ha sido eliminado de la base de datos.`,
         });
       } catch (error) {
          console.error("Error deleting user profile:", error);
@@ -110,8 +110,8 @@ export function UsersTable({ users: initialUsers }: UsersTableProps) {
     setActionToConfirm(null);
   };
   
-  const activeUsers = users.filter(u => u.status !== 'archived');
-  const archivedUsers = users.filter(u => u.status === 'archived');
+  const activeUsers = users.filter(u => u.status !== 'blocked');
+  const blockedUsers = users.filter(u => u.status === 'blocked');
 
   const alertDialogContent = {
     title: '¿Estás absolutamente seguro?',
@@ -164,9 +164,9 @@ export function UsersTable({ users: initialUsers }: UsersTableProps) {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuLabel>Acciones</DropdownMenuLabel>
-                      <DropdownMenuItem onClick={() => handleAction(user, 'archive')}>
-                        <Archive className="mr-2 h-4 w-4" />
-                        Archivar
+                      <DropdownMenuItem onClick={() => handleAction(user, 'block')}>
+                        <Ban className="mr-2 h-4 w-4" />
+                        Bloquear Usuario
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -174,18 +174,18 @@ export function UsersTable({ users: initialUsers }: UsersTableProps) {
               </TableRow>
             ))}
 
-            {archivedUsers.length > 0 && (
+            {blockedUsers.length > 0 && (
                 <TableRow>
                     <TableCell colSpan={4} className="p-0">
                        <div className="flex items-center gap-4 p-4 bg-muted/50">
-                        <Archive className="h-5 w-5 text-muted-foreground" />
-                         <h3 className="font-semibold text-muted-foreground">Usuarios Archivados</h3>
+                        <Ban className="h-5 w-5 text-muted-foreground" />
+                         <h3 className="font-semibold text-muted-foreground">Usuarios Bloqueados</h3>
                        </div>
                     </TableCell>
                 </TableRow>
             )}
 
-            {archivedUsers.map((user) => (
+            {blockedUsers.map((user) => (
               <TableRow key={user.uid} className="bg-muted/30 hover:bg-muted/50">
                 <TableCell className="font-medium text-muted-foreground">
                     <div className="flex items-center gap-3 opacity-60">
@@ -200,10 +200,10 @@ export function UsersTable({ users: initialUsers }: UsersTableProps) {
                     </div>
                 </TableCell>
                  <TableCell>
-                  <Badge variant="outline">Archivado</Badge>
+                  <Badge variant="outline" className="text-destructive border-destructive">Bloqueado</Badge>
                 </TableCell>
                 <TableCell className="hidden md:table-cell text-muted-foreground line-through">
-                   {new Date(user.createdAt).toLocaleDateString()}
+                   {new Date(user.createdAt).toLocaleDateString('es-GT', { year: 'numeric', month: 'long', day: 'numeric' })}
                 </TableCell>
                 <TableCell>
                   <DropdownMenu>
@@ -215,14 +215,14 @@ export function UsersTable({ users: initialUsers }: UsersTableProps) {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
                       <DropdownMenuLabel>Acciones</DropdownMenuLabel>
-                      <DropdownMenuItem onClick={() => handleAction(user, 'restore')}>
-                        <ArchiveRestore className="mr-2 h-4 w-4" />
-                        Restaurar
+                      <DropdownMenuItem onClick={() => handleAction(user, 'unblock')}>
+                        <UserCheck className="mr-2 h-4 w-4" />
+                        Desbloquear
                       </DropdownMenuItem>
                        <DropdownMenuSeparator />
                       <DropdownMenuItem onClick={() => handleAction(user, 'delete')} className="text-destructive focus:text-destructive">
                         <Trash2 className="mr-2 h-4 w-4" />
-                        Eliminar Permanentemente
+                        Eliminar Perfil
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
