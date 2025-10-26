@@ -24,12 +24,18 @@
           "type": "string",
           "description": "URL of the user's profile image.",
           "format": "uri"
+        },
+        "role": {
+          "type": "string",
+          "description": "The role of the user.",
+          "enum": ["admin", "user"]
         }
       },
       "required": [
         "id",
         "name",
-        "email"
+        "email",
+        "role"
       ]
     },
     "Product": {
@@ -395,3 +401,5 @@
     "reasoning": "The Firestore structure is designed to facilitate a secure and scalable e-commerce application for Mi Tortuga Online. It emphasizes authorization independence and clear data segregation to simplify security rules and improve debuggability.\n\n*   **Authorization Independence:**  The structure avoids using `get()` calls in security rules. Ownership is enforced via path-based rules (e.g., `/users/{userId}/orders/{orderId}`), eliminating the need to read parent documents for authorization. The `userId` field in the `/orders` and `/reviews` collections ensures we can authorize based on the requesting user's ID without additional reads.\n*   **QAPs Support:** The structure supports secure `list` operations by ensuring that collections contain documents with homogeneous security requirements. For example, only the user who owns the orders can list all the orders under `/users/{userId}/orders`. This segregation prevents unauthorized access and enables secure listing based on ownership.\n*   **Denormalization:** While not explicitly denormalizing membership maps, the design incorporates the `userId` in the Order and Review documents. This allows direct association and authorization without needing to traverse to a parent user document. We should consider denormalizing product details into OrderItems to maintain historical order data and to prevent issues if product details change after an order is placed, but those details would not be related to authorization context.\n*   **Structural Segregation:** User-related data is stored under the `/users/{userId}` path, claramente separando la información específica del usuario. La estructura evita mezclar datos con diferentes necesidades de acceso dentro de la misma colección.\n\nEste diseño tiene como objetivo mejorar la seguridad, la escalabilidad y la mantenibilidad al reducir la complejidad de las reglas de seguridad y promover patrones claros de propiedad y autorización."
   }
 }
+
+    
