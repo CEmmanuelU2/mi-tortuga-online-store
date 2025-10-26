@@ -1,9 +1,9 @@
 
 'use client';
 
-import { useUser, useFirestore, setDocumentNonBlocking } from "@/firebase";
+import { useUser, useFirestore } from "@/firebase";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, useMemo } from "react";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { InventoryTable } from "@/components/admin/inventory-table";
@@ -18,23 +18,22 @@ export default function AdminInventoryPage() {
   const { user, isUserLoading } = useUser();
   const router = useRouter();
   const firestore = useFirestore();
-  const [isSeeding, setIsSeeding] = useState(true);
+
+  useEffect(() => {
+    if (!isUserLoading && (!user || user.email !== adminEmail)) {
+      router.push('/login?redirect=/admin/inventory');
+    }
+  }, [user, isUserLoading, router]);
 
   useEffect(() => {
     const seedDatabase = async () => {
-        if (!firestore) {
-          // Firestore is not ready yet, wait for the next render.
-          // Don't set seeding to false here.
-          return;
-        }
+        if (!firestore) return;
 
         const productsCollection = collection(firestore, 'products');
         const snapshot = await getDocs(productsCollection);
         
         if (snapshot.empty) {
             console.log('Seeding database with initial products...');
-            
-            // Use a batch to write all products at once for efficiency
             const batch = writeBatch(firestore);
             mockProducts.forEach(product => {
                 const productRef = doc(productsCollection, product.id);
@@ -47,27 +46,15 @@ export default function AdminInventoryPage() {
             } catch (error) {
               console.error("Error seeding database:", error);
             }
-
-        } else {
-             console.log('Database already contains products. Skipping seed.');
         }
-        setIsSeeding(false);
     };
 
-    // Only run the seed process if firestore is available.
     if(firestore) {
       seedDatabase();
     }
   }, [firestore]);
 
-
-  useEffect(() => {
-    if (!isUserLoading && (!user || user.email !== adminEmail)) {
-      router.push('/login?redirect=/admin/inventory');
-    }
-  }, [user, isUserLoading, router]);
-
-  if (isUserLoading || !user || isSeeding) {
+  if (isUserLoading || !user) {
     return (
       <div className="container mx-auto px-4 py-8 md:py-12 text-center">
         <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4" />
