@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useUser } from "@/firebase";
@@ -6,7 +7,6 @@ import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import { products } from "@/lib/data";
 import { InventoryTable } from "@/components/admin/inventory-table";
 import { PlusCircle } from "lucide-react";
 
@@ -57,7 +57,7 @@ export default function AdminInventoryPage() {
         </Button>
       </div>
       
-      <InventoryTable products={products} />
+      <InventoryTable />
     </div>
   );
 }
