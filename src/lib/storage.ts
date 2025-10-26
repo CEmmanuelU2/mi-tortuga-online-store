@@ -27,7 +27,7 @@ export async function uploadProfilePicture(file: File, userId: string): Promise<
     console.log(`Compressed file size: ${compressedFile.size / 1024 / 1024} MB`);
 
     // 3. Create a storage reference
-    const filePath = `product-images/${userId}/${Date.now()}-${compressedFile.name}`;
+    const filePath = `profile-pictures/${userId}/${Date.now()}-${compressedFile.name}`;
     const storageRef = ref(storage, filePath);
 
     // 4. Upload the compressed file
