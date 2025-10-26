@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -15,18 +14,18 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MoreHorizontal, UserCheck, UserX } from "lucide-react";
+import { MoreHorizontal, UserCheck, UserX, AlertCircle } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { UserProfile } from "@/lib/types";
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, doc, updateDoc } from 'firebase/firestore';
 import { Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 
 export function UsersTable() {
   const firestore = useFirestore();
@@ -37,7 +36,6 @@ export function UsersTable() {
     return collection(firestore, 'users');
   }, [firestore]);
 
-  // We use a local state to manage users to reflect UI changes instantly
   const { data: initialUsers, isLoading, error } = useCollection<UserProfile>(usersCollection);
   const [users, setUsers] = React.useState<UserProfile[]>([]);
 
@@ -50,6 +48,7 @@ export function UsersTable() {
   const handleRoleChange = async (user: UserProfile, newRole: 'admin' | 'user') => {
     if (!firestore) return;
     
+    const originalRole = user.role;
     // Optimistic UI update
     setUsers(currentUsers => 
         currentUsers.map(u => u.uid === user.uid ? { ...u, role: newRole } : u)
@@ -66,7 +65,7 @@ export function UsersTable() {
         console.error("Error updating role:", e);
         // Revert UI change on error
         setUsers(currentUsers =>
-            currentUsers.map(u => u.uid === user.uid ? { ...u, role: user.role } : u)
+            currentUsers.map(u => u.uid === user.uid ? { ...u, role: originalRole } : u)
         );
         toast({
             variant: "destructive",
@@ -78,11 +77,23 @@ export function UsersTable() {
 
 
   if (isLoading) {
-    return <div className="flex justify-center items-center h-40"><Loader2 className="animate-spin h-8 w-8" /></div>
+    return <div className="flex justify-center items-center h-40"><Loader2 className="animate-spin h-8 w-8" /> <span className="ml-2">Cargando usuarios...</span></div>
   }
 
   if (error) {
-    return <div className="text-destructive-foreground bg-destructive p-4 rounded-md">Error al cargar usuarios: {error.message}</div>
+    return (
+        <Alert variant="destructive">
+            <AlertCircle className="h-4 w-4" />
+            <AlertTitle>Error de Permisos</AlertTitle>
+            <AlertDescription>
+                No se pudieron cargar los usuarios. Tus reglas de seguridad de Firestore están bloqueando el acceso. Por favor, revisa las reglas e inténtalo de nuevo.
+            </AlertDescription>
+        </Alert>
+    )
+  }
+
+  if (!users || users.length === 0) {
+      return <div className="text-center py-10">No se encontraron usuarios.</div>
   }
 
   return (
@@ -100,7 +111,7 @@ export function UsersTable() {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {(users || []).map((user) => (
+          {users.map((user) => (
             <TableRow key={user.uid}>
               <TableCell className="font-medium">
                 <div className="flex items-center gap-3">
@@ -148,5 +159,3 @@ export function UsersTable() {
     </div>
   );
 }
-
-    
