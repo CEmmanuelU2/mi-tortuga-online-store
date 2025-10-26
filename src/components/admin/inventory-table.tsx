@@ -30,17 +30,14 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { MoreHorizontal, Archive, ArchiveRestore, Trash2 } from "lucide-react";
+import { MoreHorizontal, Archive, ArchiveRestore, Trash2, AlertTriangle, Loader2, AlertCircle } from "lucide-react";
 import Image from "next/image";
 import type { Product } from "@/lib/types";
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
-import { cn } from '@/lib/utils';
-import { Separator } from '../ui/separator';
-
-interface InventoryTableProps {
-  products: Product[];
-}
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection, deleteDoc, doc, updateDoc } from 'firebase/firestore';
+import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 
 type ActionType = 'archive' | 'delete' | 'restore';
 
@@ -49,46 +46,77 @@ interface ProductAction {
   action: ActionType;
 }
 
-export function InventoryTable({ products: initialProducts }: InventoryTableProps) {
+export function InventoryTable() {
   const { toast } = useToast();
-  const [products, setProducts] = React.useState(initialProducts);
+  const firestore = useFirestore();
   const [actionToConfirm, setActionToConfirm] = React.useState<ProductAction | null>(null);
 
-  const handleAction = (product: Product, action: ActionType) => {
-    // For soft actions, we can just update the state directly.
+  const productsCollection = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'products');
+  }, [firestore]);
+
+  const { data: products, isLoading, error } = useCollection<Product>(productsCollection);
+
+  const handleAction = async (product: Product, action: ActionType) => {
+    if (!firestore) return;
+
     if (action === 'archive' || action === 'restore') {
         const newStatus = action === 'archive' ? 'archived' : 'active';
-        setProducts(prevProducts => 
-            prevProducts.map(p => p.id === product.id ? { ...p, status: newStatus } : p)
-        );
-        toast({
-            title: `Producto ${newStatus === 'archived' ? 'Archivado' : 'Restaurado'}`,
-            description: `El producto "${product.name}" ha sido ${newStatus === 'archived' ? 'archivado' : 'restaurado'}.`,
-        });
+        const productRef = doc(firestore, "products", product.id);
+        try {
+            await updateDoc(productRef, { status: newStatus });
+            toast({
+                title: `Producto ${newStatus === 'archived' ? 'Archivado' : 'Restaurado'}`,
+                description: `El producto "${product.name}" ha sido ${newStatus === 'archived' ? 'archivado' : 'restaurado'}.`,
+            });
+        } catch (e) {
+             toast({ variant: 'destructive', title: 'Error', description: 'No se pudo actualizar el producto.'})
+        }
     } else {
-        // For hard delete, we need confirmation.
         setActionToConfirm({ product, action });
     }
   };
 
-  const handleConfirmAction = () => {
-    if (!actionToConfirm) return;
+  const handleConfirmAction = async () => {
+    if (!actionToConfirm || !firestore) return;
     
     const { product, action } = actionToConfirm;
 
     if (action === 'delete') {
-      setProducts(prevProducts => prevProducts.filter(p => p.id !== product.id));
-      toast({
-        title: "Producto Eliminado Permanentemente",
-        description: `El producto "${product.name}" ha sido eliminado de la base de datos.`,
-      });
+      const productRef = doc(firestore, "products", product.id);
+      try {
+        await deleteDoc(productRef);
+        toast({
+            title: "Producto Eliminado",
+            description: `El producto "${product.name}" ha sido eliminado permanentemente.`,
+        });
+      } catch(e) {
+          toast({ variant: 'destructive', title: 'Error', description: 'No se pudo eliminar el producto.'})
+      }
     }
     
     setActionToConfirm(null);
   };
+
+  if (isLoading) {
+    return <div className="flex items-center justify-center h-40"><Loader2 className="animate-spin h-8 w-8 mr-2" /> Cargando productos...</div>;
+  }
+
+  if (error) {
+    return (
+      <Alert variant="destructive">
+        <AlertCircle className="h-4 w-4" />
+        <AlertTitle>Error de Permisos</AlertTitle>
+        <AlertDescription>
+            No se pudieron cargar los productos. Revisa las reglas de seguridad de Firestore e inténtalo de nuevo.
+        </AlertDescription>
+      </Alert>
+    );
+  }
   
-  const activeProducts = products.filter(p => p.status === 'active');
-  const archivedProducts = products.filter(p => p.status === 'archived');
+  const activeProducts = products?.filter(p => p.status === 'active') || [];
+  const archivedProducts = products?.filter(p => p.status === 'archived') || [];
 
   const alertDialogContent = {
     title: actionToConfirm?.action === 'delete' ? '¿Estás absolutamente seguro?' : 'Confirmar Acción',
@@ -140,13 +168,14 @@ export function InventoryTable({ products: initialProducts }: InventoryTableProp
                   <Badge variant="secondary" className="bg-green-100 text-green-800">Activo</Badge>
                 </TableCell>
                 <TableCell className="hidden md:table-cell">
-                  {product.stock > 0 ? (
-                      <Badge variant={product.stock < 5 ? "destructive" : "secondary"}>
-                          {product.stock} disponibles
-                      </Badge>
-                  ) : (
-                      <Badge variant="destructive">Agotado</Badge>
-                  )}
+                    <div className="flex items-center gap-2">
+                        {product.stock <= 4 && (
+                            <AlertTriangle className="h-4 w-4 text-destructive" />
+                        )}
+                        <Badge variant={product.stock <= 4 ? "destructive" : "secondary"}>
+                            {product.stock > 0 ? `${product.stock} disponibles` : "Agotado"}
+                        </Badge>
+                    </div>
                 </TableCell>
                 <TableCell>Q{product.price.toFixed(2)}</TableCell>
                 <TableCell>

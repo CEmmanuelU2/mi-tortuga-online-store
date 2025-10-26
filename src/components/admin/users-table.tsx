@@ -13,12 +13,17 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { UserProfile } from "@/lib/types";
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection } from 'firebase/firestore';
+import { collection, doc, updateDoc } from 'firebase/firestore';
 import { Loader2, AlertCircle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
+import { Switch } from '../ui/switch';
+import { Label } from '../ui/label';
+import { useToast } from '@/hooks/use-toast';
+import { Badge } from '../ui/badge';
 
 export function UsersTable() {
   const firestore = useFirestore();
+  const { toast } = useToast();
   
   const usersCollection = useMemoFirebase(() => {
     if (!firestore) return null;
@@ -26,6 +31,26 @@ export function UsersTable() {
   }, [firestore]);
 
   const { data: users, isLoading, error } = useCollection<UserProfile>(usersCollection);
+
+  const handleRoleChange = async (user: UserProfile, newRole: 'admin' | 'user') => {
+    if (!firestore) return;
+    const userRef = doc(firestore, 'users', user.uid);
+    try {
+      await updateDoc(userRef, { role: newRole });
+      toast({
+        title: "Rol Actualizado",
+        description: `El rol de ${user.displayName || user.email} ha sido cambiado a ${newRole}.`,
+      });
+    } catch (e) {
+      console.error("Error updating role:", e);
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "No se pudo actualizar el rol del usuario.",
+      });
+    }
+  };
+
 
   if (isLoading) {
     return (
@@ -42,7 +67,7 @@ export function UsersTable() {
             <AlertCircle className="h-4 w-4" />
             <AlertTitle>Error de Permisos</AlertTitle>
             <AlertDescription>
-                No se pudieron cargar los usuarios. Las reglas de seguridad de Firestore están bloqueando el acceso. Por favor, revisa las reglas e inténtalo de nuevo.
+                No se pudieron cargar los usuarios. Revisa las reglas de seguridad de Firestore e inténtalo de nuevo.
             </AlertDescription>
         </Alert>
     );
@@ -59,7 +84,8 @@ export function UsersTable() {
           <TableRow>
             <TableHead>Usuario</TableHead>
             <TableHead className="hidden md:table-cell">Correo Electrónico</TableHead>
-            <TableHead className="hidden md:table-cell">Registrado</TableHead>
+            <TableHead className="hidden sm:table-cell">Rol</TableHead>
+            <TableHead>Administrador</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -75,8 +101,23 @@ export function UsersTable() {
                 </div>
               </TableCell>
               <TableCell className="hidden md:table-cell">{user.email}</TableCell>
-              <TableCell className="hidden md:table-cell">
-                {user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'N/A'}
+              <TableCell className="hidden sm:table-cell">
+                <Badge variant={user.role === 'admin' ? 'default' : 'secondary'}>
+                  {user.role === 'admin' ? 'Admin' : 'Usuario'}
+                </Badge>
+              </TableCell>
+              <TableCell>
+                 <div className="flex items-center space-x-2">
+                    <Switch
+                        id={`role-switch-${user.uid}`}
+                        checked={user.role === 'admin'}
+                        onCheckedChange={(isChecked) => handleRoleChange(user, isChecked ? 'admin' : 'user')}
+                        disabled={user.email === 'mitortugaadmin@gmail.com'}
+                    />
+                    <Label htmlFor={`role-switch-${user.uid}`} className="sr-only">
+                        Cambiar rol de {user.displayName}
+                    </Label>
+                </div>
               </TableCell>
             </TableRow>
           ))}
